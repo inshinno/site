@@ -1,0 +1,246 @@
+@media (min-width: 769px) {
+  #demolist-toggle {
+    display: none;
+  }
+  #cc-nav {
+    position: fixed;
+    left: 0;
+    right: 0;
+    top: 0;
+  }
+  body {
+    padding-top: 45pt;
+    padding-left: 165pt;
+  }
+  aside {
+    display: block !important;
+    position: fixed;
+    top: 45pt;
+    bottom: 0;
+    left: 0;
+  }
+  aside nav {
+    display: flex !important;
+    flex-direction: column;
+    width: 165pt;
+    height: 100%;
+    box-shadow: 0 0 15pt gainsboro;
+  }
+  #links {
+    flex: 1;
+    overflow: auto;
+  }
+  main {
+    margin: auto;
+    padding: 55pt 65pt;
+    width: calc(16% + 540pt);
+  }
+}
+
+@media (max-width: 768px) {
+  #demolist-toggle {
+    background-color: #f2f2f2;
+    display: block;
+    margin: 0;
+    width: 100%;
+    text-align: left;
+  }
+  #demolist-toggle svg {
+    margin-inline-end: .5rem;
+  }
+  aside nav {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+  }
+  #links {
+    max-height: 55vh;
+    overflow: auto;
+  }
+  main {
+    padding: 6% 8%;
+  }
+}
+
+aside nav {
+  background-color: #f2f2f2;
+}
+
+#search-box {
+  padding: 0.4375rem;
+  margin: .5rem;
+  width: auto;
+}
+
+#add-btn {
+  text-transform: initial;
+}
+
+#links {
+  padding: 0;
+  list-style-type: none;
+}
+
+#links li {
+  display: block;
+  width: 100%;
+  text-transform: initial;
+  text-align: left;
+  padding: 0.7rem 10%;
+  margin: 1rem 0;
+}
+
+#links li img {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 6pt;
+  height: 100%;
+  opacity: 0.6;
+  object-fit: cover;
+}
+
+#links li .badge {
+  float: right;
+}
+
+#upload-group {
+  display: flex;
+  align-items: center;
+  font-size: small;
+}
+
+#upload-ui input[type=text] {
+  padding-left: .9rem;
+}
+
+#uploading-indicator {
+  font-size: small;
+}
+
+#uploading-indicator .alert {
+  margin-bottom: 0;
+}
+
+#upload-group * {
+  margin-bottom: 0;
+}
+
+#upload-progress {
+  margin-bottom: 0;
+}
+
+#upload-group svg {
+  margin-left: .5rem;
+}
+
+#upload-group svg.bi-check2-square {
+  color: #47ad70;
+}
+
+#upload-field {
+  margin-left: .5rem;
+  width: 30%;
+}
+
+::file-selector-button {
+  display: none;
+}
+
+::-webkit-file-upload-button {
+  display: none;
+}
+
+#upload-submit {
+  margin: 15pt 0 0 0;
+}
+
+main {
+  border-top: 6pt solid #8dd0a8;
+  overflow: auto;
+}
+
+main article h1 {
+  line-height: 120%;
+  color: #8eaadb;
+  margin-bottom: 3rem;
+}
+
+main article * {
+  margin-bottom: 10pt;
+}
+
+.progress-bar {
+  height: 100%;
+  width: 30%;
+  transition: width 1s;
+}
+
+.tip {
+  padding: 12pt;
+  border-left: 3pt solid #b4c6e7;
+}
+
+.alert {
+  display: none;
+}
+
+figcaption {
+  font-size: small;
+}
+
+#animation72 {
+  width: 240pt;
+  height: 240pt;
+}
+
+#animation18 {
+  display: block;
+  margin-top: 6rem;
+  width: 240pt;
+  height: 80pt;
+}
+
+#rating * {
+  margin-bottom: 0;
+}
+
+#fileinfo th {
+  padding-right: 1rem;
+  color: #c9c9c9;
+  text-align: right;
+}
+
+#delete-confirm {
+  padding: 0 12pt;
+}
+
+[data-theme=dark] aside nav {
+  background-color: #2c3136;
+  box-shadow: none;
+}
+
+[data-theme=dark] #demolist-toggle {
+  background-color: #2c3136;
+}
+
+[data-theme=dark] main {
+  border-color: #507a61;
+}
+
+[data-theme=dark] .form-control {
+  color: ghostwhite;
+  background-image: linear-gradient(0deg, #2196f3 2px, rgba(33, 150, 243, 0) 0), linear-gradient(0deg, rgba(33, 150, 243, .26) 1px, transparent 0);
+}
+
+[data-theme=dark] #links li {
+  color: ghostwhite;
+}
+
+[data-theme=dark] .btn {
+  color: ghostwhite;
+}
+
+[data-theme=dark] .tip {
+  border-color: #3a5381;
+}

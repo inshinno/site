@@ -1,0 +1,63 @@
+{%- extends "cc-t.html" -%}
+
+{%- block title -%}{{ title }}{%- endblock -%}
+
+{%- block nav_mainlink -%}/s/article{%- endblock -%}
+
+{%- block nav_title -%}strear 的主页{%- endblock -%}
+
+{%- block head -%}
+<base href="{{ basepath }}/">
+
+<meta name="generator" content="pymd4c">
+
+<link rel="stylesheet" href="https://unpkg.com/prismjs@1.26.0/themes/prism-solarizedlight.css">
+<link rel="stylesheet" href="https://unpkg.com/katex@0.15.2/dist/katex.min.css">
+
+<script defer src="https://unpkg.com/prismjs@1.26.0/components/prism-core.min.js"
+  crossorigin="anonymous"></script>
+<script defer src="https://unpkg.com/prismjs@1.26.0/plugins/autoloader/prism-autoloader.min.js"
+  crossorigin="anonymous"></script>
+
+<script defer src="https://unpkg.com/katex@0.15.2/dist/katex.min.js" crossorigin="anonymous"></script>
+
+<link rel="stylesheet" href="/s/layerindex.css">
+<link rel="stylesheet" href="/s/calcture.css">
+<script src="/s/article.js"></script>
+{%- endblock -%}
+
+{%- block body -%}
+<main>
+  <article class="typeset">
+    <header>
+      <h1>{{ title }}</h1>
+      <p class="header-stats">
+        <time>{{ date }}</time>
+      </p>
+    </header>
+
+    <section id="toc">
+      <h5>目录</h5>
+      <ol class="shadow-sm">
+      </ol>
+    </section>
+
+    {{ article|safe }}
+  </article>
+
+  {%- if layerlinks -%}
+  <aside>
+    <small class="layer-path">
+      {{ layerpath }}
+    </small>
+
+    {%- for link in layerlinks -%}
+    <a class="btn shadow-sm" href="{{ layerpath }}/{{ link['name'] }}">
+      {{ link['title'] }}
+      <small class="layer-path">./{{ link['name'] }}</small>
+    </a>
+    {%- endfor -%}
+  </aside>
+  {%- endif -%}
+</main>
+{%- endblock -%}

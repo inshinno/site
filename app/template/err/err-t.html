@@ -1,0 +1,112 @@
+{%- extends "cc-t.html" -%}
+
+{%- block title -%}错误页{%- endblock -%}
+
+{%- block nav_mainlink -%}/{%- endblock -%}
+
+{%- block nav_title -%}出错了{%- endblock -%}
+
+{%- block head -%}
+<style>
+  @font-face {
+    font-family: 'unifont';
+    src: url('/err/assets/unifont.ttf') format('truetype');
+  }
+
+  html {
+    overflow-y: auto;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: var(--paint-highlight-washy-color);
+  }
+
+  #coverage {
+    margin: 0 -100%;
+  }
+
+  #display-frame {
+    margin: auto;
+    border: 120pt solid transparent;
+    border-image: url(/err/assets/bluscr.svg) 100 stretch;
+    width: 500pt;
+    height: 500pt;
+    background-color: #05257c;
+    background-clip: padding-box;
+    position: relative;
+  }
+
+  #display-frame:before {
+    content: '';
+    position: absolute;
+    top: -1%;
+    left: -1%;
+    right: -1%;
+    bottom: -1%;
+    background: #05257c;
+    z-index: -1;
+  }
+
+  #display {
+    width: fit-content;
+    max-width: 90vw;
+    margin: -16pt auto;
+    color: #a5a5a5;
+    font-family: 'unifont', 'Courier New', Courier, monospace;
+  }
+
+  #display a {
+    color: #a5a5a5;
+    text-decoration: underline !important;
+    background: none;
+  }
+
+  #display strong {
+    font-weight: normal;
+    color: white;
+  }
+
+  #errpic {
+    width: 100pt;
+  }
+</style>
+{%- endblock -%}
+
+{%- block body -%}
+<div id="coverage">
+  <div id="display-frame">
+    <main id="display">
+      <img id="errpic" src="/err/assets/errpic.svg"></img>
+
+      <br> 错误代码 =
+      <a href="https://tools.ietf.org/html/rfc7231#:~:text=|%20{{ errcode }}%20%20|,%0A" target="_blank">HTTP {{ errcode }}</a>
+
+      {%- if errcode == 400 +%} (错误请求)
+      {%- elif errcode == 404 +%} (未找到)
+      {%- elif errcode == 500 +%} (服务器内部错误)
+      {%- elif errcode == 502 +%} (错误网关)
+      {%- elif errcode == 503 +%} (服务不可用)
+      {%- elif errcode == 504 +%} (网关超时)
+      {%- endif -%}
+
+      <strong>
+        <br><br> {{ urlpath }}
+        <br>
+        {%- if errcode == 400 -%}这里不让进哦
+        {%- elif errcode == 404 -%}找 不 到 对 象
+        {%- elif errcode == 500 -%}奇怪的编程错误出现了
+        {%- elif errcode == 502 -%}服务器：暂停营业
+        {%- elif errcode == 503 -%}服务器很忙，稍后再试吧
+        {%- elif errcode == 504 -%}服务器睡着了
+        {%- endif -%}
+      </strong>
+
+      <br><br><a href="javascript:history.back()">单击此处返回上一页。</a>
+      <br> 您是本站第 {{ occurcount }} 个遇到此问题的访问者。
+      <br> 如果仍有问题，请与网页提供者联系。
+      <br><br> 电传最高比特率是 33,554,432
+    </main>
+  </div>
+</div>
+{%- endblock -%}

@@ -1,0 +1,188 @@
+# Translations template for PROJECT.
+# Copyright (C) 2020 ORGANIZATION
+# This file is distributed under the same license as the PROJECT project.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2020.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PROJECT VERSION\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2020-11-26 18:56+0800\n"
+"PO-Revision-Date: 2020-11-26 19:03+0800\n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.9.0\n"
+"X-Generator: Poedit 2.4.2\n"
+"Last-Translator: \n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Language: en\n"
+
+#: base-t.html:5
+msgid "lang/en/base.css"
+msgstr ""
+
+#: base-t.html:20
+msgid "Uploaded demos."
+msgstr ""
+
+#: base-t.html:29
+msgid "Upload!"
+msgstr ""
+
+#: base-t.html:36
+msgid "Choose an existing file from the list <br>or upload a new file."
+msgstr ""
+
+#: base-t.html:46
+msgid "Upload."
+msgstr ""
+
+#: base-t.html:50
+msgid "Choose file"
+msgstr ""
+
+#: base-t.html:71
+msgid "The file is too large. Give it another try."
+msgstr ""
+
+#: base-t.html:78
+msgid "Files in this format are not accepted. Give it another try."
+msgstr ""
+
+#: base-t.html:84
+msgid "Name(Optional)"
+msgstr ""
+
+#: base-t.html:85
+msgid "Uploader(Optional)"
+msgstr ""
+
+#: base-t.html:87
+msgid "Submit"
+msgstr ""
+
+#: base-t.html:92
+msgid ""
+"The file has been uploaded. The demo will be available after transcoding."
+msgstr ""
+
+#: base-t.html:96
+msgid "The request has been rejected by the server."
+msgstr ""
+
+#: base-t.html:103
+msgid "Uploading, <span id='upload-progress-val'></span> done..."
+msgstr ""
+
+#: base-t.html:116
+msgid "Show."
+msgstr ""
+
+#: base-t.html:119
+msgid "The file has been removed by someone else."
+msgstr ""
+
+#: base-t.html:147
+msgid "Uploader"
+msgstr ""
+
+#: base-t.html:151
+msgid "Date"
+msgstr ""
+
+#: base-t.html:156
+msgid "Delete"
+msgstr ""
+
+#: base-t.html:158
+msgid "Display"
+msgstr ""
+
+#: base-t.html:161
+msgid "Sure to delete?"
+msgstr ""
+
+#: base-t.html:162
+msgid "Yes"
+msgstr ""
+
+#: base-t.html:163
+msgid "Cancel"
+msgstr ""
+
+#: cc-saam-t.html:4
+msgid "Saam Online - the Simple Ascii Art Maker"
+msgstr ""
+
+#: intro-t.html:5
+msgid "lang/en/intro.css"
+msgstr ""
+
+#: intro-t.html:24
+msgid "<strong>Motion</strong> of scenery, <br>the <strong>retro</strong> way."
+msgstr ""
+
+#: intro-t.html:44
+msgid "Show more & play!"
+msgstr ""
+
+#: intro-t.html:53
+msgid "What is this about?"
+msgstr ""
+
+#: intro-t.html:56
+msgid ""
+"\n"
+"<img src='assets/intro/thisolddog.png'>\n"
+"<p>The good old days were never gone.</p>\n"
+"<p>The 1970s - almost everything in the contemporary digital world was being "
+"gestated, presented in a somehow straightforward and immature manner.</p>\n"
+"<img src='assets/intro/ibm.jpg'>\n"
+"<p>At that time, people had dreams of exploring space.</p>\n"
+"<p>The world of electron tubes was as profound and fascinating as boundless "
+"space. Human thinking was reaching a level deeper than you may think of "
+"today, considering the information machinery they own.\n"
+"</p>\n"
+"<p>The sophisticated world of logic and order hidden behind the computers "
+"was about to pass through layers of complex engineering architectures and "
+"long historical changes, opening a brand new door, connecting abstract "
+"mathematical thinking\n"
+"    with concrete reality.</p>\n"
+"<p>Look at the young people who were keen on free imagination at that time. "
+"Fragments of their intuition and inspiration unknowingly scattered on the "
+"palms of everyone today.</p>\n"
+"<img src='assets/intro/ibm5150.png'>\n"
+"<p>Time brings about a change. Some sparks of inspiration went out. What we "
+"see is that symbols are displayed on screens, like running water, like stars."
+"</p>\n"
+"<p>The text is encoded to record. The coding has stayed like this for a long "
+"time.</p>\n"
+"<p>ASCII is one of the few computer technology legacies of the 1960s. The "
+"design of the various control symbols carries the context of technologies of "
+"that era. Specifically, the mainframes and tape controllers.\n"
+"</p>\n"
+"<p>ASCII art - its history is almost as old as the ASCII code itself.</p>\n"
+"<iframe src='assets/intro/ibm5150-image.html'></iframe>\n"
+"<p>See, this kind of art is still well-known today, like many other ideas "
+"and creatives. In this way, their vitality is conveyed over time and space "
+"by the newcomers' passion and cognition.</p>\n"
+"<p>Therefore, we wrote this Simple Ascii Art Maker as a gift to the "
+"information age.</p>\n"
+"<img src='assets/intro/office.jpg'>\n"
+"<p>Give it an image, and get a drawing composed of ASCII characters. It just "
+"works.</p>\n"
+"<p>This project uses the four-dimensional tree algorithm to get characters "
+"corresponding to the graphics, which is a very efficient implementation.</"
+"p>\n"
+"<p>What you see here is its online version, where you can upload pictures or "
+"videos and watch the results. You could find a <a href='https://github.com/"
+"strear/saam'>more powerful command-line\n"
+"    version of the ontology</a> open-sourced on GitHub.</p>\n"
+"                "
+msgstr ""
+
+#: intro-t.html:87
+msgid "Greetings from Huangdu Town.<br> Gansu ICP No.2020004289"
+msgstr ""

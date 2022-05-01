@@ -1,0 +1,233 @@
+{ totalnum: 2465, currentnum: 96 }
+
+{ times: 5, title: 'Missing?', artist: 'Emme Packer' }
+{ times: 4, title: 'For You To Be Here', artist: 'Tom Rosenthal' }
+{ times: 4, title: '˙Ⱉ˙ฅ', artist: '橙汁/余安' }
+{ times: 4, title: 'Emerald Eyes', artist: 'Anson Seabra' }
+{ times: 3, title: 'Welcome to Wonderland', artist: 'Anson Seabra' }
+{ times: 3, title: 'Past Lives', artist: 'Slushii' }
+{ times: 3, title: "That's Us", artist: 'Anson Seabra' }
+{ times: 2, title: 'in love', artist: 'vietra' }
+{ times: 2, title: 'Fetish', artist: 'MADILYN' }
+{ times: 2, title: '雀跃', artist: '任然/小来' }
+{ times: 2, title: 'Oysters', artist: "Me'Shell Ndegéocello" }
+{ times: 2, title: 'Cheap Hotel', artist: 'Leon Else' }
+{ times: 2, title: 'Weather', artist: 'Novo Amor' }
+{ times: 2, title: 'To Let A Good Thing Die', artist: 'Bruno Major' }
+{ times: 2, title: '越界', artist: '王巨星' }
+{ times: 2, title: '最后一页', artist: '王泽科' }
+{ times: 2, title: '房间里开始下起雨', artist: 'GS.L' }
+{ times: 2, title: 'Winter Without You', artist: 'Gloria Kim' }
+{ times: 1, title: 'Seneca', artist: 'Novo Amor' }
+{ times: 1, title: 'Dilemma (Remake)', artist: 'Vedo' }
+{ times: 1, title: 'The Story Never Ends', artist: 'Lauv' }
+{ times: 1, title: 'State Lines', artist: 'Novo Amor' }
+{ times: 1, title: 'Carry You', artist: 'Ruelle/Fleurie' }
+{ times: 1, title: 'feelings are fatal', artist: 'mxmtoon' }
+{ times: 1, title: 'Paris in the Rain', artist: 'Lauv' }
+{ times: 1, title: 'Chaperone', artist: 'Hurts' }
+{ times: 1, title: '叶塞尼亚', artist: '王晰' }
+{ times: 1, title: 'ineedyou.', artist: 'vietra' }
+{ times: 1, title: 'la vie en rose', artist: 'Olivia Herdt' }
+{ times: 1, title: '撒野', artist: '凯瑟喵' }
+{ times: 1, title: 'Sleep Is a Rose', artist: 'Rhodes' }
+{ times: 1, title: 'bubble gum', artist: 'Clairo' }
+{ times: 1, title: 'World Spins Madly On', artist: 'Joshua Hyslop' }
+{ times: 1, title: "Our Love's Funeral", artist: 'Racoon Racoon' }
+{ times: 1, title: 'Angel of Mine', artist: 'The Icarus Account' }
+{ times: 1, title: 'Middle of My Mind', artist: 'Tom Rosenthal' }
+{ times: 1, title: 'Roses', artist: 'Ghostly Kisses' }
+{ times: 1, title: 'White Knuckles', artist: 'Holly Henry' }
+{ times: 1, title: 'Dynasty', artist: 'Miia' }
+{ times: 1, title: 'Justin Bieber Medley', artist: 'Anthem Lights' }
+{ times: 1, title: 'Lorraine', artist: 'Big Thief' }
+{ times: 1, title: '剩下的盛夏', artist: 'TFBOYS/嘻游记' }
+{
+  times: 1,
+  title: "Floating [Original Mix(Krewella's Alive Vocal)]",
+  artist: 'Tobu/Krewella'
+}
+{
+  times: 1,
+  title: 'Blessing(World Edition)',
+  artist: 'MASTAH/茶理理/Un3h/ENAE/Paperblossom/鳥子/Howl/チューン/Sumashu/Kiro/蓮/Ehmz/CheeseMan'
+}
+{ times: 1, title: 'Somebody Like You', artist: 'To Be Frank' }
+{ times: 1, title: 'Demons ', artist: 'oyce Avenue' }
+{ times: 1, title: 'Hey Believers', artist: 'Peter Bradley Adams' }
+{
+  times: 1,
+  title: 'Loving Strangers',
+  artist: 'Jocelyn Pook/Russian Red'
+}
+{ times: 1, title: 'Breathe', artist: 'Frally' }
+{ times: 1, title: 'Until', artist: 'Lotte Kestner' }
+{ times: 1, title: "I'm Not OK", artist: 'Trent Dabbs' }
+{ times: 1, title: 'Cold Night', artist: 'Sarah MacDougall' }
+{ times: 1, title: 'Catch A Flame', artist: 'Piers Faccini' }
+{ times: 1, title: 'Whiskey for Everybody', artist: 'Gary Jules' }
+{ times: 1, title: '5000 Miles', artist: 'Dave Thomas Junior' }
+{ times: 1, title: 'Soon', artist: 'Lulu S.' }
+{ times: 1, title: '给你呀（又名：for ya）', artist: '蒋小呢' }
+{
+  times: 1,
+  title: 'Mood (Remix)',
+  artist: '24kGoldn/Justin Bieber/J. Balvin/iann dior'
+}
+{ times: 1, title: '经济舱 (Live)', artist: 'Kafe.Hu' }
+{ times: 1, title: 'Wanan 2.0', artist: '蛙腩' }
+{ times: 1, title: 'Fly Me to the Moon', artist: 'Joshua Radin' }
+{ times: 1, title: '他爱他', artist: '一支榴莲' }
+{ times: 1, title: '天外来物', artist: '薛之谦' }
+{ times: 1, title: 'Under / Over', artist: 'Gracie Abrams' }
+{ times: 1, title: "Don't Forget to Breathe", artist: 'Anson Seabra' }
+{ times: 1, title: '选择性回避', artist: '傲七爷/小田音乐社' }
+{ times: 1, title: 'Here Comes the Sun', artist: 'SYML' }
+{ times: 1, title: 'I miss you, I’m sorry', artist: 'Gracie Abrams' }
+{ times: 1, title: 'sad girl', artist: 'Alaina Castillo' }
+{
+  times: 1,
+  title: '千玺读工作室来信，真情实感听哭众人',
+  artist: '朋友请听好/何炅/谢娜/易烊千玺/范丞丞/董又霖/R1SE周震南/王锵'
+}
+{ times: 1, title: 'Light The Light', artist: 'RADWIMPS' }
+{ times: 1, title: '21', artist: 'Gracie Abrams' }
+{ times: 1, title: "always, i'll care", artist: 'Jeremy Zucker' }
+{ times: 1, title: 'Ghost (Acoustic)', artist: 'Au/Ra' }
+{ times: 1, title: 'UpFall', artist: 'Blakey' }
+{ times: 1, title: 'Girl', artist: 'Alexander 23' }
+{ times: 1, title: 'Falling In Love', artist: 'Cigarettes After Sex' }
+{ times: 1, title: 'Happiness is a butterfly', artist: 'Lana Del Rey' }
+{ times: 1, title: 'Summertime Madness', artist: 'Chris James' }
+{ times: 1, title: 'Indigo', artist: '88rising/NIKI' }
+{ times: 1, title: 'Someone You Loved', artist: 'MADILYN' }
+{ times: 1, title: 'comethru', artist: 'Jeremy Zucker/Bea Miller' }
+{ times: 1, title: 'Lucky for You', artist: 'Novo Amor/Gia Margaret' }
+{ times: 1, title: 'Un Año', artist: 'Sebastian Yatra/Reik' }
+{
+  times: 1,
+  title: "I Won't Let You Feel Alone Again",
+  artist: 'Demxntia'
+}
+{ times: 1, title: 'Everything I Need', artist: 'Skylar Grey' }
+{ times: 1, title: 'One Day', artist: 'EXES/Jome' }
+{
+  times: 1,
+  title: 'The City Holds My Heart',
+  artist: 'Ghostly Kisses'
+}
+{
+  times: 1,
+  title: "Let's Fall in Love for the Night",
+  artist: 'FINNEAS'
+}
+{ times: 1, title: 'Let Me Down Slowly (Acoustic)', artist: 'Beth' }
+{ times: 1, title: '出山', artist: '花粥/王胜娚' }
+{ times: 1, title: 'alittlesomething', artist: 'ldst' }
+{ times: 1, title: 'PLASTIC', artist: 'sakehands/LO/Good Intent' }
+{ times: 1, title: 'MELANCHOLY', artist: 'White Cherry' }
+{ times: 1, title: '心事', artist: '徐秉龙' }
+{ times: 1, title: 'The Upside of Down', artist: 'Chris August' }
+
+[
+  { word: 'know', weight: 2606.1033561725462 },
+  { word: 'll', weight: 2077.839162353787 },
+  { word: 'don', weight: 1666.9670116058628 },
+  { word: 'love', weight: 1573.0533771491946 },
+  { word: 'time', weight: 1561.314172842111 },
+  { word: 'oh', weight: 1432.182925464192 },
+  { word: 've', weight: 1303.0516780862731 },
+  { word: 'let', weight: 1115.2244091729365 },
+  { word: 'say', weight: 1044.7891833304352 },
+  { word: 'got', weight: 939.1363445666833 },
+  { word: 'right', weight: 892.1795273383492 },
+  { word: 'yeah', weight: 868.701118724182 },
+  { word: 'night', weight: 810.0050971887644 },
+  { word: 'baby', weight: 810.0050971887644 },
+  { word: 'come', weight: 786.5266885745973 },
+  { word: 'better', weight: 751.3090756533467 },
+  { word: '不会', weight: 732.34571580696 },
+  { word: 'make', weight: 704.3522584250125 },
+  { word: 'won', weight: 633.9170325825113 },
+  { word: 'wanna', weight: 622.1778282754277 },
+  { word: 'heart', weight: 622.1778282754277 },
+  { word: 'tell', weight: 622.1778282754277 },
+  { word: 'sun', weight: 610.4386239683441 },
+  { word: '知道', weight: 608.03860662 },
+  { word: 'things', weight: 586.9602153541771 },
+  { word: 'life', weight: 586.9602153541771 },
+  { word: 'want', weight: 586.9602153541771 },
+  { word: 'eyes', weight: 575.2210110470935 },
+  { word: 'lost', weight: 540.0033981258429 },
+  { word: 'ooh', weight: 528.2641938187594 },
+  { word: 'think', weight: 516.5249895116758 },
+  { word: 'feel', weight: 504.7857852045923 },
+  { word: '想要', weight: 490.705309406 },
+  { word: '写歌', weight: 488.0609483451 },
+  { word: 'tryin', weight: 481.30737659042524 },
+  { word: 'run', weight: 481.30737659042524 },
+  { word: 'cause', weight: 481.30737659042524 },
+  { word: 'melody', weight: 481.30737659042524 },
+  { word: 'place', weight: 481.30737659042524 },
+  { word: '一起', weight: 467.70999051744 },
+  { word: 'cold', weight: 457.8289679762581 },
+  { word: 'girl', weight: 457.8289679762581 },
+  { word: '我会', weight: 447.80480728327996 },
+  { word: 'wake', weight: 446.0897636691746 },
+  { word: 'sad', weight: 434.350559362091 },
+  { word: 'said', weight: 434.350559362091 },
+  { word: 'thought', weight: 434.350559362091 },
+  { word: 'home', weight: 422.6113550550075 },
+  { word: 'way', weight: 422.6113550550075 },
+  { word: 'ready', weight: 422.6113550550075 },
+  { word: 'rnb', weight: 422.6113550550075 },
+  { word: 'couldn', weight: 410.87215074792397 },
+  { word: 'really', weight: 410.87215074792397 },
+  { word: 'hold', weight: 387.39374213375686 },
+  { word: 'finally', weight: 375.65453782667333 },
+  { word: '唱遍', weight: 375.65453782667333 },
+  { word: 'long', weight: 375.65453782667333 },
+  { word: 'leave', weight: 363.9153335195898 },
+  { word: 'met', weight: 363.9153335195898 },
+  { word: 'world', weight: 363.9153335195898 },
+  { word: 'little', weight: 363.9153335195898 },
+  { word: '也许', weight: 356.03774143104 },
+  { word: 'look', weight: 352.1761292125062 },
+  { word: 'mm', weight: 340.4369249054227 },
+  { word: '无法', weight: 338.63253128649 },
+  { word: '起笔', weight: 328.4189277504 },
+  { word: 'end', weight: 316.95851629125565 },
+  { word: 'matter', weight: 316.95851629125565 },
+  { word: 'ain', weight: 305.21931198417207 },
+  { word: 'fall', weight: 305.21931198417207 },
+  { word: 'mind', weight: 293.48010767708854 },
+  { word: 'comes', weight: 293.48010767708854 },
+  { word: 'morning', weight: 293.48010767708854 },
+  { word: 'late', weight: 293.48010767708854 },
+  { word: '需要', weight: 286.735722471 },
+  { word: '永远', weight: 286.27075218716 },
+  { word: '夜晚', weight: 285.9362910332 },
+  { word: '身边', weight: 285.4296557497 },
+  { word: '美好', weight: 282.57933740706 },
+  { word: 'face', weight: 281.740903370005 },
+  { word: 'fight', weight: 281.740903370005 },
+  { word: 'thousand', weight: 281.740903370005 },
+  { word: 'emerald', weight: 281.740903370005 },
+  { word: 'away', weight: 281.740903370005 },
+  { word: 'day', weight: 281.740903370005 },
+  { word: '眼眸', weight: 278.354221416 },
+  { word: '一个', weight: 273.30244429660996 },
+  { word: '世界', weight: 270.78682314534 },
+  { word: 'cheap', weight: 270.00169906292143 },
+  { word: 'turn', weight: 270.00169906292143 },
+  { word: '内心', weight: 264.92585681769003 },
+  { word: '每天', weight: 261.78070694355 },
+  { word: '生活', weight: 259.49629625192 },
+  { word: 'doesn', weight: 258.2624947558379 },
+  { word: 'sleep', weight: 258.2624947558379 },
+  { word: 'hotel', weight: 258.2624947558379 },
+  { word: 'seabra', weight: 258.2624947558379 },
+  { word: 'goodbye', weight: 258.2624947558379 },
+  { word: 'anson', weight: 258.2624947558379 },
+  { word: '离开', weight: 256.65748549202 }
+]

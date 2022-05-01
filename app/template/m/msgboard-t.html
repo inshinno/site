@@ -1,0 +1,59 @@
+{%- extends "cc-t.html" -%}
+
+{%- block title -%}留言板{%- endblock -%}
+
+{%- block nav_mainlink -%}/m{%- endblock -%}
+
+{%- block nav_title -%}共 <output id="num-field">0</output> 条留言{%- endblock -%}
+
+{%- block head -%}
+<script src="https://unpkg.com/blueimp-md5@2.19.0" crossorigin="anonymous"></script>
+
+<link rel="stylesheet" href="/m/msgboard.css">
+<script src="/m/msgboard.js"></script>
+{%- endblock -%}
+
+{%- block body -%}
+<main>
+  <article class="typeset">
+
+    <section class="sender">
+      <form class="id-field-wrapper">
+        <img class="avatar">
+
+        <div onchange="idChange()">
+          <label for="name-field">昵称</label>
+          <input required type="text" id="name-field" class="form-control">
+        </div>
+
+        <div onchange="idChange()">
+          <select id="idtype-select" class="custom-select btn shadow-sm" onchange="idTypeChange()">
+            <option>邮箱</option>
+            <option>QQ 号</option>
+            <option>GitHub</option>
+          </select>
+          <input required id="id-field" class="form-control">
+        </div>
+
+        <div>
+          <input type="checkbox" id="save-toggle" onchange="saveToggled()">
+          <label for="save-toggle">记住</label>
+          <small>点击“确认”来允许使用 Cookie，表示您同意在本站保存所填的信息。主页上有隐私说明的链接。</small>
+        </div>
+      </form>
+
+      <form class="msg-field-wrapper" action="" method="" onsubmit="return messageSubmit()">
+        <textarea required id="msg-field" oninput="msgFieldChanged()"></textarea>
+
+        <div class="msg-commit-wrapper">
+          <output id="char-counter">0</output>
+          <button id="msg-commit" class="btn btn-primary shadow-sm" type="submit">发送</button>
+        </div>
+      </form>
+    </section>
+
+    <footer></footer>
+
+  </article>
+</main>
+{%- endblock -%}

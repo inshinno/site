@@ -1,0 +1,104 @@
+{%- extends "cc-saam-t.html" -%}
+
+{%- block head -%}
+{{ super() }}
+<link type="text/css" rel="stylesheet" href="intro.css">
+<link type="text/css" rel="stylesheet" href='{{ _("lang/en/intro.css") }}'>
+{%- endblock -%}
+
+{%- block body -%}
+<section id="title-box">
+  <img id="bk" src="assets/bk.gif"></img>
+
+  <script>
+    var r = navigator.appVersion;
+
+    if (!r.match(/AppleWebKit.*Mobile.*/)) {
+      document.getElementById("bk").outerHTML =
+        "<video id='bk' src='assets/bk.mp4' loop autoplay muted></video>";
+    }
+  </script>
+
+  <div class="page-box">
+    <article id="title">
+      <img id="title-icon" src="assets/icon.png">
+      <h1>{{ _("<strong>Motion</strong> of scenery, <br>the <strong>retro</strong> way.")|safe }}</h1>
+    </article>
+  </div>
+</section>
+
+<main class="page-box">
+  <ol id="gallery">
+    <script>
+      $.getJSON("base/q", function (result) {
+        for (var i = 0; i < 3; i++) {
+          if (i >= result.length) break;
+
+          $("#gallery").prepend(`
+            <li onclick="document.location.href='display?id=${result[i].storage}'"
+              style="background-image:linear-gradient(rgba(0,0,0,0.3),rgba(0,0,0,0.3)),url('base/${result[i].storage}/cover.jpg')">
+              ${result[i].name}
+            </li>
+          `);
+        }
+      });
+    </script>
+
+    <li id="go-box">
+      <a href="base" class="btn btn-primary">{{ _("Show more & play!") }}</a>
+      <script>
+        if (langParam != undefined)
+          $("#go-box a").attr("href", "base?" + langParam);
+      </script>
+    </li>
+  </ol>
+
+  <details class="text">
+    <summary>{{ _("What is this about?") }}</summary>
+
+    <article class="article-main">
+      {{ _("
+      <img src='assets/intro/thisolddog.png'>
+      <p>The good old days were never gone.</p>
+      <p>The 1970s - almost everything in the contemporary digital world was being gestated, presented in a
+        somehow straightforward and immature manner.</p>
+      <img src='assets/intro/ibm.jpg'>
+      <p>At that time, people had dreams of exploring space.</p>
+      <p>The world of electron tubes was as profound and fascinating as boundless space. Human thinking was
+        reaching a level deeper than you may think of today, considering the information machinery they own.
+      </p>
+      <p>The sophisticated world of logic and order hidden behind the computers was about to pass through layers
+        of complex engineering architectures and long historical changes, opening a brand new door, connecting
+        abstract mathematical thinking
+        with concrete reality.</p>
+      <p>Look at the young people who were keen on free imagination at that time. Fragments of their intuition and
+        inspiration unknowingly scattered on the palms of everyone today.</p>
+      <img src='assets/intro/ibm5150.png'>
+      <p>Time brings about a change. Some sparks of inspiration went out. What we see is that symbols are
+        displayed on screens, like running water, like stars.</p>
+      <p>The text is encoded to record. The coding has stayed like this for a long time.</p>
+      <p>ASCII is one of the few computer technology legacies of the 1960s. The design of the various control
+        symbols carries the context of technologies of that era. Specifically, the mainframes and tape
+        controllers.
+      </p>
+      <p>ASCII art - its history is almost as old as the ASCII code itself.</p>
+      <iframe src='assets/intro/ibm5150-image.html'></iframe>
+      <p>See, this kind of art is still well-known today, like many other ideas and creatives. In this way, their
+        vitality is conveyed over time and space by the newcomers' passion and cognition.</p>
+      <p>Therefore, we wrote this Simple Ascii Art Maker as a gift to the information age.</p>
+      <img src='assets/intro/office.jpg'>
+      <p>Give it an image, and get a drawing composed of ASCII characters. It just works.</p>
+      <p>This project uses the four-dimensional tree algorithm to get characters corresponding to the graphics,
+        which is a very efficient implementation.</p>
+      <p>What you see here is its online version, where you can upload pictures or videos and watch the results.
+        You could find a <a href='https://github.com/strear/saam'>more powerful command-line
+          version of the ontology</a> open-sourced on GitHub.</p>
+      ")|safe }}
+    </article>
+  </details>
+</main>
+
+<!-- <div class="page-box">
+  <footer>{{ _("Greetings from Huangdu Town.<br> Gansu ICP No.2020004289")|safe }}</footer>
+</div> -->
+{%- endblock -%}

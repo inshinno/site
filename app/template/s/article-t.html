@@ -1,0 +1,98 @@
+{%- extends "cc-t.html" -%}
+
+{%- block title -%}{{ title }}{%- endblock -%}
+
+{%- block nav_mainlink -%}{{ layerpath }}{%- endblock -%}
+
+{%- block nav_title -%}文章区{%- endblock -%}
+
+{%- block head -%}
+<base href="{{ basepath }}/">
+
+<meta name="generator" content="pymd4c">
+
+<link rel="stylesheet" href="https://unpkg.com/prismjs@1.26.0/themes/prism-solarizedlight.css">
+<link rel="stylesheet" href="https://unpkg.com/katex@0.15.2/dist/katex.min.css">
+
+<script defer src="https://unpkg.com/prismjs@1.26.0/components/prism-core.min.js"
+  crossorigin="anonymous"></script>
+<script defer src="https://unpkg.com/prismjs@1.26.0/plugins/autoloader/prism-autoloader.min.js"
+  crossorigin="anonymous"></script>
+
+<script defer src="https://unpkg.com/katex@0.15.2/dist/katex.min.js" crossorigin="anonymous"></script>
+
+<link rel="stylesheet" href="/s/article.css">
+<link rel="stylesheet" href="/s/calcture.css">
+<script src="/s/article.js"></script>
+{%- endblock -%}
+
+{%- block body -%}
+<main>
+  <article class="typeset">
+    {%- if titleimage -%}
+    <img class="titleimage" src="{{ titleimage }}" alt="题图">
+    {%- endif -%}
+
+    <header>
+      <h1>{{ title }}</h1>
+      {%- if subtitle -%}
+      <p>{{ subtitle }}</p>
+      {%- endif -%}
+      <p class="header-stats">
+        <time>{{ date }}</time>
+      </p>
+    </header>
+
+    <section id="toc">
+      <h5>目录</h5>
+      <ol class="shadow-sm">
+      </ol>
+    </section>
+
+    {{ article|safe }}
+  </article>
+
+  <aside>
+    <section>
+      <ul class="article-links">
+        <li class="link-prev-article">
+          {%- if prev -%}
+          <a href="{{ prev['path'] }}">{{ prev['title'] }}</a>
+          {%- else -%}
+          <a>已是第一篇</a>
+          {%- endif -%}
+        </li>
+        <li class="link-next-article">
+          {%- if next -%}
+          <a href="{{ next['path'] }}">{{ next['title'] }}</a>
+          {%- else -%}
+          <a>已是最后一篇</a>
+          {%- endif -%}
+        </li>
+        <li class="tags-wrapper">
+          {%- if True -%}
+          <ol class="tags-list">
+            {%- for tag in tags -%}
+            <li><a href="{{ layerpath }}?{{ [('tag', tag)] | urlencode }}">{{ tag }}</a></li>&MediumSpace;
+            {%- endfor -%}
+          </ol>
+          {%- endif -%}
+        </li>
+      </ul>
+    </section>
+
+    <section class="layer-links">
+      <form action="{{ layerpath }}">
+        <input type="search" id="articleset-search-box" class="form-control" placeholder="在所有文章中搜索..." name="q">
+      </form>
+      <ol class="tags-list">
+        {%- for tag, count in tag_collection.items() -%}
+        <li>
+          <a href="{{ layerpath }}?{{ [('tag', tag)] | urlencode }}">{{ tag }}</a><sup>×{{ count }}</sup>
+        </li>
+        {%- endfor -%}
+      </ol>
+    </section>
+  </aside>
+</main>
+{%- endblock -%}

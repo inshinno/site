@@ -1,0 +1,11 @@
+fastapi
+ffmpeg-python
+babel
+jinja2
+python-multipart
+redis
+python-magic
+aiofiles
+pymd4c
+pillow
+minify_html

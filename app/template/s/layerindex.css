@@ -1,0 +1,57 @@
+@media (min-width: 769px) {
+  article.typeset {
+    padding-left: 12rem;
+    max-width: 600pt !important;
+  }
+
+  article.typeset>#toc {
+    position: sticky;
+    width: 10rem;
+    margin-left: -12rem;
+    height: 0;
+    top: 2rem;
+    left: 0;
+  }
+}
+
+main {
+  margin: auto;
+  max-width: 800pt;
+  display: flex;
+  flex-wrap: wrap;
+}
+
+article.typeset {
+  width: 90%;
+  margin: auto;
+  max-width: 450pt;
+  overflow-wrap: break-word;
+  flex: 0 0 75%;
+}
+
+main>aside {
+  flex: 1 0 25%;
+  min-width: 15rem;
+  max-width: 320pt;
+  font-size: .9rem;
+  margin: 3rem auto;
+  padding: 0 1rem;
+  font-family: var(--ui-font);
+}
+
+main>aside a.btn {
+  display: block;
+  width: 100%;
+  margin: .5rem 0;
+  text-align: left;
+  text-transform: none;
+  font-family: var(--ui-font);
+  font-weight: normal;
+  background-color: var(--paper-highlight-color);
+  color: var(--ink-color) !important;
+}
+
+main>aside .layer-path {
+  color: var(--ink-highlight-washy-color);
+  font-size: smaller;
+}

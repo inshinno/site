@@ -1,0 +1,219 @@
+@charset "utf-8";
+
+:root {
+  color-scheme: light;
+
+  --nav-bg-color: #fafafa;
+
+  --paper-color: #fdfdff;
+  --paper-highlight-color: #f5f5f5;
+
+  --paint-color: #dfe7f5;
+  --paint-washy-color: #f2f2f2;
+  --paint-highlight-color: #bfcfeb;
+  --paint-highlight-washy-color: #dbdbdb;
+
+  --ink-color: black;
+  --ink-washy-color: rgba(0, 0, 0, .36);
+  --ink-highlight-color: #4c8cfa;
+  --ink-highlight-washy-color: #9fb7e1;
+
+  --link-color: #2196f3;
+  --link-highlight-color: #0a6ebd;
+
+  --paint-matching-color-1: #ebcec1;
+  --paint-matching-color-2: #beebd9;
+  --paint-matching-color-3: #ebdcc1;
+
+  --grayscale-25: #3e3e41;
+  --grayscale-35: #57575b;
+  --grayscale-45: #717176;
+
+  --ui-font: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  --common-text-font: Cambria, Cochin, Georgia, Times, 'Times New Roman';
+  --sans-serif-font: 'Noto Sans CJK', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  --monospace-font: 'Fira Code', SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
+}
+
+:root[data-theme=dark] {
+  color-scheme: dark;
+
+  --nav-bg-color: #1f2023;
+
+  --paper-color: #16171a;
+  --paper-highlight-color: #323236;
+
+  --paint-color: #28487f;
+  --paint-washy-color: #292b2f;
+  --paint-highlight-color: #4674c4;
+  --paint-highlight-washy-color: #36363a;
+
+  --ink-color: white;
+  --ink-washy-color: rgba(255, 255, 255, .48);
+  --ink-highlight-color: #4c8cfa;
+  --ink-highlight-washy-color: #4c6da7;
+
+  --link-color: #2196f3;
+  --link-highlight-color: #50abf6;
+
+  --paint-matching-color-1: #c6744e;
+  --paint-matching-color-2: #39b986;
+  --paint-matching-color-3: #d5b67c;
+
+  --grayscale-25: #eeeef1;
+  --grayscale-35: #d4d4d8;
+  --grayscale-45: #b7b7bc;
+}
+
+* {
+  --text-font: var(--common-text-font), serif;
+}
+
+:lang(zh) {
+  --text-font: var(--common-text-font), '宋体', serif;
+}
+
+:lang(ja) {
+  --text-font: var(--common-text-font), 'Yu Mincho', serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  color: var(--ink-color);
+  background-color: var(--paper-color);
+}
+
+#cc-nav {
+  z-index: 1180;
+  font-family: var(--ui-font);
+  padding-left: 5vw;
+  padding-right: 5vw;
+  background-color: var(--nav-bg-color);
+  min-height: 45pt;
+  box-shadow: 0 2pt 4pt 0 rgb(0 0 0 / 8%);
+}
+
+#cc-nav-brand {
+  color: var(--ink-highlight-color);
+}
+
+#cc-nav-brand img {
+  height: 2rem;
+  padding-right: 1rem;
+  margin-right: 1rem;
+  border-right: 3pt solid var(--paint-color);
+}
+
+#cc-nav svg {
+  line-height: 1rem;
+}
+
+#cc-toolbar {
+  margin: 0;
+  margin-inline-start: auto;
+  padding: 0;
+}
+
+#cc-toolbar button {
+  color: var(--ink-color);
+}
+
+#cc-navmenu .dropdown-item.small {
+  padding: .4rem 1.5rem;
+}
+
+#cc-navmenu .dropdown-item::after {
+  content: attr(href);
+  margin-inline-start: .5rem;
+}
+
+#cc-navmenu .dropdown-item::after,
+#cc-navmenu small {
+  font-size: smaller;
+  color: var(--ink-highlight-washy-color);
+}
+
+#cc-navmenu .dropdown-item:focus,
+#cc-navmenu .dropdown-item:hover {
+  background-color: var(--paint-highlight-washy-color);
+}
+
+.dropdown-menu {
+  width: max-content;
+  padding: .5rem 0 1rem 0;
+  background: var(--paper-highlight-color);
+  display: block;
+}
+
+.dropdown-menu:not(.show):not(.unmask) {
+  display: none;
+}
+
+.dropdown-menu.show:not(.unmask),
+.dropdown-menu.unmask:not(.show) {
+  opacity: 0;
+  transform: scale(0);
+}
+
+.dropdown-menu.unmask.show {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.dropdown-menu .dropdown-item {
+  min-height: initial;
+  padding: .8rem 1.5rem;
+}
+
+.dropdown-menu .dropdown-item:not(.disabled) {
+  color: var(--ink-color);
+}
+
+.dropdown-menu .dropdown-item:focus,
+.dropdown-menu .dropdown-item:hover {
+  background-color: var(--paint-highlight-washy-color);
+}
+
+.dropdown-menu .dropdown-item:active {
+  color: var(--ink-color);
+}
+
+.form-control {
+  color: var(--ink-washy-color);
+}
+
+.form-control:focus {
+  color: var(--ink-color);
+}
+
+[data-theme=dark] select#idtype-select {
+  color: var(--ink-color);
+}
+
+[data-theme=dark] select#idtype-select:active,
+[data-theme=dark] select#idtype-select:focus {
+  background-color: whitesmoke;
+  color: black;
+}
+
+a:focus-visible {
+  outline: thin dotted var(--link-color);
+}
+
+main a {
+  text-decoration: none !important;
+  color: var(--link-color);
+  background-image: linear-gradient(to top, var(--paint-color) 3pt, transparent 3pt);
+}
+
+main a:hover {
+  color: var(--link-highlight-color);
+  background-image: linear-gradient(to top, var(--paint-highlight-color) 3pt, transparent 3pt);
+}
+
+main a.btn {
+  background-image: none;
+}
