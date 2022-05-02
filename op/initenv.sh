@@ -7,7 +7,7 @@ docker run --name adoring_lamport --network worldend --network-alias inside --re
 
 # private service: minecraft
 
-docker run --name upbeat_roentgen -e EULA=TRUE -p 25565:25565 -v ~/mcworlds:/worlds:ro -e WORLD=/worlds/basic -e VERSION=LATEST -e MOTD="Das §u§3kalte Melonenland§r von §oMr.Niuq & SeriaOfficial§r" -v /etc/timezone:/etc/timezone:ro -d itzg/minecraft-server
+docker run --name upbeat_roentgen -e EULA=TRUE -e TYPE=PAPER -p 25565:25565 -v ~/mcworlds:/worlds:ro -e WORLD=/worlds/basic -e VERSION=LATEST -e MOTD="Das §u§3kalte Melonenland§r von §oMr.Niuq & SeriaOfficial§r" -v /etc/timezone:/etc/timezone:ro -d itzg/minecraft-server
 
 # -- acme.sh
 # Ali keys to be manually filled with real values
