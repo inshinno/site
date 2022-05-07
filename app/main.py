@@ -18,3 +18,7 @@ route_storage(app)
 route_content(app)
 route_msgboard(app)
 route_botboard(app)
+
+# @app.get('/s/article')
+# async def proc_test():
+#     return 'It works!'
