@@ -28,7 +28,7 @@ def route_storage(app: FastAPI):
             isdir = Path(itempath).is_dir()
 
             items.append({
-                'class': 'folder-item' if isdir else 'file-item',
+                'isdir': isdir,
                 'name': filename,
                 'size': '' if isdir else stat.st_size,
                 'type': 'directory' if isdir else magic.from_file(itempath),
