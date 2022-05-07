@@ -1,0 +1,15 @@
+$(document).ready(function(){const o=new Terminal({disableStdin:!0,cursorStyle:"bar",scrollback:0,lineHeight:1,theme:{foreground:"#dcdcdc",background:"#2c2c2c"}}),c=1600;let w=window.location.search.substring(1).split("&").find(e=>e.startsWith("id=")).split("=")[1];var r,a=new Audio("base/"+w+"/wave.mp3"),v=!1,u=-1,f,i,d,g=[];$("#sound-toggle").prop("disabled",!0),a.onloadedmetadata=function(){v=!0,$("#sound-toggle").prop("disabled",!1)};function C(){for(let n in g)if(g[n].readyState!=1)return g[n];let e=new FileReader;return e.onloadend=n=>i.push(n.target.result),g.push(e),e}let k=new TextDecoder("utf-8");function b(){let e=new Date().getTime()-f,n=[],l=-1,h=0;for(let m=0;m<i.length;m++){let p=new Uint32Array(i[m],0,1)[0];if(p>e){n.push(i[m]);continue}p>e-2*c?(t=k.decode(new Uint8Array(i[m],8)),o.write(t)):(l=Math.max(l,p),h++)}h>10&&(f+=e-l+c/2),!$("#sound-toggle").hasClass("active")&&Math.abs(a.currentTime*1e3-e)>c/2&&(a.currentTime=e/1e3),i.length==0&&d<15?d++:d!=0&&(d=0,$("#sound-toggle").hasClass("active")||(a.muted=!1,a.loop=!1,a.play())),d>=15&&($("#sound-toggle").hasClass("active")||(a.muted=!0,a.loop=!0),u==-1?(r=null,f=-1):o.write("[Bad network, reconnecting.]")),i=n,f!=-1&&setTimeout(b,150/(2*i.length+1))}$("#play").click(function(){$("#mono-toggle, #sound-toggle").prop("disabled",!0),$("#play").fadeOut(200),o.write("\x1B[0m"),s(),r=new WebSocket((window.location.protocol=="http:"?"ws://":"wss://")+window.location.host+"/a/saam/display/channel-s"),r.onopen=function(){o.write("[Preparing buffer...]"),r.send(JSON.stringify({id:w,mono:$("#mono-toggle").hasClass("active"),w:o.cols,h:o.rows}))},r.onmessage=function(e){u=JSON.parse(e.data).fileno,i=[],r.onmessage=l=>{C().readAsArrayBuffer(l.data)},f=new Date().getTime()+c,d=1,setTimeout(b,c)},r.onclose=function(){$("#mono-toggle").prop("disabled",!1),$("#sound-toggle").prop("disabled",!v),$("#play").fadeIn(200),u=-1},$("#sound-toggle").hasClass("active")||(a.muted=!0,a.loop=!0,a.play())}),o.open(document.getElementById("screen"));const y=new FitAddon.FitAddon;o.loadAddon(y),o.write("\x1B[?25l");var S=3600,A=500;function s(e=o.getOption("fontSize")){let n=$("#screen").width()*$("#screen").height(),l=Math.sqrt(n/S),h=Math.sqrt(n/A);e=Math.floor(Math.min(h,Math.max(l,e))),o.setOption("fontSize",e),y.fit(),r&&o.clear(),u!=-1&&$.post("display/channeld",{fileno:u,w:o.cols,h:o.rows})}$(window).resize(()=>s()),o.onResize(()=>s());function z(e){let n=o.getOption("fontSize")+e;s(n)}setTimeout(()=>s(15),500),$("#zoom-in").click(()=>z(-1)),$("#zoom-out").click(()=>z(1)),o.write(`\r
+ o=======================o\r
+\r
+   After confirming that \r
+   the           \r
+  - 'Monochrome' and  \r
+  - 'Audio'      \r
+   switches are in their \r
+   desired state,    \r
+             \r
+   Click the "Play"    \r
+   button to start.    \r
+\r
+ o=======================o\r
+   `),$("#mono-toggle").click(function(){S=$("#mono-toggle").hasClass("active")?3600:6400,s()}),$("#crt-toggle").click(function(){$("#crt-toggle").hasClass("active")?$(".container").removeClass("monitor-mode"):$(".container").addClass("monitor-mode"),s()})});
