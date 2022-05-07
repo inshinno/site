@@ -36,9 +36,9 @@
     </thead>
     <tbody>
       {%- for item in items -%}
-      <tr class="{{ 'folder-item' if isdir else 'file-item' }}">
+      <tr class="{{ 'folder-item' if item['isdir'] else 'file-item' }}">
         <td data-value="{{ item['name'] }}">
-          <a class="btn" href="{{ path if isdir else 'https://srv.strear.cc' + path }}/{{ item['name'] }}">{{ item['name'] }}</a>
+          <a class="btn" href="{{ path if item['isdir'] else 'https://srv.strear.cc' + path }}/{{ item['name'] }}">{{ item['name'] }}</a>
         </td>
         <td data-value="{{ item['size'] }}"></td>
         <td data-value="{{ item['type'] }}" lang="en-US"></td>
