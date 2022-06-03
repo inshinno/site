@@ -7,7 +7,7 @@ docker run --name adoring_lamport --network worldend --network-alias inside --re
 
 # private service: minecraft
 
-docker run -it --name upbeat_roentgen --restart always -e EULA=TRUE -e TYPE=FORGE -p 25565:25565 -p 25565:25565/udp -e MODS="https://media.forgecdn.net/files/3813/6/OreExcavation-1.10.161.jar,https://media.forgecdn.net/files/3796/379/journeymap-1.18.2-5.8.4-forge.jar" -v ~/mcworlds:/worlds:ro -e WORLD=/worlds/basic.zip -e MOTD="Das §u§3kalte Melonenland§r von §oMr.Niuq & SeriaOfficial§r" -e OPS="strear,_Norton_I_" -e ICON=~/site-objects/database/c/pub/dump/coldmelon/basic/assets/server-icon.png -e ENABLE_QUERY=true -v /etc/timezone:/etc/timezone:ro -d itzg/minecraft-server
+docker run -it --name upbeat_roentgen --restart always -e EULA=TRUE -e TYPE=FORGE -p 25565:25565 -p 25565:25565/udp -e MODS="https://media.forgecdn.net/files/3813/6/OreExcavation-1.10.161.jar,https://media.forgecdn.net/files/3796/379/journeymap-1.18.2-5.8.4-forge.jar" -v ~/mcworlds:/worlds:ro -e WORLD=/worlds/basic.zip -e MOTD="Das §u§3kalte Melonenland§r von §oMr.Niuq & SeriaOfficial§r" -e OPS="strear,_Norton_I_" -e ICON=https://srv.strear.cc/c/pub/dump/coldmelon/basic/assets/server-icon.png -e ENABLE_QUERY=true -v /etc/timezone:/etc/timezone:ro -d itzg/minecraft-server
 
 # -- acme.sh
 # Ali keys to be manually filled with real values
