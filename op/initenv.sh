@@ -5,9 +5,7 @@ docker network create worldend
 docker run --name reverent_lamarr --network worldend --network-alias outside -p 443:443 --restart always -v ~/site/nginx-conf/:/etc/nginx/:rw -v ~/site/app:/app/:rw -v ~/site-objects:/app-objects/:rw -v /etc/localtime:/etc/localtime:ro --label sh.acme.autoload.domain=srv -d fholzer/nginx-brotli
 docker run --name adoring_lamport --network worldend --network-alias inside --restart always -v ~/site/app:/app/:rw -v ~/site-objects:/app-objects/:rw -v /etc/localtime:/etc/localtime:ro -d tiangolo/uvicorn-gunicorn-fastapi
 
-# private service: minecraft
-
-docker run -it --name upbeat_roentgen --restart always -e EULA=TRUE -e TYPE=FORGE -p 25565:25565 -p 25565:25565/udp -e MODS="https://media.forgecdn.net/files/3813/6/OreExcavation-1.10.161.jar,https://media.forgecdn.net/files/3803/226/Jade-1.18.2-5.2.0.jar" -v ~/mcworlds:/worlds:ro -e WORLD=/worlds/basic.zip -e MOTD="Das §u§3kalte Melonenland§r von §oMr.Niuq & SeriaOfficial§r" -e OPS="strear,_Norton_I_" -e ICON=https://srv.strear.cc/c/pub/dump/coldmelon/basic/assets/server-icon.png -e ENABLE_QUERY=true -v /etc/timezone:/etc/timezone:ro -d itzg/minecraft-server
+# private service: ...
 
 # -- acme.sh
 # Ali keys to be manually filled with real values
