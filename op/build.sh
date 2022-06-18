@@ -1,6 +1,7 @@
 #!/bin/bash
 
-cd ~/site/app/template
-
-find . \( -name "*.js" -or -name "*.css" \) -type f -print0 |
-  parallel -0 esbuild {} --minify --outfile=../static/{}
+(
+  cd app/template
+  find . \( -name "*.js" -or -name "*.css" \) -type f -print0 |
+    parallel -0 esbuild {} --minify --outfile=../static/{}
+)
