@@ -14,7 +14,8 @@ id: strear_ovo 「<ruby lang="ja">世璃亜<rt>せりあ</rt></ruby>」
 
 PGP 公钥（2022）： [`dfde d6cd 6f55 358a`](https://keyserver.ubuntu.com/pks/lookup?op=get&search=0x62453478802824735e54e0cbdfded6cd6f55358a)。
 
-<!-- <img src="tongji.svg" alt="同济大学" style="height:1.5em"> 本科在读 -->
+<!-- <p><img src="tongji.svg" alt="同济大学" style="height:1.5em"></p> -->
+<!-- <p><img src="bytedance.svg" alt="字节跳动" style="height:1.5em"></p> -->
 
 <style>
   #koishi-sticker {
