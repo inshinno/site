@@ -2,7 +2,7 @@
 # redis silversearcher-ag ffmpeg imagemagick libsdl2-2.0-0 libsdl2-mixer-2.0-0 libsdl2-image-2.0-0
 
 docker network create worldend
-docker run --name reverent_lamarr --network worldend --network-alias outside -p 443:443 --restart always -v ~/site/nginx-conf/:/etc/nginx/:rw -v ~/site/app:/app/:rw -v ~/site-objects:/app-objects/:rw -v /etc/localtime:/etc/localtime:ro --label sh.acme.autoload.domain=srv -d fholzer/nginx-brotli
+docker run --name reverent_lamarr --network worldend --network-alias outside -p 80:80 -p 443:443 --restart always -v ~/site/nginx-conf/:/etc/nginx/:rw -v ~/site/app:/app/:rw -v ~/site-objects:/app-objects/:rw -v /etc/localtime:/etc/localtime:ro --label sh.acme.autoload.domain=srv -d fholzer/nginx-brotli
 docker run --name adoring_lamport --network worldend --network-alias inside --restart always -v ~/site/app:/app/:rw -v ~/site-objects:/app-objects/:rw -v /etc/localtime:/etc/localtime:ro -d tiangolo/uvicorn-gunicorn-fastapi
 
 # private service: ...
