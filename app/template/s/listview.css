@@ -42,7 +42,6 @@ main>aside .layer-links .tags-list {
 
 main>aside .tags-list li {
   display: inline;
-  margin-inline-end: .25em;
 }
 
 main>aside .tags-list li sup:before {

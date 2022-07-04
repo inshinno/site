@@ -89,7 +89,7 @@
         {%- for tag, count in tag_collection.items() -%}
         <li>
           <a href="{{ layerpath }}?{{ [('tag', tag)] | urlencode }}">{{ tag }}</a><sup>×{{ count }}</sup>
-        </li>
+        </li>&ensp;
         {%- endfor -%}
       </ol>
     </section>
