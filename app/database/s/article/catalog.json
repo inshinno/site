@@ -1,6 +1,13 @@
 {
     "type": "article-set",
     "list": {
+    	"as-texture-of-raindrops-or-stars": {
+            "title": "像雨点或星星的织体",
+            "subtitle": "（待填 / WIP）",
+            "titleimage": "medieval-botanical-illustration.jpeg",
+            "date": "2022-7-4",
+            "tags": ["交响曲", "美化"]
+        },
     	"the-little-tree-gakuen": {
             "title": "小树学园",
             "subtitle": "人间会陪伴着它等待的未来慢慢长大",
