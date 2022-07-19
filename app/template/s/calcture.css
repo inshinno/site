@@ -284,7 +284,7 @@ article.typeset .katex-display {
 
 article.typeset blockquote,
 article.typeset .notice-box {
-  font-family: timesi, '楷体', fangsong;
+  font-family: timesi, '楷体', Kai, fangsong;
 }
 
 article.typeset blockquote {
@@ -446,7 +446,7 @@ article.typeset em,
 article.typeset strong {
   font-style: normal;
   font-weight: 400;
-  font-family: timesi, '楷体', fangsong;
+  font-family: timesi, '楷体', Kai, fangsong;
   background-image: linear-gradient(to top, var(--paint-highlight-washy-color) 3pt, transparent 3pt);
 }
 
