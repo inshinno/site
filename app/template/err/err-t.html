@@ -82,12 +82,12 @@
       <br> 错误代码 =
       <a href="https://tools.ietf.org/html/rfc7231#:~:text=|%20{{ errcode }}%20%20|,%0A" target="_blank">HTTP {{ errcode }}</a>
 
-      {%- if errcode == 400 +%} (错误请求)
-      {%- elif errcode == 404 +%} (未找到)
-      {%- elif errcode == 500 +%} (服务器内部错误)
-      {%- elif errcode == 502 +%} (错误网关)
-      {%- elif errcode == 503 +%} (服务不可用)
-      {%- elif errcode == 504 +%} (网关超时)
+      {%- if errcode == 400 %} (错误请求)
+      {%- elif errcode == 404 %} (未找到)
+      {%- elif errcode == 500 %} (服务器内部错误)
+      {%- elif errcode == 502 %} (错误网关)
+      {%- elif errcode == 503 %} (服务不可用)
+      {%- elif errcode == 504 %} (网关超时)
       {%- endif -%}
 
       <strong>
