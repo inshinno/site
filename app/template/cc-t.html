@@ -43,11 +43,7 @@
 
         (new MutationObserver(
           (mutationsList, observer) => {
-            const newAttrVal = document.documentElement.dataset.theme;
-
-            if (newAttrVal !== sessionStorage['theme']) {
-              sessionStorage['theme'] = newAttrVal;
-            }
+            sessionStorage['theme'] = document.documentElement.dataset.theme;
           }
         )).observe(
           document.documentElement,
