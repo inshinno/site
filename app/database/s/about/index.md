@@ -1,4 +1,4 @@
-<img src="101225067_p0.png" id="reimu-sticker" alt="青霊夢"/>
+<img src="101225067_p0.png" id="reimu-sticker" alt="青霊夢" title="pid = 101225067"/>
 
 id: strear_ovo 「<ruby lang="ja">世璃亜<rt>せりあ</rt></ruby>」
 
