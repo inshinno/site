@@ -20,10 +20,10 @@ PGP 公钥（2022）： [`dfde d6cd 6f55 358a`](https://keyserver.ubuntu.com/pks
 <style>
   #reimu-sticker {
     margin: auto;
-    height: 12rem;
+    height: 15.5rem;
   }
 
-  @media (min-width: 481px) {
+  @media (min-width: 581px) {
     #reimu-sticker {
       float: right;
       margin: 0 0 0 1em;
