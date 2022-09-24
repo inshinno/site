@@ -1,4 +1,4 @@
-<img src="koishi.svg" id="koishi-sticker" alt="恋恋的贴纸"/>
+<img src="101225067_p0.png" id="reimu-sticker" alt="青霊夢"/>
 
 id: strear_ovo 「<ruby lang="ja">世璃亜<rt>せりあ</rt></ruby>」
 
@@ -18,13 +18,13 @@ PGP 公钥（2022）： [`dfde d6cd 6f55 358a`](https://keyserver.ubuntu.com/pks
 <!-- <p><img src="bytedance.svg" alt="字节跳动" style="height:1.5em"></p> -->
 
 <style>
-  #koishi-sticker {
+  #reimu-sticker {
     margin: auto;
     height: 12rem;
   }
 
   @media (min-width: 481px) {
-    #koishi-sticker {
+    #reimu-sticker {
       float: right;
       margin: 0 0 0 1em;
     }
