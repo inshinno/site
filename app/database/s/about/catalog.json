@@ -1,12 +1,12 @@
 {
-    "type": "layer",
-    "list": {
-        "index": {
-            "title": "((．) $ (．))",
-            "date": "2021-1-27"
-        },
-        "terms": {
-            "title": "版权和隐私说明"
-        }
+  "type": "layer",
+  "list": {
+    "index": {
+      "title": "hello",
+      "date": "2021-1-27"
+    },
+    "terms": {
+      "title": "版权和隐私说明"
     }
+  }
 }

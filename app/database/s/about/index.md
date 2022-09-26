@@ -2,17 +2,17 @@
 
 id: strear_ovo 「<ruby lang="ja">世璃亜<rt>せりあ</rt></ruby>」
 
-祝福时间和世界……
-
 <!-- <div class="object-frame" id="programming-languages"></div> -->
 
 * E-mail: `fgerne@dd.pbz`（回转 13 位）
 * https://github.com/strear
 * bilibili [@strear_ovo](https://space.bilibili.com/38105178)
-* Discord `strear#7134`
+* discord `strear#7134`
 <!-- * 电台呼号 `(guess?)` -->
 
 PGP 公钥（2022）： [`dfde d6cd 6f55 358a`](https://keyserver.ubuntu.com/pks/lookup?op=get&search=0x62453478802824735e54e0cbdfded6cd6f55358a)。
+
+> 祝福时间和世界……
 
 <!-- <p><img src="tongji.svg" alt="同济大学" style="height:1.5em"></p> -->
 <!-- <p><img src="bytedance.svg" alt="字节跳动" style="height:1.5em"></p> -->
@@ -34,6 +34,10 @@ PGP 公钥（2022）： [`dfde d6cd 6f55 358a`](https://keyserver.ubuntu.com/pks
     article.typeset>#toc {
       display: none;
     }
+  }
+
+  article.typeset blockquote p {
+    text-indent: calc(1rem - 3pt);
   }
 </style>
 
