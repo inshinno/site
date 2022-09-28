@@ -13,7 +13,7 @@ function putHeaderAnchors() {
   ];
   let headers = document.querySelectorAll(headerSelectors);
   let hrefBase = location.href.split('#')[0];
-  let tocList = '<li><a href="' + hrefBase + '#">(顶部)</a>';
+  let tocList = '<li><a href="' + hrefBase + '#">(标题)</a>';
   let prevLayer = headers.length > 0 ? headers[0].tagName : undefined;
 
   headers.forEach(header => {
