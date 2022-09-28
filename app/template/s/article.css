@@ -67,11 +67,16 @@
   }
 }
 
+@media (min-width: 1140px) {
+  main {
+    display: flex;
+    flex-wrap: wrap;
+  }
+}
+
 main {
   margin: auto;
   max-width: 800pt;
-  display: flex;
-  flex-wrap: wrap;
 }
 
 article.typeset {
