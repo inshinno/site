@@ -184,7 +184,7 @@ body {
   color: var(--ink-color);
 }
 
-.form-control {
+.form-control::placeholder {
   color: var(--ink-washy-color);
 }
 
