@@ -145,8 +145,10 @@ body {
 .dropdown-menu {
   width: max-content;
   padding: .5rem 0 1rem 0;
-  background: var(--paper-highlight-color);
+  background: var(--nav-bg-color);
   display: block;
+  box-shadow: 0 0 19px 2px rgb(78 78 78 / 10%);
+  border-radius: 3pt;
 }
 
 .dropdown-menu:not(.show):not(.unmask) {
