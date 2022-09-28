@@ -70,7 +70,7 @@ article.typeset>header {
 }
 
 article.typeset>header h1 {
-  font-size: clamp(2rem, calc(2rem + .42vw - 2.52px), 2.7rem);
+  font-size: clamp(2rem, calc(2rem + .42vw - 5.04px), 2.7rem);
   font-weight: 400;
   margin: clamp(1rem, calc(1rem + .6vw - 3.6px), 2rem) 0;
 }
