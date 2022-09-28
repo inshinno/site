@@ -84,7 +84,7 @@ article.typeset {
 
 main>aside {
   flex: 1 0 25%;
-  min-width: 15rem;
+  min-width: 16rem;
   max-width: 320pt;
   font-size: .9rem;
   margin: 0 auto;
