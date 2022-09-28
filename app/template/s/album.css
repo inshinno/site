@@ -1,3 +1,5 @@
+@charset "utf-8";
+
 main {
   background: var(--paint-washy-color);
   min-height: calc(100vh - 45pt);

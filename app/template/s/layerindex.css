@@ -1,6 +1,8 @@
+@charset "utf-8";
+
 @media (min-width: 769px) {
   article.typeset {
-    padding-left: 12rem;
+    padding-left: 12rem !important;
     max-width: 600pt !important;
   }
 
@@ -27,10 +29,10 @@ main {
 }
 
 article.typeset {
-  width: 90%;
+  padding: 0 2.5rem;
   margin: auto;
+  width: 100%;
   max-width: 450pt;
-  overflow-wrap: break-word;
   flex: 0 0 75%;
 }
 
