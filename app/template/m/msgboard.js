@@ -31,8 +31,8 @@ const NULL_IMAGE = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALA
 window.addEventListener('DOMContentLoaded', initIdField);
 
 function initIdField() {
-  for (let img of document.querySelectorAll('img')) {
-    img.onerror = function () { this.src = ''; };
+  for (let img of document.querySelectorAll('article.typeset img')) {
+    img.onerror = function () { this.src = NULL_IMAGE; };
   }
 
   nameField = document.getElementById('name-field');
@@ -50,10 +50,6 @@ function initIdField() {
   loadMessages();
   initForm();
   idTypeChange();
-
-  fieldAvatar.addEventListener('error', function (e) {
-    e.target.src = NULL_IMAGE;
-  })
 
   window.addEventListener('scroll', function (e) {
     if (!footer.innerText && (
