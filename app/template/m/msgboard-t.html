@@ -7,7 +7,7 @@
 {%- block nav_title -%}共 <output id="num-field">0</output> 条留言{%- endblock -%}
 
 {%- block head -%}
-<script src="https://unpkg.com/blueimp-md5@2.19.0" crossorigin="anonymous"></script>
+<script src="/ex/md5.js"></script>
 
 <link rel="stylesheet" href="/m/msgboard.css">
 <script src="/m/msgboard.js"></script>
@@ -19,7 +19,7 @@
 
     <section class="sender">
       <form class="id-field-wrapper">
-        <img class="avatar">
+        <img class="avatar" alt="头像">
 
         <div onchange="idChange()">
           <label for="name-field">昵称</label>

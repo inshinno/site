@@ -1,6 +1,32 @@
+/**
+  @licstart  The following is the entire license notice for the
+  JavaScript code in this page.
+
+  Copyright (C) 2021
+
+  The JavaScript code in this page is free software: you can
+  redistribute it and/or modify it under the terms of the GNU
+  General Public License (GNU GPL) as published by the Free Software
+  Foundation, either version 3 of the License, or (at your option)
+  any later version.  The code is distributed WITHOUT ANY WARRANTY;
+  without even the implied warranty of MERCHANTABILITY or FITNESS
+  FOR A PARTICULAR PURPOSE.  See the GNU GPL for more details.
+
+  As additional permission under GNU GPL version 3 section 7, you
+  may distribute non-source (e.g., minimized or compacted) forms of
+  that code without the copy of the GNU GPL normally required by
+  section 4, provided you include this license notice and a URL
+  through which recipients can access the Corresponding Source.   
+
+  @licend  The above is the entire license notice for the
+  JavaScript code in this page.
+ */
+
 var nameField, idTypeSelect, idField, msgField, charCounter;
 var saveToggle, commitButton, fieldAvatar, cookieMsg, numField, footer;
 var loadedIndex = 0;
+
+const NULL_IMAGE = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
 
 window.addEventListener('DOMContentLoaded', initIdField);
 
@@ -22,8 +48,12 @@ function initIdField() {
   footer = document.querySelector('article.typeset footer');
 
   loadMessages();
-  initSavedId();
+  initForm();
   idTypeChange();
+
+  fieldAvatar.addEventListener('error', function (e) {
+    e.target.src = NULL_IMAGE;
+  })
 
   window.addEventListener('scroll', function (e) {
     if (!footer.innerText && (
@@ -39,7 +69,7 @@ function idTypeChange(typeno = idTypeSelect.selectedIndex) {
   idField.type = ['email', 'number', 'text'][typeno];
 }
 
-function reportIdValidity() {
+function formValid() {
   return idField.reportValidity() && nameField.reportValidity();
 }
 
@@ -58,14 +88,14 @@ function updateFieldAvatar() {
   if (idField.checkValidity()) {
     fieldAvatar.src = getAvatarURL(idTypeSelect.selectedIndex, idField.value);
   } else {
-    fieldAvatar.removeAttribute('src');
+    fieldAvatar.src = NULL_IMAGE;
   }
 }
 
 function idChange() {
   updateFieldAvatar();
 
-  if (reportIdValidity()) {
+  if (formValid()) {
     if (saveToggle.checked) {
       updateIdSaves();
     }
@@ -74,7 +104,7 @@ function idChange() {
 
 function saveToggled() {
   if (saveToggle.checked) {
-    if (!reportIdValidity()) {
+    if (!formValid()) {
       saveToggle.checked = false;
       return;
     }
@@ -94,14 +124,14 @@ function getCookie(name) {
     new RegExp('(?:(?:^|.*;\\s*)' + name + '\\s*\\=\\s*([^;]*).*$)|^.*$'), '$1'));
 }
 
-function initSavedId() {
+function initForm() {
   if (document.cookie) {
     saveToggle.checked = true;
     nameField.value = getCookie('name');
     idTypeSelect.selectedIndex = getCookie('idType');
     idField.value = getCookie('id');
-    updateFieldAvatar();
   }
+  updateFieldAvatar();
 }
 
 function updateIdSaves() {
@@ -127,7 +157,7 @@ function msgFieldChanged() {
 }
 
 function messageSubmit() {
-  if (!reportIdValidity() && msgField.reportValidity()) return false;
+  if (!formValid() && msgField.reportValidity()) return false;
 
   let form = new FormData();
   form.append('name', nameField.value);

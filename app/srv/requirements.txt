@@ -9,3 +9,4 @@ aiofiles
 pymd4c
 pillow
 minify_html
+requests

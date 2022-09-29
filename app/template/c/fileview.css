@@ -155,7 +155,7 @@
   border-collapse: separate;
   padding: 0 .5rem;
   width: 100%;
-  height: fit-content;
+  height: min-content;
   overflow: auto;
 }
 

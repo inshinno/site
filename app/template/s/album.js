@@ -1,99 +1,49 @@
-var locationNames = new Map();
-var captionsValid = true;
-var apiCallDelay = 0;
+/*!
+  @licstart  The following is the entire license notice for the
+  JavaScript code in this page.
+
+  Copyright (C) 2021
+
+  The JavaScript code in this page is free software: you can
+  redistribute it and/or modify it under the terms of the GNU
+  General Public License (GNU GPL) as published by the Free Software
+  Foundation, either version 3 of the License, or (at your option)
+  any later version.  The code is distributed WITHOUT ANY WARRANTY;
+  without even the implied warranty of MERCHANTABILITY or FITNESS
+  FOR A PARTICULAR PURPOSE.  See the GNU GPL for more details.
+
+  As additional permission under GNU GPL version 3 section 7, you
+  may distribute non-source (e.g., minimized or compacted) forms of
+  that code without the copy of the GNU GPL normally required by
+  section 4, provided you include this license notice and a URL
+  through which recipients can access the Corresponding Source.   
+
+  @licend  The above is the entire license notice for the
+  JavaScript code in this page.
+ */
 
 window.addEventListener('DOMContentLoaded', imgInit);
 
 function imgInit() {
   for (let img of document.querySelectorAll('article.typeset>img')) {
     let date = img.dataset.date;
-    let location = img.dataset.location;
 
     if (date) {
       date = date.split(' ', 1)[0].replace(/:/g, '-');
       img.dataset.date = new Date(date).toLocaleDateString();
     }
-
-    if (location) {
-      location = location.slice(1, -1);
-
-      let segs = location.split('(');
-      let lat = segs[1].split(')')[0].split(', ');
-      let lng = segs[2].split(')')[0].split(', ');
-      let north = segs[0][4] != 'S';
-      let east = segs[1].split('3: \'')[1][0] != 'W';
-
-      lat = (north ? 1 : -1)
-        * (parseInt(lat[0]) + parseInt(lat[1]) / 60 + parseInt(lat[2]) / 3600);
-      lng = (east ? 1 : -1)
-        * (parseInt(lng[0]) + parseInt(lng[1]) / 60 + parseInt(lng[2]) / 3600);
-
-      img.dataset.location = lat + ',' + lng;
-
-      addMapApiCall(img.dataset.location);
-    }
   }
 
   refreshCaptions();
-}
-
-function addMapApiCall(location) {
-  apiCallDelay += 300;
-
-  setTimeout(function () {
-    let mapApiCall = document.createElement('script');
-    mapApiCall.src = 'https://apis.map.qq.com/ws/geocoder/v1/?location=' +
-      location + '&key=6KNBZ-UM6KW-NHSRB-OO5AW-S3YCS-VPB2Z&output=jsonp';
-    mapApiCall.defer = true;
-
-    document.head.appendChild(mapApiCall);
-
-    apiCallDelay -= 300;
-  }, apiCallDelay);
-}
-
-function QQmap(data) {
-  let addr = Object.values(data.result.address_component);
-  addr.pop();
-  addr = addr.filter(n => n).join(',');
-
-  let coord = data.result.location;
-  coord = coord.lat.toFixed(6) + ',' + coord.lng.toFixed(6);
-
-  locationNames.set(coord, addr);
-
-  refreshCaptions();
-}
-
-function getLocationName(coord) {
-  if (!coord) return coord;
-
-  coord = coord.split(',', 2);
-
-  let lat = parseFloat(coord[0]).toFixed(6);
-  if (lat === 'NaN') return coord;
-
-  let lng = parseFloat(coord[1]).toFixed(6);
-
-  coord = lat + ',' + lng;
-  return locationNames.has(coord) ? locationNames.get(coord) : coord;
 }
 
 function refreshCaptions() {
-  if (captionsValid) {
-    captionsValid = false;
-    setTimeout(refreshCaptionsWorker, 100);
-  }
-}
-
-function refreshCaptionsWorker() {
   let insertionList = Array
     .from(document.querySelectorAll('article.typeset>img'))
     .reduce((acc, cur) => {
       if (acc.length == 0
         || acc[acc.length - 1].dataset.date != cur.dataset.date
-        || getLocationName(acc[acc.length - 1].dataset.location)
-        != getLocationName(cur.dataset.location)) {
+        || acc[acc.length - 1].dataset.location != cur.dataset.location) {
         acc.push(cur);
       }
       return acc;
@@ -111,15 +61,11 @@ function refreshCaptionsWorker() {
     return;
   }
 
-  for (let img of insertionList) {
-    let caption = '<figcaption><date>'
-      + (img.dataset.date ? img.dataset.date : '加载中...')
-      + '</date>';
+  for (const img of insertionList) {
+    let caption = `<figcaption><date>${img.dataset.date}</date>`;
 
     if (img.dataset.location) {
-      caption += '<address>'
-        + getLocationName(img.dataset.location)
-        + '</address>';
+      caption += `<address>${img.dataset.location}</address>`;
     }
     caption += '</figcaption>';
 
@@ -132,6 +78,4 @@ function refreshCaptionsWorker() {
       '<figcaption class="title">' + img.title + '</figcaption>'
     );
   }
-
-  captionsValid = true;
 }

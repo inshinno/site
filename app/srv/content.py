@@ -1,3 +1,4 @@
+from hashlib import md5
 from fastapi import FastAPI, HTTPException
 from fastapi.requests import Request
 from fastapi.responses import HTMLResponse
@@ -8,6 +9,7 @@ import os
 import json
 import md4c
 import re
+import requests
 import subprocess
 import time
 
@@ -110,38 +112,84 @@ def route_content(app: FastAPI):
             next=next_article
         ))
 
+    coord_desc = {}
+
+    def get_coord_desc(record):
+
+        def get_gps_exif_index(name):
+            for tag, tagName in ExifTags.GPSTAGS.items():
+                if tagName == name:
+                    return tag
+            return None
+
+        EXIF_LATITUDE_REF = get_gps_exif_index('GPSLatitudeRef')
+        EXIF_LATITUDE = get_gps_exif_index('GPSLatitude')
+        EXIF_LONGITUDE_REF = get_gps_exif_index('GPSLongitudeRef')
+        EXIF_LONGITUDE = get_gps_exif_index('GPSLongitude')
+
+        lat = record.get(EXIF_LATITUDE)
+        lng = record.get(EXIF_LONGITUDE)
+        north = record.get(EXIF_LATITUDE_REF) != 'S'
+        east = record.get(EXIF_LONGITUDE_REF) != 'W'
+
+        lat = (1 if north else -1) * float(lat[0] + lat[1] / 60 + lat[2] / 3600)
+        lng = (1 if east else -1) * float(lng[0] + lng[1] / 60 + lng[2] / 3600)
+        coord = (round(lat, 6), round(lng, 6))
+
+        if coord not in coord_desc:
+            try:
+                api_path = '/ws/geocoder/v1/?key=6KNBZ-UM6KW-NHSRB-OO5AW-S3YCS-VPB2Z&location=%f,%f' % coord
+                api_sk = 'o6mbi2QTlnL0A7hjBLRQodSloyawjM7'
+
+                api_url = api_url = 'https://apis.map.qq.com%s&sig=%s' % (api_path, md5((api_path + api_sk).encode()).hexdigest())
+                map_data = requests.get(api_url, timeout=0.2).json()['result']
+
+                if 'formatted_addresses' in map_data and 'recommend' in map_data['formatted_addresses']:
+                    coord_desc[coord] = map_data['formatted_addresses']['recommend']
+                else:
+                    coord_desc[coord] = ','.join(filter(None, map_data['address_component'].values()))
+
+            except:
+                pass
+
+        return coord_desc.get(coord) or coord
+
     def patch_albumpage(catalog, basepath, datapath, layerpath, query):
 
         images = catalog['list']
-        page_count = int(len(images) / 10) + 1
+        page_count = int((len(images) - 1) / 10) + 1
         page = int(query['p']) if 'p' in query else 1
 
         index = (page - 1) * 10
         images = dict(list(images.items())[index: index + 10])
 
-        exif_tags = ExifTags.TAGS
-        exif_tag_keys = list(exif_tags.keys())
-        exif_tag_values = list(exif_tags.values())
+        def get_exif_index(name):
+            for tag, tagName in ExifTags.TAGS.items():
+                if tagName == name:
+                    return tag
+            return None
 
-        def get_exif_index(tag):
-            return exif_tag_keys[exif_tag_values.index(tag)]
+        EXIF_DATEKEY = get_exif_index('DateTimeOriginal')
+        EXIF_GPSKEY = get_exif_index('GPSInfo')
 
-        exif_datekey = get_exif_index('DateTimeOriginal')
-        exif_lockey = get_exif_index('GPSInfo')
         internalpath = PurePath('database', './' + basepath.as_posix())
 
         for imgname, datadict in images.items():
             imgpath = Path(internalpath, imgname)
             exif = Image.open(imgpath)._getexif()
 
-            date = exif.get(exif_datekey)
+            date = exif.get(EXIF_DATEKEY)
             if not date:
                 date = time.gmtime(imgpath.stat().st_ctime)
                 date = time.strftime('%Y-%m-%d %H:%M:%S', date)
 
+            coord = exif.get(EXIF_GPSKEY)
+            if coord:
+                coord = get_coord_desc(coord)
+
             datadict.update({
                 'date': date,
-                'location': exif.get(exif_lockey),
+                'location': coord,
             })
 
         return HTMLResponse(cc_render(
@@ -247,7 +295,7 @@ def route_content(app: FastAPI):
         articles = []
 
         article_dict = select_article(catalog['list'], query, datapath)
-        page_count = int(len(article_dict) / 10) + 1
+        page_count = int((len(article_dict) - 1) / 10) + 1
         page = query['p'] if 'p' in query else 1
 
         index = (page - 1) * 10

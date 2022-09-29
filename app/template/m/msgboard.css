@@ -19,8 +19,8 @@ article.typeset img.avatar {
   border-radius: 1.5rem;
 }
 
-article.typeset .avatar:not([src]) {
-  content: url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZlcnNpb249IjEuMSIgd2lkdGg9IjEwMCIgaGVpZ2h0PSIxMDAiPgo8cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgZmlsbD0icmdiYSgxMjcsMTI3LDEyNywuMTIpIiAvPgo8Y2lyY2xlIGN4PSI1MCIgY3k9IjQwIiByPSIyMCIgZmlsbD0icmdiYSgxMjcsMTI3LDEyNywuMSkiIC8+CjxjaXJjbGUgY3g9IjUwIiBjeT0iOTUiIHI9IjMwIiBmaWxsPSJyZ2JhKDEyNywxMjcsMTI3LC4xKSIgLz4KPC9zdmc+IA==);
+article.typeset .avatar[src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"] {
+  background: url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZlcnNpb249IjEuMSIgd2lkdGg9IjEwMCIgaGVpZ2h0PSIxMDAiPgo8cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgZmlsbD0icmdiYSgxMjcsMTI3LDEyNywuMTIpIiAvPgo8Y2lyY2xlIGN4PSI1MCIgY3k9IjQwIiByPSIyMCIgZmlsbD0icmdiYSgxMjcsMTI3LDEyNywuMSkiIC8+CjxjaXJjbGUgY3g9IjUwIiBjeT0iOTUiIHI9IjMwIiBmaWxsPSJyZ2JhKDEyNywxMjcsMTI3LC4xKSIgLz4KPC9zdmc+IA==) no-repeat center / 100%;
 }
 
 article.typeset .sender {

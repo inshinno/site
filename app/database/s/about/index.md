@@ -32,7 +32,8 @@ PGP 公钥（2022）： [`dfde d6cd 6f55 358a`](https://keyserver.ubuntu.com/pks
   
   @media (max-width: 768px) {
     article.typeset>#toc {
-      display: none;
+      height: 0;
+      overflow: hidden;
     }
   }
 

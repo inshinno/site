@@ -6,12 +6,19 @@ loader_cache = {}
 template_cache = {}
 
 
+def add_scripts_legal_info(html: str) -> str:
+    return html.replace(
+        '<script>',
+        '<script>// @license magnet:?xt=urn:btih:1f739d935676111cfff4b4693e3816e664797050&dn=gpl-3.0.txt GPL-v3-or-Later\n'
+    ).replace('</script>', '// @license-end</script>')
+
+
 def cc_render(template_path: str, template_name: str, **kwargs) -> str:
     if template_path not in loader_cache:
         loader_cache[template_path] = Environment(
             loader=FileSystemLoader(['template', 'template/' + template_path])
         )
-    
+
     if template_path not in template_cache:
         template_cache[template_path] = {}
 
@@ -20,7 +27,7 @@ def cc_render(template_path: str, template_name: str, **kwargs) -> str:
             loader_cache[template_path].get_template(template_name)
         )
 
-    return minify_html.minify(
+    return add_scripts_legal_info(minify_html.minify(
         template_cache[template_path][template_name].render(**kwargs),
         minify_js=True, minify_css=True, keep_comments=True
-    )
+    ))
