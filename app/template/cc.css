@@ -179,11 +179,11 @@ body {
   padding: .5rem 1.5rem;
 }
 
-.dropdown-menu .dropdown-item:not(.small) + .dropdown-item.small {
+.dropdown-menu .dropdown-item:not(.small)+.dropdown-item.small {
   padding-block-start: .75rem;
 }
 
-.dropdown-menu .dropdown-item.small + .dropdown-item:not(.small) {
+.dropdown-menu .dropdown-item.small:has(+.dropdown-item:not(.small)) {
   padding-block-end: .75rem;
 }
 
