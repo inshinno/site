@@ -14,7 +14,7 @@
 
 在本站公开提供的所有功能中，只有留言板功能需要用到用户的身份信息。
 
-留言时的身份信息包括用户在 <slot id="userid-types">网站提供的数种</slot> 账号之中所选的一种。这些信息由用户主动填写，可选择在用户的设备上本地保存。
+留言时的身份信息包括用户在网站提供的数种账号之中所选的一种。这些信息由用户主动填写，可选择在用户的设备上本地保存。
 
 仅在用户留言时，这些信息被传输到网站服务器上。这时，它们将用于识别用户的身份，并可以用作在每条留言上提供所显示的头像。
 
@@ -23,19 +23,3 @@
 用户随时可以通过本站提供的联系方式，请求网站提供者删除已经提交的个人数据，但因管理、法规或安全需要而必须保留的数据除外。
 
 除此之外，本站不保留任何能用于精确识别访问者的信息。
-
-<script defer>
-    fetch('/m').then(r => r.text())
-        .then(r => {
-            let msgboardPage = (new DOMParser()).parseFromString(r, 'text/html');
-            let idtypes = msgboardPage.getElementById('idtype-select');
-            let idtypeList = '';
-
-            for (const option of idtypes) {
-                idtypeList += option.innerText + '、';
-            }
-
-            idtypeList = idtypeList.slice(0, -1);
-            document.getElementById('userid-types').innerText = idtypeList;
-        });
-</script>
