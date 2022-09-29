@@ -21,7 +21,7 @@ article.typeset>* {
 
 article.typeset>figcaption {
   width: fit-content;
-  padding: .8rem;
+  padding: .8rem .6rem;
   background: var(--paper-color);
   border-radius: 3pt;
   font-size: .9rem;
@@ -36,8 +36,8 @@ article.typeset>figcaption.title {
 }
 
 article.typeset>figcaption>* {
-  display: inline;
-  margin: .4rem;
+  display: inline-block;
+  margin: .2rem .4rem;
 }
 
 article.typeset>.placeholder {
