@@ -1,5 +1,6 @@
 from jinja2 import Environment, FileSystemLoader
 import minify_html
+import re
 
 # won't update once loaded until restart
 loader_cache = {}
