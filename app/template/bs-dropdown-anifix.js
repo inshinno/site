@@ -22,7 +22,7 @@
   JavaScript code in this page.
  */
 
-  const dropdownFollower = function (mutationsList, observer) {
+const dropdownFollower = function (mutationsList, observer) {
   for (const mutation of mutationsList) {
     if (
       Math.sign(mutation.target.className.indexOf('show'))
