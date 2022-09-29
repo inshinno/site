@@ -6,11 +6,11 @@ loader_cache = {}
 template_cache = {}
 
 
-script_pattern = re.compile('<script>(.*?)</script>')
+script_pattern = re.compile('<script(.*?)>(.+?)</script>')
 
 def add_scripts_legal_info(html: str) -> str:
     return script_pattern.sub(
-        '<script>// @license magnet:?xt=urn:btih:1f739d935676111cfff4b4693e3816e664797050&dn=gpl-3.0.txt GPL-v3-or-Later\n\\1// @license-end</script>',
+        '<script\\1>// @license magnet:?xt=urn:btih:1f739d935676111cfff4b4693e3816e664797050&dn=gpl-3.0.txt GPL-v3-or-Later\n\\2// @license-end</script>',
         html
     )
 
