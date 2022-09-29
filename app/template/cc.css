@@ -123,7 +123,7 @@ body {
 }
 
 #cc-navmenu .dropdown-item.small {
-  padding: .4rem 1.5rem;
+  padding: .5rem 1.5rem;
 }
 
 #cc-navmenu .dropdown-item::after {
@@ -168,7 +168,15 @@ body {
 
 .dropdown-menu .dropdown-item {
   min-height: initial;
-  padding: .8rem 1.5rem;
+  padding: .75rem 1.5rem;
+}
+
+.dropdown-menu .dropdown-item:not(.small) + .dropdown-item.small {
+  padding-inline-start: .75rem;
+}
+
+.dropdown-menu .dropdown-item.small + .dropdown-item:not(.small) {
+  padding-inline-end: .75rem;
 }
 
 .dropdown-menu .dropdown-item:not(.disabled) {
