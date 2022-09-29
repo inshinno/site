@@ -7,7 +7,7 @@ loader_cache = {}
 template_cache = {}
 
 
-script_pattern = re.compile('<script(.*?)>(.+?)</script>')
+script_pattern = re.compile('<script([^>]*?)>(?!</)(.+?)</script>')
 
 def add_scripts_legal_info(html: str) -> str:
     return script_pattern.sub(
