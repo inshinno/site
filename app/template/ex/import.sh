@@ -5,7 +5,7 @@ get() {
   URL=$2$3
   FILENAME=$3
 
-  wget -N $URL
+  wget $URL -O $FILENAME
 
   if [ $LICENSE != '_' ]; then
 
@@ -19,6 +19,8 @@ get() {
   fi
 }
 
+mkdir -p fonts
+
 get MIT https://unpkg.com/bootstrap@5.0.2/dist/js/ bootstrap.bundle.min.js &
 get _ https://unpkg.com/bootstrap-material-design@4.1.3/dist/css/ bootstrap-material-design.min.css &
 
@@ -28,6 +30,26 @@ get MIT https://unpkg.com/prismjs@1.29.0/plugins/autoloader/ prism-autoloader.mi
 
 get _ https://unpkg.com/katex@0.16.2/dist/ katex.min.css &
 get MIT https://unpkg.com/katex@0.16.2/dist/ katex.min.js &
+
+get _ https://unpkg.com/katex@0.16.2/dist/ fonts/KaTeX_AMS-Regular.woff2 &
+get _ https://unpkg.com/katex@0.16.2/dist/ fonts/KaTeX_Caligraphic-Bold.woff2 &
+get _ https://unpkg.com/katex@0.16.2/dist/ fonts/KaTeX_Caligraphic-Regular.woff2 &
+get _ https://unpkg.com/katex@0.16.2/dist/ fonts/KaTeX_Fraktur-Bold.woff2 &
+get _ https://unpkg.com/katex@0.16.2/dist/ fonts/KaTeX_Fraktur-Regular.woff2 &
+get _ https://unpkg.com/katex@0.16.2/dist/ fonts/KaTeX_Main-Bold.woff2 &
+get _ https://unpkg.com/katex@0.16.2/dist/ fonts/KaTeX_Main-BoldItalic.woff2 &
+get _ https://unpkg.com/katex@0.16.2/dist/ fonts/KaTeX_Main-Italic.woff2 &
+get _ https://unpkg.com/katex@0.16.2/dist/ fonts/KaTeX_Main-Regular.woff2 &
+get _ https://unpkg.com/katex@0.16.2/dist/ fonts/KaTeX_Math-BoldItalic.woff2 &
+get _ https://unpkg.com/katex@0.16.2/dist/ fonts/KaTeX_Math-Italic.woff2 &
+get _ https://unpkg.com/katex@0.16.2/dist/ fonts/KaTeX_SansSerif-Bold.woff2 &
+get _ https://unpkg.com/katex@0.16.2/dist/ fonts/KaTeX_SansSerif-Italic.woff2 &
+get _ https://unpkg.com/katex@0.16.2/dist/ fonts/KaTeX_Script-Regular.woff2 &
+get _ https://unpkg.com/katex@0.16.2/dist/ fonts/KaTeX_Size1-Regular.woff2 &
+get _ https://unpkg.com/katex@0.16.2/dist/ fonts/KaTeX_Size2-Regular.woff2 &
+get _ https://unpkg.com/katex@0.16.2/dist/ fonts/KaTeX_Size3-Regular.woff2 &
+get _ https://unpkg.com/katex@0.16.2/dist/ fonts/KaTeX_Size4-Regular.woff2 &
+get _ https://unpkg.com/katex@0.16.2/dist/ fonts/KaTeX_Typewriter-Regular.woff2 &
 
 get MIT https://unpkg.com/ansi_up@5.1.0/ ansi_up.js &
 
