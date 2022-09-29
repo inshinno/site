@@ -5,7 +5,7 @@ get() {
   URL=$2$3
   FILENAME=$3
 
-  wget $URL -O $FILENAME
+  wget -N $URL -O $FILENAME
 
   if [ $LICENSE != '_' ]; then
 
@@ -34,7 +34,13 @@ get _ https://unpkg.com/bootstrap-material-design@4.1.3/dist/css/ bootstrap-mate
 
 get _ https://unpkg.com/prismjs@1.29.0/themes/ prism-solarizedlight.css &
 get MIT https://unpkg.com/prismjs@1.29.0/components/ prism-core.min.js &
-get MIT https://unpkg.com/prismjs@1.29.0/plugins/autoloader/ prism-autoloader.min.js &
+
+(
+  get MIT https://unpkg.com/prismjs@1.29.0/plugins/autoloader/ prism-autoloader.min.js
+
+  PRISM_INJECT="Prism.plugins.autoloader.languages_path='https://unpkg.com/prismjs@1.29.0/components/';"
+  grep -q $PRISM_INJECT prism-autoloader.min.js || sed -i "8i\\$PRISM_INJECT" prism-autoloader.min.js
+)&
 
 get _ https://unpkg.com/katex@0.16.2/dist/ katex.min.css &
 get MIT https://unpkg.com/katex@0.16.2/dist/ katex.min.js &
