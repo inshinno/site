@@ -61,7 +61,7 @@ article.typeset>#toc>ol>li:first-child>a {
 }
 
 article.typeset>header {
-  margin: clamp(3rem, calc(3rem + 1.08vw - 6.48px), 4.8rem) 0 1.8rem 0;
+  margin: clamp(2.8rem, calc(2.8rem + 1.08vw - 6.48px), 4.6rem) 0 clamp(1.6rem, calc(1.6rem + 1.08vw - 6.48px), 3.4rem) 0;
   border: 0pt;
   border-image: linear-gradient(to right, var(--paint-color) 20%, transparent 20%) 30 30 stretch;
   border-bottom: 3pt solid var(--paint-color);
