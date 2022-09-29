@@ -122,10 +122,6 @@ body {
   color: var(--ink-color);
 }
 
-#cc-navmenu .dropdown-item.small {
-  padding: .5rem 1.5rem;
-}
-
 #cc-navmenu .dropdown-item::after {
   content: attr(href);
   margin-inline-start: .5rem;
@@ -135,11 +131,6 @@ body {
 #cc-navmenu small {
   font-size: smaller;
   color: var(--ink-highlight-washy-color);
-}
-
-#cc-navmenu .dropdown-item:focus,
-#cc-navmenu .dropdown-item:hover {
-  background-color: var(--paint-highlight-washy-color);
 }
 
 .dropdown-menu {
@@ -171,14 +162,6 @@ body {
   padding: .75rem 1.5rem;
 }
 
-.dropdown-menu .dropdown-item:not(.small) + .dropdown-item.small {
-  padding-block-start: .75rem;
-}
-
-.dropdown-menu .dropdown-item.small + .dropdown-item:not(.small) {
-  padding-block-end: .75rem;
-}
-
 .dropdown-menu .dropdown-item:not(.disabled) {
   color: var(--ink-color);
 }
@@ -190,6 +173,23 @@ body {
 
 .dropdown-menu .dropdown-item:active {
   color: var(--ink-color);
+}
+
+.dropdown-menu .dropdown-item.small {
+  padding: .5rem 1.5rem;
+}
+
+.dropdown-menu .dropdown-item:not(.small) + .dropdown-item.small {
+  padding-block-start: .75rem;
+}
+
+.dropdown-menu .dropdown-item.small + .dropdown-item:not(.small) {
+  padding-block-end: .75rem;
+}
+
+.dropdown-menu .dropdown-item:focus,
+.dropdown-menu .dropdown-item:hover {
+  background-color: var(--paint-highlight-washy-color);
 }
 
 .form-control::placeholder {
