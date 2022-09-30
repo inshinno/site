@@ -1,10 +1,4 @@
-/*!
-  @licstart The following is the entire license notice for the JavaScript code in this page.
-  Copyright
-  MIT License
-  Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions: The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
-  @licend The above is the entire license notice for the JavaScript code in this page.
-*/
+// @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&dn=expat.txt Expat
 /*
  * JavaScript MD5
  * https://github.com/blueimp/JavaScript-MD5
@@ -407,3 +401,4 @@
     $.md5 = md5
   }
 })(this)
+// @license-end
