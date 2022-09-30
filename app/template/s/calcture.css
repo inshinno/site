@@ -426,7 +426,7 @@ article.typeset table {
   border-top: 3pt solid var(--paint-highlight-color);
   border-bottom: 3pt solid var(--paint-highlight-color);
   border-collapse: collapse;
-  width: fit-content;
+  width: max-content;
 }
 
 article.typeset table th,
