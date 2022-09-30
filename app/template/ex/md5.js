@@ -1,4 +1,4 @@
-// @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&dn=expat.txt Expat
+// @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&dn=expat.txt MIT
 /*
  * JavaScript MD5
  * https://github.com/blueimp/JavaScript-MD5
@@ -401,4 +401,4 @@
     $.md5 = md5
   }
 })(this)
-// @license-end
+// @license-end @preserve

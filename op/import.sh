@@ -10,10 +10,10 @@ get() {
   if [ $LICENSE != '_' ]; then
 
     if [ $LICENSE == 'MIT' ]; then
-      LICENSE_TEXT='// @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&dn=expat.txt Expat'
+      LICENSE_TEXT='// @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&dn=expat.txt MIT'
     fi
 
-    LICENSE_END='// @license-end'
+    LICENSE_END='// @license-end @preserve'
 
     if ! (diff <(head -n1 $FILENAME) <(echo $LICENSE_TEXT) >/dev/null); then
       sed -i -e "1i\\$LICENSE_TEXT" -e "\$a\\$LICENSE_END" $FILENAME
@@ -30,20 +30,19 @@ get_s() {
 
 (
   cd app/template/ex || exit
-  mkdir -p ../../static/ex/fonts
+  mkdir -p ../../static/ex/fonts components
 
   get MIT https://unpkg.com/bootstrap@5.0.2/dist/js/ bootstrap.bundle.min.js &
   get _ https://unpkg.com/bootstrap-material-design@4.1.3/dist/css/ bootstrap-material-design.min.css &
 
   get _ https://unpkg.com/prismjs@1.29.0/themes/ prism-solarizedlight.css &
   get MIT https://unpkg.com/prismjs@1.29.0/components/ prism-core.min.js &
-
-  (
-    get MIT https://unpkg.com/prismjs@1.29.0/plugins/autoloader/ prism-autoloader.min.js
-
-    PRISM_INJECT="Prism.plugins.autoloader.languages_path='https://unpkg.com/prismjs@1.29.0/components/';"
-    grep -q $PRISM_INJECT prism-autoloader.min.js || sed -i "2a\\$PRISM_INJECT" prism-autoloader.min.js
-  )&
+  get MIT https://unpkg.com/prismjs@1.29.0/plugins/autoloader/ prism-autoloader.min.js &
+  
+  get MIT https://unpkg.com/prismjs@1.29.0/ components/prism-clike.min.js &
+  get MIT https://unpkg.com/prismjs@1.29.0/ components/prism-haskell.min.js &
+  get MIT https://unpkg.com/prismjs@1.29.0/ components/prism-c.min.js &
+  get MIT https://unpkg.com/prismjs@1.29.0/ components/prism-cpp.min.js &
 
   get _ https://unpkg.com/katex@0.16.2/dist/ katex.min.css &
   get MIT https://unpkg.com/katex@0.16.2/dist/ katex.min.js &
