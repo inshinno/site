@@ -6,7 +6,10 @@
 ![CC BY-SA 4.0 标志](https://licensebuttons.net/l/by-sa/4.0/80x15.png)
 
 * 如无特别说明，所有程序源码以 [MIT 许可证](https://opensource.org/licenses/MIT) 提供。  
-![MIT 许可证标志](https://img.shields.io/badge/license-MIT-blue)
+![MIT 许可证标志](https://img.shields.io/badge/license-MIT-yellow)
+
+* 网站本身的前端 JavaScript 脚本以 [GNU 通用公共许可证（第 3 版）](https://www.gnu.org/licenses/gpl-3.0.html) 提供。  
+![MIT 许可证标志](https://img.shields.io/badge/license-GPLv3-blue)
 
 本站的转载内容遵循其来源的版权许可。
 
