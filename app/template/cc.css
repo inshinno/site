@@ -85,13 +85,13 @@ html {
 body {
   color: var(--ink-color);
   background-color: var(--paper-color);
+  text-align: start;
 }
 
 #cc-nav {
   z-index: 1180;
   font-family: var(--ui-font);
-  padding-left: 5vw;
-  padding-right: 5vw;
+  padding-inline: 5vw;
   background-color: var(--nav-bg-color);
   min-height: 45pt;
   box-shadow: 0 2pt 4pt 0 rgb(0 0 0 / 8%);
@@ -103,9 +103,9 @@ body {
 
 #cc-nav-brand img {
   height: 2rem;
-  padding-right: 1rem;
-  margin-right: 1rem;
-  border-right: 3pt solid var(--paint-color);
+  padding-inline-end: 1rem;
+  margin-inline-end: 1rem;
+  border-inline-end: 3pt solid var(--paint-color);
 }
 
 #cc-nav svg {

@@ -104,7 +104,7 @@
   text-transform: none;
   font-size: 12pt;
   font-weight: normal;
-  text-align: left;
+  text-align: start;
   margin: 0;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -199,7 +199,6 @@
 
 .fileview table th:nth-child(4),
 .fileview table td:nth-child(4) {
-  text-align: right;
   width: 12rem;
 }
 
@@ -211,7 +210,7 @@
   text-transform: none;
   font-size: 12pt;
   font-weight: normal;
-  text-align: left;
+  text-align: start;
   margin: -.5rem;
   padding: .46875rem;
 }

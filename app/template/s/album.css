@@ -58,7 +58,7 @@ article.typeset>.page-indicator {
   margin: 1.2rem auto;
   padding: 1.2rem 1rem;
   width: 100%;
-  text-align: left;
+  text-align: start;
   text-transform: none;
   font-family: var(--ui-font);
   font-weight: normal;

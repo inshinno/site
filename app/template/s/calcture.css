@@ -32,7 +32,7 @@ article.typeset>.titleimage:hover {
 }
 
 article.typeset>#toc h5 {
-  padding-left: 1rem;
+  padding-inline-start: 1rem;
   font-size: .8rem;
   color: var(--ink-washy-color);
 }
@@ -117,8 +117,7 @@ article.typeset>figure {
 
 article.typeset blockquote.intense-quote,
 article.typeset table {
-  margin-left: auto;
-  margin-right: auto;
+  margin-inline: auto;
 }
 
 article.typeset>h1,
@@ -126,7 +125,10 @@ article.typeset>h2,
 article.typeset>h3,
 article.typeset>h4 {
   margin: -2.2rem 0 1.2rem 0;
-  padding: clamp(2.5rem, calc(2.5rem + 1vw - 6px), 3rem) 0 clamp(.5rem, calc(.5rem + 1vw - 6px), 1rem) 2rem;
+  padding-top: clamp(2.5rem, calc(2.5rem + 1vw - 6px), 3rem);
+  padding-bottom: clamp(.5rem, calc(.5rem + 1vw - 6px), 1rem);
+  padding-inline-start: 2rem;
+  padding-inline-end: 0;
 }
 
 article.typeset .header-anchor {
@@ -135,7 +137,10 @@ article.typeset .header-anchor {
   font-weight: bolder;
   color: var(--ink-highlight-washy-color);
   background: none;
-  margin: -.5rem 2rem 0 -3rem;
+  margin-top: -.5rem;
+  margin-bottom: 0;
+  margin-inline-start: -3rem;
+  margin-inline-end: 2rem;
   text-align: center;
   width: 1rem;
 }
@@ -150,7 +155,7 @@ article.typeset>h3::before,
 article.typeset>h4::before {
   display: inline-block;
   width: 2rem;
-  text-align: right;
+  text-align: end;
   margin-inline-end: .5rem;
   margin-inline-start: -2.5rem;
   font-weight: normal;
@@ -290,18 +295,18 @@ article.typeset .notice-box {
 
 article.typeset blockquote {
   padding: 1px 1rem;
-  border-left: 3pt solid var(--paint-highlight-color);
+  border-inline-start: 3pt solid var(--paint-highlight-color);
 }
 
 article.typeset .object-frame {
   font-family: var(--ui-font);
   font-weight: 400;
   border: 3pt solid var(--paint-washy-color);
-  border-left: 3pt solid var(--paint-matching-color-1);
+  border-inline-start: 3pt solid var(--paint-matching-color-1);
 }
 
 article.typeset .notice-box {
-  border-left: 3pt solid var(--paint-matching-color-3);
+  border-inline-start: 3pt solid var(--paint-matching-color-3);
   background: var(--paint-washy-color);
 }
 
@@ -327,8 +332,7 @@ article.typeset blockquote.intense-quote p {
 }
 
 article.typeset blockquote.intense-quote {
-  border-left: none;
-  border-right: none;
+  border-inline: none;
   width: 70%;
   border-top: 3pt solid var(--paint-highlight-color);
   border-bottom: 3pt solid var(--paint-highlight-color);
@@ -343,6 +347,7 @@ article.typeset blockquote.intense-quote p {
 article.typeset pre {
   padding: 0;
   background: none;
+  direction: ltr;
 }
 
 article.typeset pre samp,
