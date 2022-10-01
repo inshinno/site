@@ -79,7 +79,7 @@
 
 html {
   scroll-behavior: smooth;
-  min-width: 240px;
+  min-width: 16rem;
 }
 
 body {
