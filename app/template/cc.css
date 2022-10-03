@@ -95,6 +95,7 @@ body {
   background-color: var(--nav-bg-color);
   min-height: 45pt;
   box-shadow: 0 2pt 4pt 0 rgb(0 0 0 / 8%);
+  line-height: 1.5;
 }
 
 #cc-nav-brand {
@@ -120,6 +121,7 @@ body {
 
 #cc-toolbar button, #cc-toolbar .btn {
   color: var(--ink-color);
+  margin: 0;
 }
 
 #cc-navmenu .dropdown-item::after {
