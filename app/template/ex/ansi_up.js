@@ -432,4 +432,4 @@ function rgxG(tmplObj) {
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.default = AnsiUp;
 }));
-// @license-end @preserve
+// @license-end // @preserve

@@ -13,7 +13,7 @@ get() {
       LICENSE_TEXT='// @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&dn=expat.txt MIT'
     fi
 
-    LICENSE_END='// @license-end @preserve'
+    LICENSE_END='// @license-end // @preserve'
 
     if ! (diff <(head -n1 $FILENAME) <(echo $LICENSE_TEXT) >/dev/null); then
       sed -i -e "1i\\$LICENSE_TEXT" -e "\$a\\$LICENSE_END" $FILENAME
