@@ -199,6 +199,7 @@
 
 .fileview table th:nth-child(4),
 .fileview table td:nth-child(4) {
+  text-align: end;
   width: 12rem;
 }
 
