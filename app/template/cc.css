@@ -213,7 +213,7 @@ body {
 }
 
 a:focus-visible {
-  outline: thin dotted var(--link-color);
+  outline: thin dotted var(--link-color) !important;
 }
 
 main a {
