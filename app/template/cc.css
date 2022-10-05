@@ -136,6 +136,7 @@ body {
 }
 
 .dropdown-menu {
+  min-width: initial;
   width: max-content;
   padding: .5rem 0 1rem 0;
   background: var(--nav-bg-color);
