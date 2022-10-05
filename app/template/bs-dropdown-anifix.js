@@ -25,7 +25,7 @@ if (!window.bsDropdownFollower) {
         if (mutation.target.className.indexOf('show') !== -1) {
           setTimeout(() => {
             mutation.target.className += ' unmask';
-          }, 5);
+          }, 10);
         } else {
           setTimeout(() => {
             mutation.target.className =
