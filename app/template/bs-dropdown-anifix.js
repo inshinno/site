@@ -14,7 +14,7 @@
   JavaScript code in this page.
  */
 
-if (!dropdownFollower) {
+if (!window.bsDropdownFollower) {
 
   const dropdownFollower = function (mutationsList, observer) {
     for (const mutation of mutationsList) {
@@ -38,7 +38,7 @@ if (!dropdownFollower) {
 
   window.addEventListener('DOMContentLoaded', (e) => {
     const dropdowns = document.getElementsByClassName('dropdown-menu');
-    const observer = new MutationObserver(dropdownFollower);
+    window.bsDropdownFollower = new MutationObserver(dropdownFollower);
 
     for (const d of dropdowns) {
       observer.observe(d, {
