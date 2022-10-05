@@ -187,8 +187,8 @@ body {
   padding: .5rem 1.25rem;
 }
 
-#cc-navmenu .dropdown-menu .dropdown-item,
-#cc-navmenu .dropdown-menu .dropdown-item.small {
+#cc-navmenu .dropdown-item,
+#cc-navmenu .dropdown-item.small {
   padding-inline: 1.5rem;
 }
 
