@@ -24,7 +24,9 @@ if (!window.bsDropdownFollower) {
       ) {
         if (mutation.target.className.indexOf('show') !== -1) {
           requestAnimationFrame(() => {
-            mutation.target.className += ' unmask';
+            requestAnimationFrame(() => {
+              mutation.target.className += ' unmask';
+            });
           });
         } else {
           setTimeout(() => {
