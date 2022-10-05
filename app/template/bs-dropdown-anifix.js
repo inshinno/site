@@ -41,7 +41,7 @@ if (!window.bsDropdownFollower) {
     window.bsDropdownFollower = new MutationObserver(dropdownFollower);
 
     for (const d of dropdowns) {
-      observer.observe(d, {
+      window.bsDropdownFollower.observe(d, {
         attributes: true, attributeFilter: ['class'],
         childList: false, subtree: false
       });
