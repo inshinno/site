@@ -32,5 +32,6 @@ https://writing.upenn.edu/library/Baudelaire_Enivrez-vous.html
 
 那么多人的时代会是过去 孽种 冥界
 
-唱出来的那年 光的进程开始了 时间线已经不一样了
+——给予站在被遗弃的原野中的人们以祝福
 
+唱出来的那年 光的进程开始了 时间线已经不一样了
