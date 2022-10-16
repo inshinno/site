@@ -94,7 +94,7 @@ body {
   padding-inline: 5vw;
   background-color: var(--nav-bg-color);
   min-height: 45pt;
-  box-shadow: 0 16px 16px -16px #25293114;
+  box-shadow: 0 16px 16px -16px #2529311c;
   line-height: 1.5;
 }
 
