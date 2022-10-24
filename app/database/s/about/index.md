@@ -4,7 +4,7 @@ id: strear_ovo <q lang="ja">せりあ</q>
 
 <!-- <div class="object-frame" id="programming-languages"></div> -->
 
-* E-mail: `fgerne@dd.pbz`（回转 13 位）
+* email `fgerne@dd.pbz`（回转 13 位）
 * https://github.com/strear
 * bilibili [@strear_ovo](https://space.bilibili.com/38105178)
 * discord `strear#7134`
