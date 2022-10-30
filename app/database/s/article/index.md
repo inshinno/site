@@ -28,12 +28,20 @@
 </script>
 
 <script>
-  console.group('直接执行`newPoem()`函数，可以切换侧边栏中的诗。');
+  console.group(
+    '%c直接执行 %cnewPoem()%c 函数，可以切换侧边栏中的诗。',
+    'border:unset;background:unset;padding:unset',
+    'display:inline-block;border:.125rem solid #79949413;border-radius:2pt;' +
+    'margin-inline:-.25rem;padding-inline:.125rem;background:#acb6c118',
+    'border:unset;background:unset;padding:unset'
+  )
   console.log(
     '选自米沃什 (Czeslaw Milosz) 整理的诗集《明亮事物之书》(%cA Book of Luminous Things%c) 中的一部分。',
-    'font-style:italic', 'font:normal'
+    'font-style:italic', 'font-style:normal'
   );
-  console.log('所有诗的列表位于 /s/res/article/index/list.txt 路径，列表中的序号也可以作为以上函数的参数。');
+  console.log(
+    '所有诗的列表位于 /s/res/article/index/list.txt 路径，列表中的序号也可以作为以上函数的参数。'
+  );
   console.groupEnd();
 
   function newPoem(
