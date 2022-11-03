@@ -15,7 +15,7 @@
 
   --ink-color: black;
   --ink-washy-color: rgba(0, 0, 0, .36);
-  --ink-highlight-color: #4c8cfa;
+  --ink-highlight-color: #236dec;
   --ink-highlight-washy-color: #9fb7e1;
 
   --link-color: #2196f3;
@@ -103,6 +103,7 @@ body {
 }
 
 #cc-nav>.navbar-brand img {
+  width: calc(2.75rem + 3pt);
   height: 2rem;
   padding-inline-end: 1rem;
   margin-inline-end: 1rem;

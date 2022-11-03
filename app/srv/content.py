@@ -242,7 +242,7 @@ def route_content(app: FastAPI):
 
     def thumbnail_path(datapath):
         datapath = PurePath('database', './' + datapath.as_posix())
-        anspath = datapath.with_suffix('.png')
+        anspath = datapath.with_suffix('.webp')
         anspath = anspath.with_name('thumbnail-' + anspath.name)
 
         if not os.access(anspath, os.R_OK):

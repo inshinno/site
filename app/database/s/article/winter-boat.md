@@ -35,7 +35,7 @@
 然后，我们看见了一百年前的 菲利克斯·阿尔坎书馆 的宣传页，名字叫“新科学集锦”。它在给今天的人们讲述一个关于 出版 和 知识的传播 的故事。
 
 <figure>
-<img src="nouvelle-collection.png">
+<img src="nouvelle-collection.webp">
 <figcaption lang="fr">
 <i>Nouvelle Collection Scientifique</i>,<br>
 publiée par <i>Librairie Félix Alcan</i>.

@@ -1,4 +1,4 @@
-<p><img class="invertable" src="march-sonnet-handwritten.png" alt="手写的《三月的十四行诗》"></p>
+<p><img class="invertable" src="march-sonnet-handwritten.webp" alt="手写的《三月的十四行诗》"></p>
 
 ---
 
@@ -152,7 +152,7 @@
 
 ---
 
-<p><img class="invertable" src="watchers.png" alt="一幅画：《相望的人》"></p>
+<p><img class="invertable" src="watchers.webp" alt="一幅画：《相望的人》"></p>
 
 <small>
 以上内容保留著作权。

@@ -108,8 +108,7 @@ main>.result footer.page-indicator>a {
   margin: .3rem;
 }
 
-main>.result footer.page-indicator>a:not([href]) {
-  background: none;
+main>.result footer.page-indicator>span {
   color: var(--ink-washy-color);
 }
 

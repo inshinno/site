@@ -28,21 +28,21 @@
       {%- set pagenav_max = ([page_count, pagenav_min + 7]|min) -%}
 
       {%- if current_page == 1 -%}
-      <a>＜</a>
+      <span>＜</span>
       {%- else -%}
       <a href="{{ layerpath }}?p={{ current_page - 1 }}">＜</a>
       {%- endif -%}
 
       {%- for pageno in range(pagenav_min, pagenav_max + 1) -%}
       {%- if pageno == current_page -%}
-      <a>{{ pageno }}</a>
+      <span>{{ pageno }}</span>
       {%- else -%}
       <a href="{{ layerpath }}?p={{ pageno }}">{{ pageno }}</a>
       {%- endif -%}
       {%- endfor -%}
 
       {%- if current_page == page_count -%}
-      <a>＞</a>
+      <span>＞</span>
       {%- else -%}
       <a href="{{ layerpath }}?p={{ current_page + 1 }}">＞</a>
       {%- endif -%}

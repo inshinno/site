@@ -68,7 +68,6 @@ article.typeset>.page-indicator>a {
   margin: .3rem;
 }
 
-article.typeset>.page-indicator>a:not([href]) {
-  background: none;
+article.typeset>.page-indicator>span {
   color: var(--ink-washy-color);
 }
