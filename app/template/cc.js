@@ -14,6 +14,39 @@
   JavaScript code in this page.
  */
 
+// Light / dark theme switch handler
+
+function isdarkthemed() {
+  return sessionStorage['theme'] === 'dark';
+}
+
+function nightswitch(dark = !isdarkthemed()) {
+  document.documentElement.dataset.theme = (dark ? 'dark' : 'light');
+}
+
+(new MutationObserver(
+  () => {
+    sessionStorage['theme'] = document.documentElement.dataset.theme;
+  }
+)).observe(
+  document.documentElement,
+  {
+    attributes: true,
+    attributeFilter: ['data-theme'],
+    childList: false,
+    subtree: false
+  }
+);
+
+const themePref = window.matchMedia('(prefers-color-scheme: dark)');
+themePref.addEventListener('change', e => nightswitch(e.matches));
+
+nightswitch(
+  sessionStorage.getItem('theme') ? isdarkthemed() : themePref.matches
+);
+
+// Bootstrap dropdown animation fix
+
 window.addEventListener('DOMContentLoaded', () => {
   document.addEventListener('show.bs.dropdown', (e) => {
     const menu = e.target.parentElement.getElementsByClassName('dropdown-menu')[0]

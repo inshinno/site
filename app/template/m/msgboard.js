@@ -186,7 +186,7 @@ function loadMessages() {
         footer.insertAdjacentHTML('beforebegin', `
           <section class="msg shadow-sm">
             <header>
-              <img class="avatar" src="` + avatarsrc + `">
+              <img class="avatar" src="` + avatarsrc + `" alt="( ´･･)ﾉ">
               <span class="author">` + r.name + `</span>
               <time>` + date + `</time>
             </header>

@@ -18,7 +18,9 @@
   <article class="typeset">
 
     {%- for img, meta in images.items() -%}
-    <img src="{{ img }}" title="{{ meta.get('title') or img }}" {%- if meta.get('date') -%} data-date="{{ meta['date'] }}" {%- endif -%} {%- if meta.get('location') -%} data-location="{{ meta['location'] }}" {%- endif -%}>
+    <img src="{{ img }}" title="{{ meta.get('title') or img }}" {%- if meta.get('date') -%}
+      data-date="{{ meta['date'] }}" {%- endif -%} {%- if meta.get('location') -%}
+      data-location="{{ meta['location'] }}" {%- endif -%}>
     {%- endfor -%}
 
     <footer class="page-indicator">

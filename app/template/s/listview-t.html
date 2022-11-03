@@ -24,7 +24,7 @@
 
 {%- block body -%}
 <main>
-  <ol class="result">
+  <section class="result">
     {%- if query.get('tag') and query.get('q') -%}
     <header class="request-title">
       带有 {{ query['tag'] }} 标签且包含 {{ query['q'] }} 的搜索结果
@@ -39,20 +39,24 @@
     </header>
     {%- endif -%}
 
-    {%- for entry in articles -%}
-    <li class="btn shadow-sm">
-      {%- if entry['titleimage'] -%}
-      <img src="{{ entry['titleimage'] }}" alt="题图">
-      {%- endif -%}
-      <a href="{{ entry['location'] }}">
-        <span class="entry-tags">{{ entry['tags'] }}</span>
-        <span class="entry-title">{{ entry['title'] }}</span>
-        <span class="entry-date">{{ entry['date'] }}</span>
-        {%- if entry['description'] -%}
-        <span class="entry-description">{{ entry['description'] | e }}</span>
+    {%- if articles -%}
+    <ol>
+      {%- for entry in articles -%}
+      <li class="btn shadow-sm">
+        {%- if entry['titleimage'] -%}
+        <img src="{{ entry['titleimage'] }}" alt="题图">
         {%- endif -%}
-      </a>
-    </li>
+        <a href="{{ entry['location'] }}">
+          <span class="entry-tags">{{ entry['tags'] }}</span>
+          <span class="entry-title">{{ entry['title'] }}</span>
+          <span class="entry-date">{{ entry['date'] }}</span>
+          {%- if entry['description'] -%}
+          <span class="entry-description">{{ entry['description'] | e }}</span>
+          {%- endif -%}
+        </a>
+      </li>
+      {%- endfor -%}
+    </ol>
     {%- else -%}
     <header class="request-title">
       {%- if query.get('tag') or query.get('q') -%}
@@ -61,7 +65,7 @@
       这里还没有文章。
       {%- endif -%}
     </header>
-    {%- endfor -%}
+    {%- endif -%}
 
     <footer class="page-indicator">
       {%- set pagenav_min = ([1, current_page - 5]|max) -%}
@@ -87,7 +91,7 @@
       <a href="{{ layerpath }}?p={{ current_page + 1 }}">＞</a>
       {%- endif -%}
     </footer>
-  </ol>
+  </section>
 
   <aside>
     <section class="layer-links">

@@ -38,7 +38,7 @@ $$
 到这里都是一堂平常算法课的内容。通常，接下来应该考察一下算法的时间复杂度了。
 
 <figure>
-<img class="invertable" src="timings-heap-sherwood.png">
+<img class="invertable" src="timings-heap-sherwood.png" alt="两种算法在不同参数 n 和 len(xs) 下的用时统计">
 <figcaption>
 基于堆的选择(左) 和 随机划分选择(右) 两种算法的用时对比。<br>
 算法在 Python 3.8.5 上实现。

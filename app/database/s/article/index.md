@@ -28,19 +28,24 @@
 </script>
 
 <script>
+  const styleInlineCode = (
+    'font-weight:400;font-family:SFMono-Regular,Menlo,' +
+    'Monaco,Consolas,Liberation Mono,monospace;font-size:8pt;' +
+    'border:.125rem solid #79949413;border-radius:2pt;' +
+    'padding-inline:.125rem;background:#acb6c118'
+  )
+
   console.group(
-    '%c直接执行 %cnewPoem()%c 函数，可以切换侧边栏中的诗。',
-    'border:unset;background:unset;padding:unset',
-    'display:inline-block;border:.125rem solid #79949413;border-radius:2pt;' +
-    'margin-inline:-.25rem;padding-inline:.125rem;background:#acb6c118',
-    'border:unset;background:unset;padding:unset'
+    '直接执行 %cnewPoem()%c 函数，可以切换侧边栏中的诗。',
+    styleInlineCode, ''
   )
   console.log(
     '选自米沃什 (Czeslaw Milosz) 整理的诗集《明亮事物之书》(%cA Book of Luminous Things%c) 中的一部分。',
-    'font-style:italic', 'font-style:normal'
+    'font-style:italic', ''
   );
   console.log(
-    '所有诗的列表位于 /s/res/article/index/list.txt 路径，列表中的序号也可以作为以上函数的参数。'
+    '所有诗的列表位于 %c/s/res/article/index/list.txt%c 路径，列表中的序号也可以作为以上函数的参数。',
+    styleInlineCode, ''
   );
   console.groupEnd();
 
@@ -97,9 +102,9 @@
 
         if (metadata.get('translator') != 'Translator:') {
           poemField.innerHTML +=
-            '<footer><p style="font-style:italic">Translated from the '
+            '<footer><p><i>Translated from the '
             + metadata.get('srclang') + ' by '
-            + metadata.get('translator') + '</p></footer>';
+            + metadata.get('translator') + '</i></p></footer>';
         }
       });
   }

@@ -45,7 +45,7 @@ publiée par <i>Librairie Félix Alcan</i>.
 然后，我们看见了泰德·尼尔森先生的 元上都之梦：一场从人类登月的年代开始的，关于 “超文本” 或者叫 “无顺序写作” 的长梦，拥抱着巨大文明的废墟。
 
 <figure>
-<img class="invertable" src="https://d1vq4hxutb7n2b.cloudfront.net/system/files/5e53de/68342b82f3be0008ed/h_1024,dpr_2/HART_Fig4-WithCaption.png">
+<img class="invertable" src="https://d1vq4hxutb7n2b.cloudfront.net/system/files/5e53de/68342b82f3be0008ed/h_1024,dpr_2/HART_Fig4-WithCaption.png" alt="“超链接”概念图">
 <figcaption>
 “并列连接”概念的示意图，<br>
 来自论文 <small>Theodor H. Nelson. <i>A File Structure for the Complex, the Changing and the indeterminate</i> in Proceedings of the ACM National Conference, 1965.</small><br>
@@ -56,7 +56,7 @@ publiée par <i>Librairie Félix Alcan</i>.
 然后，我们看见了蒂姆·伯纳斯·李博士，在自己的 NeXT 电脑上贴的那张标签，上面写着“这是台服务器，别关机!!!”。
 
 <figure>
-<img src="https://cds.cern.ch/record/2639820/files/DSC_1955-Modifier.jpg?subformat=icon-640">
+<img src="https://cds.cern.ch/record/2639820/files/DSC_1955-Modifier.jpg?subformat=icon-640" alt="运行过世界第一个网站的 NeXT 主机（复制品）">
 <figcaption>
 曾运行世界上第一个网站的计算机的复制品，<br>
 来自 Maximilien Brice / Anna Pantelia / CERN<br>

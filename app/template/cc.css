@@ -98,11 +98,11 @@ body {
   line-height: 1.5;
 }
 
-#cc-nav-brand {
+#cc-nav>.navbar-brand {
   color: var(--ink-highlight-color);
 }
 
-#cc-nav-brand img {
+#cc-nav>.navbar-brand img {
   height: 2rem;
   padding-inline-end: 1rem;
   margin-inline-end: 1rem;
@@ -113,13 +113,14 @@ body {
   line-height: 1rem;
 }
 
-#cc-toolbar {
+#cc-nav>.btn-toolbar {
   margin: 0;
   margin-inline-start: auto;
   padding: 0;
 }
 
-#cc-toolbar button, #cc-toolbar .btn {
+#cc-nav>.btn-toolbar button,
+#cc-nav>.btn-toolbar .btn {
   color: var(--ink-color);
   margin: 0;
 }

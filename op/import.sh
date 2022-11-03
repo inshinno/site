@@ -33,7 +33,9 @@ get_s() {
   mkdir -p ../../static/ex/fonts components
 
   get MIT https://unpkg.com/bootstrap@5.0.2/dist/js/ bootstrap.bundle.min.js &
-  get _ https://unpkg.com/bootstrap-material-design@4.1.3/dist/css/ bootstrap-material-design.min.css &
+  get _ https://unpkg.com/bootstrap-material-design@4.1.3/dist/css/ bootstrap-material-design.min.css && {
+    sed -i 's/-webkit-text-size-adjust/text-size-adjust/g' bootstrap-material-design.min.css
+  } &
 
   get _ https://unpkg.com/prismjs@1.29.0/themes/ prism-solarizedlight.css &
   get MIT https://unpkg.com/prismjs@1.29.0/components/ prism-core.min.js &
