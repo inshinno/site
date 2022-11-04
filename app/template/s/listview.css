@@ -76,16 +76,20 @@ main>.result {
   height: min-content;
 }
 
+main>.result>*,
+main>.result>ol>* {
+  margin: 1.2rem auto;
+}
+
 main>.result>ol {
   display: flex;
   flex-wrap: wrap;
   padding: 0;
-  margin-bottom: 1.2rem;
+  margin-top: 0;
 }
 
 main>.result>ol>* {
   display: block;
-  margin: 1.2rem auto;
   width: 290pt;
   background: var(--paper-highlight-color);
   overflow: hidden;
@@ -101,10 +105,10 @@ main>.result footer.page-indicator {
   display: block;
   width: 100%;
   background: none;
-  margin: 0 auto;
 }
 
-main>.result footer.page-indicator>a {
+main>.result footer.page-indicator>a,
+main>.result footer.page-indicator>span {
   margin: .3rem;
 }
 

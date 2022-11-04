@@ -64,7 +64,8 @@ article.typeset>.page-indicator {
   font-weight: normal;
 }
 
-article.typeset>.page-indicator>a {
+article.typeset>.page-indicator>a,
+article.typeset>.page-indicator>span {
   margin: .3rem;
 }
 

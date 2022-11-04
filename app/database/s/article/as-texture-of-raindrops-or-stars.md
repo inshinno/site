@@ -26,7 +26,7 @@ https://writing.upenn.edu/library/Baudelaire_Enivrez-vous.html
 
 享受被人拥护的骄傲？
 
-理解了真相的人是可以被理解的吗？
+理解了真相的人是可以被理解的吗？细节感 节律感 产出感
 
 论漫长的历史 动机
 

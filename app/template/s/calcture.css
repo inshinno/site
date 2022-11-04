@@ -17,9 +17,8 @@ article.typeset :lang(ja) {
 }
 
 article.typeset>.titleimage {
-  min-height: 10rem;
-  max-height: 16rem;
-  max-width: 100%;
+  height: min(16rem, 50%);
+  width: min(32rem, 100%);
   border-radius: 3pt;
   opacity: .5;
   margin-top: -5rem;

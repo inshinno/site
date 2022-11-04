@@ -69,11 +69,11 @@
   --text-font: var(--common-text-font), serif;
 }
 
-:lang(zh) {
+*:lang(zh) {
   --text-font: var(--common-text-font), '宋体', serif;
 }
 
-:lang(ja) {
+*:lang(ja) {
   --text-font: var(--common-text-font), 'Yu Mincho', serif;
 }
 
