@@ -12,7 +12,7 @@ article.typeset {
   font-weight: 400;
   border-bottom: 3pt solid var(--paint-highlight-washy-color);
   border-image: linear-gradient(to right, transparent 30%, var(--paint-highlight-washy-color) 30% 70%, transparent 70%) 30 30 stretch;
-  padding: 3% 5%;
+  padding: min(3%, 22.5pt) min(5%, 37.5pt);
 }
 
 article.typeset img.avatar {

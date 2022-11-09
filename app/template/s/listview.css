@@ -8,6 +8,13 @@ main {
   overflow: hidden;
 }
 
+@media (min-width: 1510px) {
+  main {
+    max-width: 960pt;
+    gap: 15pt;
+  }
+}
+
 main>aside {
   font-size: .9rem;
   margin: 1.4rem auto;

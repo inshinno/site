@@ -10,7 +10,7 @@ article.typeset {
   max-width: 640pt;
   font-family: var(--sans-serif-font);
   font-weight: 400;
-  padding: 3% 5%;
+  padding: min(3%, 22.5pt) min(5%, 37.5pt);
 }
 
 article.typeset img.avatar {
