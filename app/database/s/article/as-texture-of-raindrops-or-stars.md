@@ -28,6 +28,8 @@ https://writing.upenn.edu/library/Baudelaire_Enivrez-vous.html
 
 享受被人拥护的骄傲？
 
+能量系统之间的竞争 内在冲突
+
 理解了真相的人是可以被理解的吗？
 
 It doesn't free me, it frees you.
