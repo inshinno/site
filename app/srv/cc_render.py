@@ -16,7 +16,7 @@ def add_scripts_legal_info(html: str) -> str:
     )
 
 
-def cc_render(template_path: str, template_name: str, **kwargs) -> str:
+def cc_render(template_path: str, template_name: str, template_minify = True, **kwargs) -> str:
     if template_path not in loader_cache:
         loader_cache[template_path] = Environment(
             loader=FileSystemLoader(['template', 'template/' + template_path])
@@ -30,7 +30,12 @@ def cc_render(template_path: str, template_name: str, **kwargs) -> str:
             loader_cache[template_path].get_template(template_name)
         )
 
-    return add_scripts_legal_info(minify_html.minify(
-        template_cache[template_path][template_name].render(**kwargs),
-        minify_js=True, minify_css=True, keep_comments=True
-    ))
+    rendered_page = template_cache[template_path][template_name].render(**kwargs)
+
+    if template_minify:
+        rendered_page = add_scripts_legal_info(minify_html.minify(
+            rendered_page,
+            minify_js=True, minify_css=True, keep_comments=True
+        ))
+
+    return rendered_page

@@ -1,0 +1,59 @@
+<!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML//EN">
+<html>
+
+<head>
+  {{- head|safe -}}
+  <link rel="stylesheet" href="{{ relpath }}/style.css">
+</head>
+
+<body>
+  <!-- header -->
+  <table border="0" cellpadding="0" cellspacing="0" width="320">
+    <tr>
+      <td width="12">
+        <table border="0" cellpadding="3" cellspacing="0" width="100%" bgcolor="#008080">
+          <tr>
+            <td>
+              <font color="#008080">|</font>
+            </td>
+          </tr>
+        </table>
+      </td>
+      <td align="center" width="38">
+        <table border="1" bgcolor="#C0C0C0"
+          style="border-left: 1px solid #E8E8E8; border-right: 1px solid #727272; border-top: 1px solid #E8E8E8; border-bottom: 1px solid #727272">
+          <tr>
+            <td bgcolor="#FFFFFF"
+              style="line-height: 0; border-left: 1px solid #727272; border-right: 1px solid #E8E8E8; border-top: 1px solid #727272; border-bottom: 1px solid #E8E8E8">
+              <img src="{{ relpath }}/a.gif" alt="O_o" align="middle" width="28" height="32">
+            </td>
+          </tr>
+        </table>
+      </td>
+      <td width="270">
+        <table border="0" cellpadding="3" cellspacing="0" width="100%" bgcolor="#008080">
+          <tr>
+            <td><a href="{{ relpath }}/">
+                <font color="#FFFFFF">retro compatible pages</font>
+              </a> </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+
+  <hr>
+  <!-- header -->
+  {{ body|safe }}
+  <!-- footer -->
+  <hr>
+  <p>
+    <small>
+      Best viewed with Netscape Navigator 3.0.<br>
+      Last modified: {{ mtime }}
+    </small>
+  </p>
+  <!-- footer -->
+</body>
+
+</html>

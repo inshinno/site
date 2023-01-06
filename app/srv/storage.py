@@ -1,9 +1,11 @@
 from fastapi import FastAPI, HTTPException
-from fastapi.responses import HTMLResponse, FileResponse
+from fastapi.responses import HTMLResponse, FileResponse, RedirectResponse
 from pathlib import PurePath, Path
 from cc_render import cc_render
+from email.utils import formatdate
 import magic
 import os
+import re
 
 
 def route_storage(app: FastAPI):
@@ -41,3 +43,56 @@ def route_storage(app: FastAPI):
             path=PurePath('/c/pub/' + urlpath).as_posix(),
             items=items
         ))
+
+    headMatcher = re.compile(
+        r"(?:<[Hh][Ee][Aa][Dd].*?>)(.*?)(?:</[Hh][Ee][Aa][Dd]>|<[Bb][Oo][Dd][Yy].*?>|$)", re.DOTALL)
+    bodyMatcher = re.compile(
+        r"(?:<[Bb][Oo][Dd][Yy].*?>)(.*?)(?:</[Bb][Oo][Dd][Yy]>|</[Hh][Tt][Mm][Ll]>|$)", re.DOTALL)
+
+    @app.get('/c/retro/{urlpath:path}')
+    async def proc_retro(urlpath: str = ''):
+
+        path = 'database/c/retro/' + urlpath
+
+        if Path(path).is_dir():
+            if urlpath == '' or urlpath.endswith('/'):
+                path += 'index.htm'
+            else:
+                return RedirectResponse('/c/retro/' + path + '/')
+
+        if not os.access(path, os.R_OK):
+            path = 'static/c/retro/' + urlpath
+            if not os.access(path, os.R_OK):
+                raise HTTPException(404)
+
+        if not (path.endswith('.htm') or path.endswith('.html')):
+            if (path.endswith('.js')):
+                # Mozilla 3 compatible
+                return FileResponse(path, media_type='application/x-javascript')
+            else:
+                return FileResponse(path)
+
+        with open(path, 'r') as htmlfile:
+            html = htmlfile.read()
+            head = ''
+            body = ''
+            try:
+                body = bodyMatcher.search(html).group(1)
+                head = headMatcher.search(html).group(1)
+            except:
+                if body == '':
+                    body = html
+
+            dirname = os.path.dirname(path)
+            relpath = os.path.relpath('database/c/retro', dirname)
+            mtime = formatdate(os.path.getmtime(path), localtime=True)
+
+            return HTMLResponse(cc_render(
+                template_path='c/retro',
+                template_name='retro-t.html',
+                template_minify=False,
+                head=head,
+                body=body,
+                relpath=relpath,
+                mtime=mtime
+            ))
