@@ -44,10 +44,12 @@ def route_storage(app: FastAPI):
             items=items
         ))
 
-    headMatcher = re.compile(
+    html_attr_matcher = re.compile(
+        r"(?:<[Hh][Tt][Mm][Ll])(.*?)(?:>)", re.DOTALL)
+    head_matcher = re.compile(
         r"(?:<[Hh][Ee][Aa][Dd].*?>)(.*?)(?:</[Hh][Ee][Aa][Dd]>|<[Bb][Oo][Dd][Yy].*?>|$)", re.DOTALL)
-    bodyMatcher = re.compile(
-        r"(?:<[Bb][Oo][Dd][Yy].*?>)(.*?)(?:</[Bb][Oo][Dd][Yy]>|</[Hh][Tt][Mm][Ll]>|$)", re.DOTALL)
+    body_matcher = re.compile(
+        r"(?:<[Bb][Oo][Dd][Yy])(.*?)(?:>)(.*?)(?:</[Bb][Oo][Dd][Yy]>|</[Hh][Tt][Mm][Ll]>|$)", re.DOTALL)
 
     @app.get('/c/retro/{urlpath:path}')
     async def proc_retro(urlpath: str = ''):
@@ -76,9 +78,13 @@ def route_storage(app: FastAPI):
             html = htmlfile.read()
             head = ''
             body = ''
+            html_attr = ''
+            body_attr = ''
             try:
-                body = bodyMatcher.search(html).group(1)
-                head = headMatcher.search(html).group(1)
+                body_attr = body_matcher.search(html).group(1)
+                body = body_matcher.search(html).group(2)
+                head = head_matcher.search(html).group(1)
+                html_attr = html_attr_matcher.search(html).group(1)
             except:
                 if body == '':
                     body = html
@@ -93,6 +99,8 @@ def route_storage(app: FastAPI):
                 template_minify=False,
                 head=head,
                 body=body,
+                body_attr=body_attr,
+                html_attr=html_attr,
                 relpath=relpath,
                 mtime=mtime
             ))
