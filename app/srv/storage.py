@@ -3,6 +3,7 @@ from fastapi.responses import HTMLResponse, FileResponse, RedirectResponse
 from pathlib import PurePath, Path
 from cc_render import cc_render
 from email.utils import formatdate
+from io import StringIO
 import magic
 import os
 import re
@@ -42,8 +43,8 @@ def route_storage(app: FastAPI):
             template_name='fileview-t.html',
             path=PurePath('/c/pub/' + urlpath).as_posix(),
             items=items
-        ))
-
+        ))    
+        
     html_attr_matcher = re.compile(
         r"(?:<[Hh][Tt][Mm][Ll])(.*?)(?:>)", re.DOTALL)
     head_matcher = re.compile(
@@ -93,14 +94,20 @@ def route_storage(app: FastAPI):
             relpath = os.path.relpath('database/c/retro', dirname)
             mtime = formatdate(os.path.getmtime(path), localtime=True)
 
-            return HTMLResponse(cc_render(
-                template_path='c/retro',
-                template_name='retro-t.html',
-                template_minify=False,
-                head=head,
-                body=body,
-                body_attr=body_attr,
-                html_attr=html_attr,
-                relpath=relpath,
-                mtime=mtime
-            ))
+            return HTMLResponse(
+                cc_render(
+                    template_path='c/retro',
+                    template_name='retro-t.html',
+                    template_minify=False,
+                    head=head,
+                    body=body,
+                    body_attr=body_attr,
+                    html_attr=html_attr,
+                    relpath=relpath,
+                    mtime=mtime
+                ),
+                media_type=None, # don't return charset
+                headers={
+                	'Content-Type': 'text/html'
+                }
+            )
