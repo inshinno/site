@@ -43,8 +43,8 @@ def route_storage(app: FastAPI):
             template_name='fileview-t.html',
             path=PurePath('/c/pub/' + urlpath).as_posix(),
             items=items
-        ))    
-        
+        ))
+
     html_attr_matcher = re.compile(
         r"(?:<[Hh][Tt][Mm][Ll])(.*?)(?:>)", re.DOTALL)
     head_matcher = re.compile(
@@ -68,46 +68,48 @@ def route_storage(app: FastAPI):
             if not os.access(path, os.R_OK):
                 raise HTTPException(404)
 
-        if not (path.endswith('.htm') or path.endswith('.html')):
-            if (path.endswith('.js')):
-                # Mozilla 3 compatible
-                return FileResponse(path, media_type='application/x-javascript')
-            else:
-                return FileResponse(path)
+        head = ''
+        body = ''
+        html_attr = ''
+        body_attr = ''
 
-        with open(path, 'r') as htmlfile:
-            html = htmlfile.read()
-            head = ''
-            body = ''
-            html_attr = ''
-            body_attr = ''
-            try:
-                body_attr = body_matcher.search(html).group(1)
-                body = body_matcher.search(html).group(2)
-                head = head_matcher.search(html).group(1)
-                html_attr = html_attr_matcher.search(html).group(1)
-            except:
-                if body == '':
-                    body = html
+        if (path.lower().endswith('.htm') or path.lower().endswith('.html')):
+            with open(path, 'r') as htmlfile:
+                html = htmlfile.read()
+                try:
+                    body_attr = body_matcher.search(html).group(1)
+                    body = body_matcher.search(html).group(2)
+                    head = head_matcher.search(html).group(1)
+                    html_attr = html_attr_matcher.search(html).group(1)
+                except:
+                    if body == '':
+                        body = html
 
-            dirname = os.path.dirname(path)
-            relpath = os.path.relpath('database/c/retro', dirname)
-            mtime = formatdate(os.path.getmtime(path), localtime=True)
+        elif (path.lower().endswith('.js')):
+            # Mozilla 3 compatible
+            return FileResponse(path, media_type='application/x-javascript')
 
-            return HTMLResponse(
-                cc_render(
-                    template_path='c/retro',
-                    template_name='retro-t.html',
-                    template_minify=False,
-                    head=head,
-                    body=body,
-                    body_attr=body_attr,
-                    html_attr=html_attr,
-                    relpath=relpath,
-                    mtime=mtime
-                ),
-                media_type=None, # don't return charset
-                headers={
-                	'Content-Type': 'text/html'
-                }
-            )
+        else:
+            return FileResponse(path)
+
+        dirname = os.path.dirname(path)
+        relpath = os.path.relpath('database/c/retro', dirname)
+        mtime = formatdate(os.path.getmtime(path), localtime=True)
+
+        return HTMLResponse(
+            cc_render(
+                template_path='c/retro',
+                template_name='retro-t.html',
+                template_minify=False,
+                head=head,
+                body=body,
+                body_attr=body_attr,
+                html_attr=html_attr,
+                relpath=relpath,
+                mtime=mtime
+            ),
+            media_type=None,  # don't return charset
+            headers={
+                'Content-Type': 'text/html'
+            }
+        )
