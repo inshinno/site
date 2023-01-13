@@ -45,10 +45,14 @@ def route_storage(app: FastAPI):
             items=items
         ))
 
+    html_matcher = re.compile(
+        r"(?:<[Hh][Tt][Mm][Ll].*?>)(.*?)(?:</[Hh][Tt][Mm][Ll]>|$)", re.DOTALL)
     html_attr_matcher = re.compile(
         r"(?:<[Hh][Tt][Mm][Ll])(.*?)(?:>)", re.DOTALL)
     head_matcher = re.compile(
         r"(?:<[Hh][Ee][Aa][Dd].*?>)(.*?)(?:</[Hh][Ee][Aa][Dd]>|<[Bb][Oo][Dd][Yy].*?>|$)", re.DOTALL)
+    head_rest_matcher = re.compile(
+        r"(?:</[Hh][Ee][Aa][Dd]>)(.*?)(?:</[Bb][Oo][Dd][Yy]>|</[Hh][Tt][Mm][Ll]>|$)", re.DOTALL)
     body_matcher = re.compile(
         r"(?:<[Bb][Oo][Dd][Yy])(.*?)(?:>)(.*?)(?:</[Bb][Oo][Dd][Yy]>|</[Hh][Tt][Mm][Ll]>|$)", re.DOTALL)
 
@@ -74,16 +78,26 @@ def route_storage(app: FastAPI):
         body_attr = ''
 
         if (path.lower().endswith('.htm') or path.lower().endswith('.html')):
-            with open(path, 'r') as htmlfile:
+            with open(path, 'r', encoding='latin-1') as htmlfile:
                 html = htmlfile.read()
                 try:
-                    body_attr = body_matcher.search(html).group(1)
-                    body = body_matcher.search(html).group(2)
                     head = head_matcher.search(html).group(1)
+                    (body_attr, body) = body_matcher.search(html).groups()
+                except:
+                    if head == '':
+                        try:
+                            body = html_matcher.search(html).group(1)
+                        except:
+                            body = html
+                    else:
+                        try:
+                            body = head_rest_matcher.search(html).group(1)
+                        except:
+                            pass
+                try:
                     html_attr = html_attr_matcher.search(html).group(1)
                 except:
-                    if body == '':
-                        body = html
+                    pass
 
         elif (path.lower().endswith('.js')):
             # Mozilla 3 compatible
@@ -97,7 +111,7 @@ def route_storage(app: FastAPI):
         mtime = formatdate(os.path.getmtime(path), localtime=True)
 
         return HTMLResponse(
-            cc_render(
+            bytes(cc_render(
                 template_path='c/retro',
                 template_name='retro-t.html',
                 template_minify=False,
@@ -107,7 +121,7 @@ def route_storage(app: FastAPI):
                 html_attr=html_attr,
                 relpath=relpath,
                 mtime=mtime
-            ),
+            ), 'latin-1'),
             media_type=None,  # don't return charset
             headers={
                 'Content-Type': 'text/html'
