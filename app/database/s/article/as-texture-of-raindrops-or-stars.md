@@ -38,14 +38,14 @@ https://writing.upenn.edu/library/Baudelaire_Enivrez-vous.html
 
 It doesn't free me, it frees you.
 
-细节感 节律感 产出感
+细节感 节律感 产出感 半灵
 
 论漫长的历史 动机
 
 贵
 
-那么多人的时代会是过去 孽种 冥界
+那么多人的时代会是过去 孽种 冥界 灵力
 
-——给予站在被遗弃的原野中的人们以祝福
+——给予站在被遗弃的原野中的人们以祝福 论新世界的建立
 
 唱出来的那年 光的进程开始了 时间线已经不一样了

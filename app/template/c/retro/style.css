@@ -2,7 +2,21 @@ body {
   background-color: #f2f2f2;
   font-family: Times, serif;
   line-height: 1.4;
-  max-width: 640px;
-  margin: 10 auto;
-  padding: 0 10;
+  max-width: 550px;
+  margin: 10px auto;
+  padding: 0 10px;
+}
+
+tt {
+  font-family: Courier, monospace;
+  font-size: 10pt;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-weight: normal;
 }
