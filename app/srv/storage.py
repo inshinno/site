@@ -46,15 +46,17 @@ def route_storage(app: FastAPI):
         ))
 
     html_matcher = re.compile(
-        r"(?:<[Hh][Tt][Mm][Ll].*?>)(.*?)(?:</[Hh][Tt][Mm][Ll]>|$)", re.DOTALL)
+        r"(?:<[Hh][Tt][Mm][Ll](?:\s.*?)?>)(.*?)(?:</[Hh][Tt][Mm][Ll]>|$)", re.DOTALL)
     html_attr_matcher = re.compile(
-        r"(?:<[Hh][Tt][Mm][Ll])(.*?)(?:>)", re.DOTALL)
+        r"(?:<[Hh][Tt][Mm][Ll])(\s.*?)(?:>)", re.DOTALL)
+    lang_matcher = re.compile(
+        r"\s+[Ll][Aa][Nn][Gg]=", re.DOTALL)
     head_matcher = re.compile(
-        r"(?:<[Hh][Ee][Aa][Dd].*?>)(.*?)(?:</[Hh][Ee][Aa][Dd]>|<[Bb][Oo][Dd][Yy].*?>|$)", re.DOTALL)
+        r"(?:<[Hh][Ee][Aa][Dd](?:\s.*?)?>)(.*?)(?:</[Hh][Ee][Aa][Dd]>|<[Bb][Oo][Dd][Yy].*?>|$)", re.DOTALL)
     head_rest_matcher = re.compile(
         r"(?:</[Hh][Ee][Aa][Dd]>)(.*?)(?:</[Bb][Oo][Dd][Yy]>|</[Hh][Tt][Mm][Ll]>|$)", re.DOTALL)
     body_matcher = re.compile(
-        r"(?:<[Bb][Oo][Dd][Yy])(.*?)(?:>)(.*?)(?:</[Bb][Oo][Dd][Yy]>|</[Hh][Tt][Mm][Ll]>|$)", re.DOTALL)
+        r"(?:<[Bb][Oo][Dd][Yy])((?:\s.*?)?)(?:>)(.*?)(?:</[Bb][Oo][Dd][Yy]>|</[Hh][Tt][Mm][Ll]>|$)", re.DOTALL)
 
     @app.get('/c/we/{urlpath:path}')
     async def proc_retro(urlpath: str = ''):
@@ -98,6 +100,8 @@ def route_storage(app: FastAPI):
                     html_attr = html_attr_matcher.search(html).group(1)
                 except:
                     pass
+                if lang_matcher.search(html_attr) is None:
+                    html_attr += ' lang="en"'
 
         elif (path.lower().endswith('.js')):
             # Mozilla 3 compatible
