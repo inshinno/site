@@ -24,6 +24,6 @@ def route_err(app: FastAPI):
             template_path='err',
             template_name='err-t.html',
             errcode=errcode,
-            urlpath=quote(urlpath),
+            urlpath=urlpath,
             occurcount=occurcount
         ), status_code=errcode)

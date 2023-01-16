@@ -1,9 +1,9 @@
 from fastapi import FastAPI, HTTPException
+from fastapi.requests import Request
 from fastapi.responses import HTMLResponse, FileResponse, RedirectResponse
-from pathlib import PurePath, Path
 from cc_render import cc_render
 from email.utils import formatdate
-from io import StringIO
+from urllib.parse import unquote
 import magic
 import os
 import re
@@ -19,7 +19,7 @@ def route_storage(app: FastAPI):
         if not os.access(path, os.R_OK):
             raise HTTPException(404)
 
-        if not Path(path).is_dir():
+        if not os.path.isdir(path):
             return FileResponse(path)
 
         list = os.listdir(path)
@@ -28,7 +28,7 @@ def route_storage(app: FastAPI):
         for filename in list:
             itempath = path + '/' + filename
             stat = os.stat(itempath)
-            isdir = Path(itempath).is_dir()
+            isdir = os.path.isdir(itempath)
 
             items.append({
                 'isdir': isdir,
@@ -41,7 +41,7 @@ def route_storage(app: FastAPI):
         return HTMLResponse(cc_render(
             template_path='c',
             template_name='fileview-t.html',
-            path=PurePath('/c/pub/' + urlpath).as_posix(),
+            path=os.path.normpath('/c/pub/' + urlpath),
             items=items
         ))
 
@@ -58,20 +58,30 @@ def route_storage(app: FastAPI):
     body_matcher = re.compile(
         r"(?:<[Bb][Oo][Dd][Yy])((?:\s.*?)?)(?:>)(.*?)(?:</[Bb][Oo][Dd][Yy]>|</[Hh][Tt][Mm][Ll]>|$)", re.DOTALL)
 
-    @app.get('/c/we/{urlpath:path}')
-    async def proc_retro(urlpath: str = ''):
+    @app.get('/c/we')
+    async def proc_retro(request: Request):
 
-        path = 'database/c/we/' + urlpath
+        realurlpath = request.url.query
+        urlpath = os.path.abspath(unquote(realurlpath))
 
-        if Path(path).is_dir():
-            if urlpath == '' or urlpath.endswith('/'):
-                path += 'index.htm'
+        if not urlpath.startswith('/c/we'):
+            raise HTTPException(400)
+
+        filepath = 'database/c/we' + urlpath.removeprefix('/c/we')
+
+        testpath = os.path.abspath(unquote(os.path.dirname(realurlpath)))
+        if os.path.isdir(filepath):
+            if not testpath == urlpath:
+                return RedirectResponse(urlpath + '/')
             else:
-                return RedirectResponse('/c/retro/' + path + '/')
+                filepath = os.path.join(filepath, 'index.htm')
+        else:
+            if not testpath == os.path.dirname(urlpath):
+                return RedirectResponse(urlpath)
 
-        if not os.access(path, os.R_OK):
-            path = 'static/c/we/' + urlpath
-            if not os.access(path, os.R_OK):
+        if not os.access(filepath, os.R_OK):
+            filepath = 'static/c/we' + urlpath.removeprefix('/c/we')
+            if not os.access(filepath, os.R_OK):
                 raise HTTPException(404)
 
         head = ''
@@ -79,8 +89,8 @@ def route_storage(app: FastAPI):
         html_attr = ''
         body_attr = ''
 
-        if (path.lower().endswith('.htm') or path.lower().endswith('.html')):
-            with open(path, 'r', encoding='latin-1') as htmlfile:
+        if (filepath.lower().endswith('.htm') or filepath.lower().endswith('.html')):
+            with open(filepath, 'r', encoding='latin-1') as htmlfile:
                 html = htmlfile.read()
                 try:
                     head = head_matcher.search(html).group(1)
@@ -103,16 +113,16 @@ def route_storage(app: FastAPI):
                 if lang_matcher.search(html_attr) is None:
                     html_attr += ' lang="en"'
 
-        elif (path.lower().endswith('.js')):
+        elif (filepath.lower().endswith('.js')):
             # Mozilla 3 compatible
-            return FileResponse(path, media_type='application/x-javascript')
+            return FileResponse(filepath, media_type='application/x-javascript')
 
         else:
-            return FileResponse(path)
+            return FileResponse(filepath)
 
-        dirname = os.path.dirname(path)
-        relpath = os.path.relpath('database/c/we', dirname)
-        mtime = formatdate(os.path.getmtime(path), localtime=True)
+        dirname = os.path.dirname(realurlpath)
+        relpath = os.path.relpath('/c/we', dirname)
+        mtime = formatdate(os.path.getmtime(filepath), localtime=True)
 
         return HTMLResponse(
             bytes(cc_render(

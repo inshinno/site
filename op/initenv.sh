@@ -1,5 +1,5 @@
-# packages to be manually installed in adoring_lamport:
-# redis silversearcher-ag ffmpeg imagemagick libsdl2-2.0-0 libsdl2-mixer-2.0-0 libsdl2-image-2.0-0 esbuild(npm)
+# packages to be manually installed:
+# esbuild(npm)
 
 # packages to be manually installed in reverent_lamarr:
 # nginx-mod-http-headers-more nginx-mod-http-brotli

@@ -1,4 +1,24 @@
 #!/bin/sh
+
+APT_READY=0
+apt_update() {
+  if [ -n $APT_READY ]; then
+    sed -i 's/deb.debian.org/mirrors.ustc.edu.cn/g' /etc/apt/sources.list
+    sed -i 's/security.debian.org/mirrors.ustc.edu.cn/g' /etc/apt/sources.list
+    apt update
+  fi
+  APT_READY=1
+}
+install() {
+  (dpkg -l $1 > /dev/null) || (apt_update; apt install -y $1)
+}
+
+install silversearcher-ag
+install imagemagick
+install redis
+
+pip install -i https://mirrors.ustc.edu.cn/pypi/web/simple -r srv/requirements.txt
+
 redis-server --port 1502&
 
 export PYTHONPYCACHEPREFIX="/tmp/pycache"
