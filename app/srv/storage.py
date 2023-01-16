@@ -56,10 +56,10 @@ def route_storage(app: FastAPI):
     body_matcher = re.compile(
         r"(?:<[Bb][Oo][Dd][Yy])(.*?)(?:>)(.*?)(?:</[Bb][Oo][Dd][Yy]>|</[Hh][Tt][Mm][Ll]>|$)", re.DOTALL)
 
-    @app.get('/c/retro/{urlpath:path}')
+    @app.get('/c/we/{urlpath:path}')
     async def proc_retro(urlpath: str = ''):
 
-        path = 'database/c/retro/' + urlpath
+        path = 'database/c/we/' + urlpath
 
         if Path(path).is_dir():
             if urlpath == '' or urlpath.endswith('/'):
@@ -68,7 +68,7 @@ def route_storage(app: FastAPI):
                 return RedirectResponse('/c/retro/' + path + '/')
 
         if not os.access(path, os.R_OK):
-            path = 'static/c/retro/' + urlpath
+            path = 'static/c/we/' + urlpath
             if not os.access(path, os.R_OK):
                 raise HTTPException(404)
 
@@ -107,12 +107,12 @@ def route_storage(app: FastAPI):
             return FileResponse(path)
 
         dirname = os.path.dirname(path)
-        relpath = os.path.relpath('database/c/retro', dirname)
+        relpath = os.path.relpath('database/c/we', dirname)
         mtime = formatdate(os.path.getmtime(path), localtime=True)
 
         return HTMLResponse(
             bytes(cc_render(
-                template_path='c/retro',
+                template_path='c/we',
                 template_name='retro-t.html',
                 template_minify=False,
                 head=head,

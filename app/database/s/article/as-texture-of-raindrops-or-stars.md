@@ -34,11 +34,15 @@ https://writing.upenn.edu/library/Baudelaire_Enivrez-vous.html
 
 没有弱者更强的道理
 
+概念的新方案
+
 理解了真相的人是可以被理解的吗？
 
 It doesn't free me, it frees you.
 
 细节感 节律感 产出感 半灵
+
+灰和灰和不存在的粉色
 
 论漫长的历史 动机
 

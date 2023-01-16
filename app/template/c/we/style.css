@@ -20,3 +20,7 @@ h5,
 h6 {
   font-weight: normal;
 }
+
+table table td {
+  line-height: normal;
+}
