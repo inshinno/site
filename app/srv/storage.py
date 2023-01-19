@@ -64,10 +64,10 @@ def route_storage(app: FastAPI):
         realurlpath = request.url.query
         urlpath = os.path.abspath(unquote(realurlpath))
 
-        if not urlpath.startswith('/c/we'):
+        if not urlpath.startswith('/~'):
             raise HTTPException(400)
 
-        filepath = 'database/c/we' + urlpath.removeprefix('/c/we')
+        filepath = 'database/c/we' + urlpath.removeprefix('/~')
 
         testpath = os.path.abspath(unquote(os.path.dirname(realurlpath)))
         if os.path.isdir(filepath):
@@ -80,7 +80,7 @@ def route_storage(app: FastAPI):
                 return RedirectResponse(urlpath)
 
         if not os.access(filepath, os.R_OK):
-            filepath = 'static/c/we' + urlpath.removeprefix('/c/we')
+            filepath = 'static/c/we' + urlpath.removeprefix('/~')
             if not os.access(filepath, os.R_OK):
                 raise HTTPException(404)
 
@@ -120,8 +120,10 @@ def route_storage(app: FastAPI):
         else:
             return FileResponse(filepath)
 
-        dirname = os.path.dirname(realurlpath)
-        relpath = os.path.relpath('/c/we', dirname)
+        # treat '...//...' as a two-level directory '.../_/_...'
+        # instead of omitting it
+        dirname = os.path.dirname(realurlpath.replace('/', '/_'))
+        relpath = os.path.relpath('/~', dirname)
         mtime = formatdate(os.path.getmtime(filepath), localtime=True)
 
         return HTMLResponse(

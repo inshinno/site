@@ -16,7 +16,7 @@
 
 森严的是什么物种？ 当天上人 错在**谎言**
 
-最初为什么要礼教 因为隔阂 新教伦理与儒学研究的比较 叙事和文化超越
+最初为什么要礼教 因为隔阂 新教伦理与儒学研究的比较 叙事和文化超越 me not me
 
 狗性
 
@@ -38,7 +38,7 @@ https://writing.upenn.edu/library/Baudelaire_Enivrez-vous.html
 
 理解了真相的人是可以被理解的吗？
 
-It doesn't free me, it frees you.
+It doesn't free me, it frees you. 伸缩食堂
 
 细节感 节律感 产出感 半灵
 
