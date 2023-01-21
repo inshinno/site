@@ -120,9 +120,9 @@ def route_storage(app: FastAPI):
         else:
             return FileResponse(filepath)
 
-        # treat '...//...' as a two-level directory '.../_/_...'
+        # treat '...//...' as a two-level directory '.../_/...'
         # instead of omitting it
-        dirname = os.path.dirname(realurlpath.replace('/', '/_'))
+        dirname = os.path.dirname(realurlpath.replace('//', '/_/').replace('//', '/_/'))
         relpath = os.path.relpath('/~', dirname)
         mtime = formatdate(os.path.getmtime(filepath), localtime=True)
 
