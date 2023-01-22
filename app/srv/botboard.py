@@ -9,6 +9,7 @@ import os
 def route_botboard(app: FastAPI):
 
     @app.get('/m/234')
+    @app.get('/m/234/', include_in_schema=False)
     async def proc_bot(request: Request):
 
         boardpath = 'database/m/234bot/%s-%s.out'
@@ -23,7 +24,7 @@ def route_botboard(app: FastAPI):
         output = []
 
         if not os.access(boardpath, os.R_OK):
-            return RedirectResponse('/m')
+            return RedirectResponse(app.url_path_for('/m'))
 
         try:
             with open(boardpath) as boardfile:

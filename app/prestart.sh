@@ -22,4 +22,5 @@ pip install -i https://mirrors.ustc.edu.cn/pypi/web/simple -r srv/requirements.t
 redis-server --port 1502&
 
 export PYTHONPYCACHEPREFIX="/tmp/pycache"
+export FORWARDED_ALLOW_IPS=`getent hosts outside | awk '{ print $1 }'`
 export TIMEOUT=600

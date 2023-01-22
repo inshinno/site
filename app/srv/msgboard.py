@@ -9,6 +9,7 @@ import time
 
 def route_msgboard(app: FastAPI):
     @app.get('/m')
+    @app.get('/m/', include_in_schema=False)
     async def proc_msgboard():
         return HTMLResponse(cc_render(
             template_path='m',
