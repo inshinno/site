@@ -24,7 +24,7 @@ def route_botboard(app: FastAPI):
         output = []
 
         if not os.access(boardpath, os.R_OK):
-            return RedirectResponse(app.url_path_for('/m'))
+            return RedirectResponse(request.url_for('proc_msgboard'))
 
         try:
             with open(boardpath) as boardfile:
