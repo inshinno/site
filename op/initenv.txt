@@ -1,11 +1,12 @@
 # packages to be manually installed:
 # esbuild(npm)
 
-# packages to be manually installed in reverent_lamarr:
-# nginx-mod-http-headers-more nginx-mod-http-brotli
+docker pull nginx:alpine
+docker pull tiangolo/uvicorn-gunicorn-fastapi
+docker pull neilpang/acme.sh
 
 docker network create worldend
-docker run --name reverent_lamarr --network worldend --network-alias outside -p 80:80 -p 443:443 --restart always -v ~/site/nginx-conf/:/etc/nginx/:rw -v ~/site/app:/app/:rw -v ~/site-objects:/app-objects/:rw -v /etc/localtime:/etc/localtime:ro --label sh.acme.autoload.domain=srv -d nginx:alpine
+docker run --name reverent_lamarr --network worldend --network-alias outside -p 80:80 -p 443:443 --restart always -v ~/site/nginx-conf/:/etc/nginx/:rw -v ~/site/app:/app/:rw -v ~/site-objects:/app-objects/:rw -v /etc/localtime:/etc/localtime:ro --label sh.acme.autoload.domain=srv -d nginx:alpine /etc/nginx/start.sh
 docker run --name adoring_lamport --network worldend --network-alias inside --restart always -v ~/site/app:/app/:rw -v ~/site-objects:/app-objects/:rw -v /etc/localtime:/etc/localtime:ro -d tiangolo/uvicorn-gunicorn-fastapi
 
 # private service: ...

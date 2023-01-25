@@ -1,5 +1,8 @@
 #!/bin/sh
 
+mkdir -p /app-objects/certs/srv
+mkdir -p /app-objects/database/c/{pub,priv,we}
+
 APT_READY=0
 apt_update() {
   if [ -n $APT_READY ]; then
