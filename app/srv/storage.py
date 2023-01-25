@@ -67,19 +67,20 @@ async def proc_retro(request: Request):
     urlpath = os.path.abspath(unquote(realurlpath))
 
     if not urlpath.startswith('/~'):
-        return RedirectResponse('/~/')
+        # Back then browsers only correctly supported redirecting to absolute URLs
+        return RedirectResponse(request.base_url.replace(path='/~/'))
 
     filepath = 'database/c/we' + urlpath.removeprefix('/~')
 
     testpath = os.path.abspath(unquote(os.path.dirname(realurlpath)))
     if os.path.isdir(filepath):
         if not testpath == urlpath:
-            return RedirectResponse(urlpath + '/')
+            return RedirectResponse(request.base_url.replace(path=urlpath + '/'))
         else:
             filepath = os.path.join(filepath, 'index.htm')
     else:
         if not testpath == os.path.dirname(urlpath):
-            return RedirectResponse(urlpath)
+            return RedirectResponse(request.base_url.replace(path=urlpath))
 
     if not os.access(filepath, os.R_OK):
         filepath = 'static/c/we' + urlpath.removeprefix('/~')
