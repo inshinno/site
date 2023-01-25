@@ -1,21 +1,14 @@
 from fastapi import FastAPI
 
-import sys
-sys.path.append('./srv')
-
-from err import route_err
-from storage import route_storage
-from content import route_content
-from msgboard import route_msgboard
-from botboard import route_botboard
+from srv import err, storage, content, msgboard, botboard
 
 app = FastAPI(docs_url=None, redoc_url=None)
 
-route_err(app)
-route_storage(app)
-route_content(app)
-route_msgboard(app)
-route_botboard(app)
+app.include_router(err.app)
+app.include_router(storage.app)
+app.include_router(content.app)
+app.include_router(msgboard.app)
+app.include_router(botboard.app)
 
 # @app.get('/s/article')
 # async def proc_test():
