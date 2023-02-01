@@ -1,11 +1,11 @@
 body {
   background-color: #f2f2f2;
-  margin: 10px auto;
-  padding: 0 10px;
   font-family: Times, serif;
   line-height: 1.4;
-  text-size-adjust: none;
+  margin: 10px auto;
   max-width: 550px;
+  padding: 0 20px;
+  text-size-adjust: none;
 }
 
 tt {

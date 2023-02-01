@@ -20,7 +20,7 @@
 
 狗性
 
-历史问题的不重复 暗心态和威心态
+历史问题的不重复 暗心态和威心态 发生过的忘记暂时
 
 想坚守沙做的堡垒... 懂得要求自己的幸福
 
@@ -38,6 +38,8 @@ https://writing.upenn.edu/library/Baudelaire_Enivrez-vous.html
 
 理解了真相的人是可以被理解的吗？
 
+有自动包含吗？意味着什么？
+
 It doesn't free me, it frees you. 伸缩食堂
 
 细节感 节律感 产出感 半灵
@@ -46,11 +48,13 @@ It doesn't free me, it frees you. 伸缩食堂
 
 论漫长的历史 动机
 
+序章论 last two of world
+
 贵
 
 那么多人的时代会是过去 孽种 冥界 灵力
 
-冥界论者 牛头马面论 喜欢打分
+冥界论 牛头马面论 喜欢打分
 
 ——给予站在被遗弃的原野中的人们以祝福 论新世界的建立
 
