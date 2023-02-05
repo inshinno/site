@@ -40,7 +40,7 @@ get_s() {
   get _ https://unpkg.com/prismjs@1.29.0/themes/ prism-solarizedlight.css &
   get MIT https://unpkg.com/prismjs@1.29.0/components/ prism-core.min.js &
   get MIT https://unpkg.com/prismjs@1.29.0/plugins/autoloader/ prism-autoloader.min.js &
-  
+
   get MIT https://unpkg.com/prismjs@1.29.0/ components/prism-clike.min.js &
   get MIT https://unpkg.com/prismjs@1.29.0/ components/prism-haskell.min.js &
   get MIT https://unpkg.com/prismjs@1.29.0/ components/prism-c.min.js &

@@ -1,13 +1,21 @@
-#!/bin/sh
+#!/bin/bash
 
 mkdir -p /app-objects/certs/srv
-mkdir -p /app-objects/database/c/{pub,priv,we}
+mkdir -p /app-objects/database/c/pub
+mkdir -p /app-objects/database/c/priv
+mkdir -p /app-objects/database/c/we
+mkdir -p /app-objects/database/m/234bot
+mkdir -p /app-objects/database/m/msgboard
+
+if [ ! -s /app-objects/database/m/msgboard/index.json ]; then
+  echo '{"0": 0}' > /app-objects/database/m/msgboard/index.json
+fi
 
 APT_READY=0
 apt_update() {
   if [ -n $APT_READY ]; then
-    sed -i 's/deb.debian.org/mirrors.ustc.edu.cn/g' /etc/apt/sources.list
-    sed -i 's/security.debian.org/mirrors.ustc.edu.cn/g' /etc/apt/sources.list
+    sed -i 's@http://deb.debian.org@https://mirrors.ustc.edu.cn@g' /etc/apt/sources.list
+    sed -i 's@http://security.debian.org@https://mirrors.ustc.edu.cn@g' /etc/apt/sources.list
     apt update
   fi
   APT_READY=1
