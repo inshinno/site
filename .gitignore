@@ -1,4 +1,5 @@
 app/static/**/*.js
 app/static/**/*.css
 app/static/ex/*
+app/template/ex/*
 app/database/s/res/**/thumbnail-*
