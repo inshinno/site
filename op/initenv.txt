@@ -1,5 +1,6 @@
 # packages to be manually installed:
 # esbuild(npm)
+# ./build.sh
 
 docker pull nginx:alpine
 docker pull tiangolo/uvicorn-gunicorn-fastapi

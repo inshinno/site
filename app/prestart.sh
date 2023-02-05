@@ -1,4 +1,4 @@
-#!/bin/sh
+#!/bin/bash
 
 mkdir -p /app-objects/certs/srv
 mkdir -p /app-objects/database/c/{pub,priv,we}
