@@ -152,11 +152,7 @@
 
 ---
 
-<p><img class="invertable" src="watchers.webp" alt="一幅画：《相望的人》"></p>
-
-<small>
-以上内容保留著作权。
-</small>
+<p><img class="invertable" src="watchers.webp" alt="一幅画：《相望的少年人》"></p>
 
 <style>
 article.typeset>p { text-indent: 0; padding: 0 2rem }
