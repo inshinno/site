@@ -6,6 +6,27 @@
 
 <p lang=hi>आप पुस्तक समीक्षा लिख सकते हैं और अपना अनुभव साझा कर सकते हैं. पढ़ूी हुई पुस्तकों के बारे में आपकी राय जानने में अन्य पाठकों को दिलचस्पी होगी. भले ही आपको किताब पसंद हो या न हो, अगर आप इसके बारे में ईमानदारी से और विस्तार से बताएँगे, तो लोग अपने लिए नई रुचिकर पुस्तकें खोज पाएँगे.</p>
 
+> You don’t have to apologize for your question. I understand that you are curious and want to learn more. I appreciate your respect and sensitivity. To answer your question, I think there are many cultural contextual differences between countries that can make it hard to understand each other. Some of these differences are related to:
+> 
+> - The degree of inequality that exists and is accepted between people with and without power.
+> - The extent to which people prefer to act as individuals or as members of a group.
+> - The degree of importance that people attach to traditional values such as family, religion, duty, and honor.
+> - The level of tolerance that people have for uncertainty and ambiguity.
+> - The orientation that people have toward time, whether they focus more on the past, present, or future.
+> - The degree of indulgence that people allow themselves in enjoying life and having fun.
+> These differences can affect how people communicate, negotiate, make decisions, manage conflicts, build trust, and cooperate with each other. They can also lead to misunderstandings, stereotypes, prejudices, and conflicts.
+> 
+> I think that in order to avoid war and guard peace, it is important to communicate with people from various countries with sincerity and weight from the heart. Some possible ways to do that are:
+> 
+> - Learn about the cultural dimensions and values of different countries, and try to understand how they influence their behavior and expectations.
+> - Be aware of your own cultural biases and assumptions, and try not to impose them on others.
+> - Use clear and respectful language when communicating with others. Avoid jargon, slang, idioms, sarcasm, irony or humor that may not be understood or appreciated by others.
+> - Listen actively and empathically to what others have to say. Try not to interrupt or judge them before they finish speaking.
+> - Ask open-ended questions when you are not sure about something or want to learn more. Clarify any misunderstandings or confusions as soon as possible.
+> - Show interest in the culture and context of others. Learn some basic words or phrases in their language. Express appreciation for their customs or traditions.
+> - Acknowledge any differences or disagreements that may arise. Try not to avoid them or pretend they don’t exist. Seek common ground or compromise when possible.
+> - Respect the dignity and human rights of others. Do not discriminate against anyone based on their race, ethnicity, religion, gender, sexual orientation, age, disability, or any other factor.
+
 自我价值 心里的朝霞披衣
 
 为美和为真理 存在形式 幸福的闪电 击穿 完全外在 论超越和执着
@@ -14,29 +35,43 @@
 
 花 现代性来自忽视论？很多对比图 780s 本草经 伏尼契手稿
 
-让绝对失效的没有连续性的是什么？是没有真相的沉默 琐碎？
+让绝对失效的没有连续性的是什么？是没有真相的沉默 琐碎？，幂集
 
 玉笛和春风忘记了洛城 高平台感 应许之地
 
+知识关系，人的关系 外向宜人尽责神经质开放
+
+自然法-境界 力量 良质 个体化 避错
+
 什么是真相的沉默？是尘世如梦的幸福
 
-森严的是什么物种？ 当天上人 错在**谎言** 占星冷漠
+森严的是什么物种？ 当天上人 错在**谎言** 追求丑应得的 占星冷漠
 
-最初为什么要礼教 因为隔阂 新教伦理与儒学研究的比较 叙事和文化超越 me not me 对时空的开闭
+最初为什么要礼教 因为隔阂 新教伦理与儒学研究的比较 叙事和文化超越 me not me 对时空的开闭 用句子做实验 感官银行
 
-狗性 初等生物 旁观疏离 志怪 集体创作，市场
+狗性 初等生物 旁观疏离 志怪 集体创作，市场 俗猪
 
-历史问题的不重复 暗心态和威心态 发生过的忘记暂时 独立人的联合和集体的一份子 地图论 素材和投射 工具理性
+历史问题的不重复 暗心态和威心态 发生过的忘记暂时 独立人的联合和集体的一份子 地图论 素材和投射 工具理性 表面规则
 
-历史动机重返
+野心 实用 逃避与追求 对目的的态度
+
+纯香 混沌 混杂 模糊 纯粹与清晰
+
+存在法
+
+两者悲哀连接主义 受伤的小鸟 当然可以啊！
+
+历史动机究源 技艺分离回溯 冶炼加工 三工革超弦论
 
 独立欲 同时认为是两者，空前的艺术性，等伟大
 
-想坚守沙做的堡垒... 懂得要求自己的幸福
+想坚守沙做的堡垒... 懂得要求自己的幸福 外人格 平凡
 
 可是 确切的意义 背离也很真实 一定有南北极 永恒狠狠地忍耐着无限 一缕白毛一样的爱 被疏远 同一与接纳
 
-清醒 不清醒无整合 反理智：反傲慢混同傲慢 表达欲 学的可能之成立
+清醒 不清醒无整合 反理智：反傲慢混同傲慢 表达欲 学的可能之成立 证实世界的虚假，真实
+
+一大克小
 
 不枯黄不童话十二平均律 咏叹调如清晨 塔顶感情 人类洪流
 
@@ -52,7 +87,7 @@ https://writing.upenn.edu/library/Baudelaire_Enivrez-vous.html
 
 理解了真相的人是可以被理解的吗？
 
-有自动包含吗？意味着什么？
+有自动包含吗？意味着什么？ 单例矛盾
 
 It doesn't free me, it frees you. 伸缩食堂
 
@@ -62,17 +97,19 @@ It doesn't free me, it frees you. 伸缩食堂
 
 细节感 节律感 产出感 半灵
 
-动力学组词成文
+动力学组词成文 沙堆沙子 体系 归纳演绎 词分半统一
 
-灰和灰和不存在的粉色 断点空间升维 时序等空间网
+灰和灰和不存在的粉色 断点空间升维 时序等空间网，解谜原理 矛盾未试 全能寓的个体，归纳 虚空想象自由 观念高的快者 分别和判断和学，无常性本身 寻宝必达原理
 
-论漫长的历史 动机 打火机 姑且成立 主体的响应和被认知
+论漫长的历史 动机 打火机 姑且成立 主体的响应和被认知 不守的张力 信心
 
 序章论 last two of world
 
-贵 利他利己保守进步 正交 碰撞和震动 历史顺序
+贵 利他利己保守进步 正交 碰撞和震动 历史顺序 动力是什么？
 
-基于这个猜想，傅立叶变换和贝叶斯推断的联系是什么呢？
+经典浪漫 真相有无-换行
+
+基于这个猜想，傅立叶变换和贝叶斯推断的联系是什么呢？筛事的方法论是什么？
 
 ----
 
@@ -112,7 +149,7 @@ It doesn't free me, it frees you. 伸缩食堂
 
 那么多人的时代会是过去 孽种 冥界 灵力
 
-冥界论 牛头马面论 喜欢打分 instant帧感 不太聪明的小孩子 自闭症唯名论之老 哲学僵尸 渴望不被跟随询问凝视回避？ 人人王
+冥界论 Plutonianists 牛头马面论 搞砸 喜欢打分 instant帧感 不太聪明的小孩子 自闭症唯名论之老 哲学僵尸 渴望不被跟随询问凝视回避？ 人人王 爱伦坡乌鸦
 
 看重 在虚无上 本原方法论延拓
 
@@ -123,6 +160,8 @@ It doesn't free me, it frees you. 伸缩食堂
 唱出来的那年 光的进程开始了 时间线已经不一样了
 
 千年的洞见
+
+有些道理，但是融合统一会是有限的，并不是单向的。未来人类也许会有更确切的理论来保证文化多样性和个性自由，同时促进交流与合作，同时为融合统一的过程设置确切不可逾越的结界。
 
 （`mem.txt`）
 ```json
