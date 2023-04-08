@@ -27,6 +27,23 @@
 > - Acknowledge any differences or disagreements that may arise. Try not to avoid them or pretend they don’t exist. Seek common ground or compromise when possible.
 > - Respect the dignity and human rights of others. Do not discriminate against anyone based on their race, ethnicity, religion, gender, sexual orientation, age, disability, or any other factor.
 
+<p lang=ja>侘び寂びとは、美の中にあるものの儚さや不完全さを受け入れることである。 それは、成長と衰退の自然なサイクルを受け入れ、不完全で不完全なものに価値を見出す世界観である。 割れた壺や色あせた絵画のように、ものの欠陥や不完全さに美しさがあるのだ。</p>
+
+> Be yourself, everyone else is already taken.
+
+<blockquote>
+<p lang=ja>他のみんなが読んでいる本だけを読んでいたら、他のみんなと同じようにしか考えられなくなるよ。</p>
+</blockquote>
+
+> First, I need to understand the definition and assumption of this topic. What does the author mean by “silence” and “truth”? Does he mean literal silence or metaphorical silence? Does he mean objective truth or subjective truth? Does he assume that there is a single truth or multiple truths? These are some questions that I need to clarify before I can evaluate this topic.
+>
+> Second, I need to examine the argument and conclusion of this topic. What is the author trying to prove or disprove by asking this question? What kind of evidence or reasoning does he use to support his claim? Is his argument valid and sound? Does he consider any possible objections or counterarguments? These are some questions that I need to answer to evaluate this topic.
+>
+> Third, I need to compare the topic with the existing knowledge and data from various sources. How does this topic relate to other fields and concepts, such as philosophy, psychology, sociology, etc.? What do other scholars or experts say about this topic? Is there any empirical or experimental data that can verify or falsify this topic? These are some questions that I need to explore to evaluate this topic.
+>
+> - How do you define and measure truth in different contexts?
+> - How do you balance your personal values and social responsibilities as a citizen?
+
 自我价值 心里的朝霞披衣
 
 为美和为真理 存在形式 幸福的闪电 击穿 完全外在 论超越和执着
@@ -37,31 +54,41 @@
 
 让绝对失效的没有连续性的是什么？是没有真相的沉默 琐碎？，幂集
 
-玉笛和春风忘记了洛城 高平台感 应许之地
+玉笛和春风忘记了洛城 不守的衰亡，留着作优势 高平台感 应许之地
 
-知识关系，人的关系 外向宜人尽责神经质开放
+知识关系，人的关系 外向宜人尽责神经质开放 适应头发
 
 自然法-境界 力量 良质 个体化 避错
 
-什么是真相的沉默？是尘世如梦的幸福
+什么是真相的沉默？是尘世如梦的幸福 给希望
 
-森严的是什么物种？ 当天上人 错在**谎言** 追求丑应得的 占星冷漠
+战争中你流尽鲜血，和平中你寸步难行。 不做事和重复事 不能勇敢，不能面对 无理的赠礼 发挥，怨，时间事距离人距离的庸
 
-最初为什么要礼教 因为隔阂 新教伦理与儒学研究的比较 叙事和文化超越 me not me 对时空的开闭 用句子做实验 感官银行
+無名天地之始。有名萬物之母。 超验 原初宇宙
 
-狗性 初等生物 旁观疏离 志怪 集体创作，市场 俗猪
+森严的是什么物种？ 当天上人 错在**谎言** 追求丑应得的 占星冷漠 “真诚，自知之明”
 
-历史问题的不重复 暗心态和威心态 发生过的忘记暂时 独立人的联合和集体的一份子 地图论 素材和投射 工具理性 表面规则
+最初为什么要礼教 因为隔阂 新教伦理与儒学研究的比较 叙事和文化超越 me not me 对时空的开闭 用句子做实验 感官银行 身份政治 黑奴右 无私内斗 知道有人来，挨打 管，入册 寒冬的傀儡 支配 历史真相的界限 事实和方便概念定义的界限 柏派亚派
 
-野心 实用 逃避与追求 对目的的态度
+怀疑论民族精神 老人边界感国需 有是领导非府
+
+狗性 初等生物 旁观疏离 志怪 集体创作，市场 俗猪 自以为不当儿戏，人无关 硬币睡三一 经历，观察分裂 不现实
+
+历史问题的不重复 暗心态和威心态 发生过的忘记暂时 独立人的联合和集体的一份子 地图论，原 素材和投射 工具理性 表面规则共立 无义创死 小红花💎 奥勃良，变了过去 被卡住，执着抽离，活展品 “厌倦生活” “挑剔的理想主义者”，辩证 希律王
+
+野心 实用 逃避与追求 对目的的态度 角色 不可得的探望
+
+黑洞的熵 博士的谎言，为了用谎言
 
 纯香 混沌 混杂 模糊 纯粹与清晰
 
-存在法
+数学是宇宙的表象？ 列问题
 
-两者悲哀连接主义 受伤的小鸟 当然可以啊！
+存在，法 低端工作 主客体的因 空，有序就守，更多问
 
-历史动机究源 技艺分离回溯 冶炼加工 三工革超弦论
+两者悲哀连接主义 受伤的小鸟 当然可以啊！ 人人无甲，潜龙 失意
+
+历史动机究源 技艺分离回溯 冶炼加工 三工革超弦论 宇宙不是不可毁灭的。 文字和试金石
 
 独立欲 同时认为是两者，空前的艺术性，等伟大
 
@@ -69,9 +96,11 @@
 
 可是 确切的意义 背离也很真实 一定有南北极 永恒狠狠地忍耐着无限 一缕白毛一样的爱 被疏远 同一与接纳
 
-清醒 不清醒无整合 反理智：反傲慢混同傲慢 表达欲 学的可能之成立 证实世界的虚假，真实
+清醒 不清醒无整合 反理智：反傲慢混同傲慢 表达欲 学的可能之成立 证实世界的虚假，真实 高度觉察
 
-一大克小
+一大克小 可靠，建立关系 责任人 人红利，保险，菜 俗成向来如此 京饥 人在即能力军 使者不终义 人烂的勇气 人群的神话 过去的刀 只是反自而已，对友爱的认识 爬精英的反精英，“正名” “同类相连的心”
+
+骑驴看唱本 言明的残念 塑造简单环境，“布局”
 
 不枯黄不童话十二平均律 咏叹调如清晨 塔顶感情 人类洪流
 
@@ -87,7 +116,9 @@ https://writing.upenn.edu/library/Baudelaire_Enivrez-vous.html
 
 理解了真相的人是可以被理解的吗？
 
-有自动包含吗？意味着什么？ 单例矛盾
+有自动包含吗？意味着什么？ 单例护强矛盾，全体命运，觉察受限 但我知道我是 上进成器二义
+
+价值的，抓猴子 真理的，执着和无的区别 肌肉的 亲近回避对抗
 
 It doesn't free me, it frees you. 伸缩食堂
 
@@ -97,17 +128,17 @@ It doesn't free me, it frees you. 伸缩食堂
 
 细节感 节律感 产出感 半灵
 
-动力学组词成文 沙堆沙子 体系 归纳演绎 词分半统一
+动力学组词成文 沙堆沙子 体系 归纳演绎 词分半合二为一
 
-灰和灰和不存在的粉色 断点空间升维 时序等空间网，解谜原理 矛盾未试 全能寓的个体，归纳 虚空想象自由 观念高的快者 分别和判断和学，无常性本身 寻宝必达原理
+灰和灰和不存在的粉色 断点空间升维，光子，多线收束 时序等空间网，解谜原理 矛盾未试 全能寓的个体，归纳 虚空想象自由和神话 观念高的快者 自我信赖 分别和判断和学，无常性本身 寻宝必达原理
 
-论漫长的历史 动机 打火机 姑且成立 主体的响应和被认知 不守的张力 信心
+论漫长的历史 动机 打火机 姑且成立 主体的响应和被认知 不守的张力 信心 全史前 思想和秩序
 
 序章论 last two of world
 
-贵 利他利己保守进步 正交 碰撞和震动 历史顺序 动力是什么？
+贵 利他利己保守进步 正交 碰撞和震动 历史顺序 动力是什么？ 过好日子的人，医院
 
-经典浪漫 真相有无-换行
+经典浪漫 真相有无-换行 坚持的神话
 
 基于这个猜想，傅立叶变换和贝叶斯推断的联系是什么呢？筛事的方法论是什么？
 
@@ -115,7 +146,7 @@ It doesn't free me, it frees you. 伸缩食堂
 
 我尊重烈士。作为肉眼凡胎的人，在我需要为了人民做烈士的时候，我一定要做烈士。但是我瞧不起以做烈士为目标的人，这种人只是一具哲学僵尸罢了。如果我要为民族献身，如果我的名字能写在敌人的教科书上，我就绝不让它被刻在偏僻的纪念园里的某块碑上。
 
-人工智能这门学科本身确实很有智能。Stable Diffusion 用了很多动力学理论。好好学习理论物理应该很有帮助，然而悟性和运气可能还是很重要的。
+Stable Diffusion 用了动力学理论。好好学习理论物理与数学应该很有帮助，然而悟性和运气可能还是很重要的。
 
 需要提出好多的正交概念序列用于社会科学研究。现在想到的一个例子是，利己和利他、保守和进步这两组参量，应该是正交的，可以并仅限用于描述人的动机。还可以定义一个大列表描述人对世间万物的态度。
 
@@ -135,11 +166,11 @@ It doesn't free me, it frees you. 伸缩食堂
 
 像是康德的二律背反 黑格尔的辩证法 萨特的大他者等等都是这样
 
-<blockquote>
-<p>幻想乡里存在着很多的境界。</p>
-<p>但是，大多数的境界线都相当的暧昧模糊。</p>
-<p>真正的境界，也许只有这个博丽神社也说不定。</p>
-</blockquote>
+> 幻想乡里存在着很多的境界。
+>
+> 但是，大多数的境界线都相当的暧昧模糊。
+>
+> 真正的境界，也许只有这个博丽神社也说不定。
 
 ----
 
