@@ -204,11 +204,6 @@ body {
   padding-block-end: .75rem;
 }
 
-.dropdown-menu .dropdown-item:focus,
-.dropdown-menu .dropdown-item:hover {
-  background-color: var(--paint-highlight-washy-color);
-}
-
 .form-control::placeholder {
   color: var(--ink-washy-color);
 }

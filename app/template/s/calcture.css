@@ -523,6 +523,11 @@ article.typeset strong {
   background-image: linear-gradient(to top, var(--paint-highlight-washy-color) 3pt, transparent 3pt);
 }
 
+[data-theme=dark] article.typeset em,
+[data-theme=dark] article.typeset strong {
+  background-image: linear-gradient(to top, var(--paint-color) 3pt, transparent 3pt);
+}
+
 article.typeset strong {
   font-weight: bolder;
 }
