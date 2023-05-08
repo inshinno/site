@@ -23,12 +23,12 @@ function init() {
 }
 
 function putHeaderAnchors() {
-  let headerSelectors = [
+  const headerSelectors = [
     'article.typeset>h1', 'article.typeset>h2',
     'article.typeset>h3', 'article.typeset>h4'
   ];
-  let headers = document.querySelectorAll(headerSelectors);
-  let hrefBase = location.href.split('#')[0];
+  const headers = document.querySelectorAll(headerSelectors);
+  const hrefBase = location.href.split('#')[0];
   let tocList = '<li><a href="' + hrefBase + '#">(标题)</a>';
   let prevLayer = headers.length > 0 ? headers[0].tagName : undefined;
 
@@ -38,31 +38,25 @@ function putHeaderAnchors() {
     }
   });
 
-  for (let header of headers) {
-    let text = header.innerText;
+  for (const header of headers) {
+    const textReducer = (str, n) => n.className === 'header-anchor' ? str : str + n.textContent;
+    const text = Array.from(header.childNodes).reduce(textReducer, '');
 
-    let anchor = document.createElement('a');
-    anchor.className = 'header-anchor';
-    anchor.id = text.replace(/\s/g, '-');
-    anchor.href = hrefBase + '#' + anchor.id;
-    anchor.style.opacity = 0;
-    anchor.innerText = '# ';
-
-    header.insertAdjacentElement('afterbegin', anchor);
-
-    function placer(e) {
-      anchor.style.opacity = e.type == 'mouseover' ? 100 : 0;
-    }
+    const anchor = header.getElementsByClassName('header-anchor')[0];
+    
+    if (!anchor) continue;
 
     for (const type of ['mouseover', 'mouseleave']) {
-      header.addEventListener(type, placer);
+      header.addEventListener(type, e => {
+        anchor.style.opacity = e.type == 'mouseover' ? 100 : 0;
+      });
     }
 
     if (header.tagName <= prevLayer) {
-      let layerDiff = prevLayer.charAt(1) - header.tagName.charAt(1);
+      const layerDiff = prevLayer.charAt(1) - header.tagName.charAt(1);
       tocList += '</ol>'.repeat(layerDiff) + '</li>';
     } else {
-      let layerDiff = header.tagName.charAt(1) - prevLayer.charAt(1);
+      const layerDiff = header.tagName.charAt(1) - prevLayer.charAt(1);
       tocList += '<ol>'.repeat(layerDiff);
     }
     tocList += '<li><a href="' + anchor.href + '">' + text + '</a>';
@@ -73,25 +67,24 @@ function putHeaderAnchors() {
 }
 
 function prepLinks() {
-  let origin = new URL(location.href).origin;
-  let externalLinks = document.querySelectorAll(
+  const origin = new URL(location.href).origin;
+  const externalLinks = document.querySelectorAll(
     'article.typeset a[href^=http]:not([href^="' + origin + '"])'
   );
 
-  for (let link of externalLinks) {
+  for (const link of externalLinks) {
     link.target = '_blank';
     link.rel = 'noopener';
   }
 }
 
 function prepKatex() {
-  let equations = document.getElementsByTagName('x-equation');
+  const equations = document.getElementsByClassName('math');
 
-  while (equations.length != 0) {
-    let eq = equations[0];
-    eq.outerHTML = katex.renderToString(eq.innerText, {
+  for (const eq of equations) {
+    katex.render(eq.textContent, eq, {
       throwOnError: false,
-      displayMode: eq.getAttribute('type') == 'display'
+      displayMode: eq.classList.contains('block')
     });
   }
 }

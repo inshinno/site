@@ -6,7 +6,8 @@ python-multipart
 redis
 python-magic
 aiofiles
-pymd4c
+markdown-it-py
+mdit-py-plugins
 pillow
 minify_html
 requests

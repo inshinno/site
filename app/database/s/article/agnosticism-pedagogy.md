@@ -50,7 +50,7 @@ $$
 <figure>
 <img class="invertable" src="mistaken-work-description.webp" alt="作业说明的截图，其中复杂度分析有误">
 <figcaption>
-应该是 <x-equation>\mathcal{O}\left( n+\left( n-k \right)\log{n} \right)</x-equation>
+应该是 <span class="math inline">\mathcal{O}\left( n+\left( n-k \right)\log{n} \right)</span>
 </figcaption>
 </figure>
 
@@ -263,7 +263,7 @@ art -> -> -> -> -> -> -> -> -> -> -> -> -> -> fantasies
 <figcaption>
 有很多媒介作品，用月亮作为符号来指涉这种不可名状的他者。<br>
 《恋跳》（“KKHTA”）和 local58 是其中的两个系列。
-<a href="https://pixiv.net/artworks/95749793">pid = 95749793</a>
+<a href="https://pixiv.net/artworks/95749793">pid=95749793</a>
 </figcaption>
 </figure>
 

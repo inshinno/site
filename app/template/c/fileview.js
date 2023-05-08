@@ -63,6 +63,12 @@ function init() {
     document.getElementById('filecount').innerText = fileCount;
 
     sort(2);
+
+    document.addEventListener('keyup', e => {
+      if (e.key === '/') {
+        document.getElementById('search-box').focus();
+      }
+    })
   }
 
   let pathField = document.getElementById('path-field');

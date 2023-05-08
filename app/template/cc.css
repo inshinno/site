@@ -14,7 +14,7 @@
   --paint-highlight-washy-color: #dbdbdb;
 
   --ink-color: black;
-  --ink-washy-color: rgba(0, 0, 0, .36);
+  --ink-washy-color: rgb(0 0 0 / 48%);
   --ink-highlight-color: #236dec;
   --ink-highlight-washy-color: #9fb7e1;
 
@@ -49,7 +49,7 @@
   --paint-highlight-washy-color: #36363a;
 
   --ink-color: white;
-  --ink-washy-color: rgba(255, 255, 255, .48);
+  --ink-washy-color: rgb(255 255 255 / 36%);
   --ink-highlight-color: #4c8cfa;
   --ink-highlight-washy-color: #4c6da7;
 
@@ -194,10 +194,12 @@ body {
   padding-inline: 1.5rem;
 }
 
+.dropdown-menu .dropdown-item.small:first-child,
 .dropdown-menu .dropdown-item:not(.small)+.dropdown-item.small {
   padding-block-start: .75rem;
 }
 
+.dropdown-menu .dropdown-item.small:last-child,
 .dropdown-menu .dropdown-item.small:has(+.dropdown-item:not(.small)) {
   padding-block-end: .75rem;
 }

@@ -7,8 +7,6 @@
 {%- block nav_title -%}影集{%- endblock -%}
 
 {%- block head -%}
-<base href="{{ basepath }}/">
-
 <link rel="stylesheet" href="/s/album.css">
 <script src="/s/album.js"></script>
 {%- endblock -%}
@@ -18,9 +16,9 @@
   <article class="typeset">
 
     {%- for img, meta in images.items() -%}
-    <img src="{{ img }}" title="{{ meta.get('title') or img }}" {%- if meta.get('date') -%}
-      data-date="{{ meta['date'] }}" {%- endif -%} {%- if meta.get('location') -%}
-      data-location="{{ meta['location'] }}" {%- endif -%}>
+    <img src="{{ basepath }}/{{ img }}" title="{{ meta.get('title') or img }}"
+      {%- if meta.get('date') -%} data-date="{{ meta['date'] }}" {%- endif -%}
+      {%- if meta.get('location') -%} data-location="{{ meta['location'] }}" {%- endif -%}>
     {%- endfor -%}
 
     <footer class="page-indicator">

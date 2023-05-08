@@ -1,13 +1,21 @@
 from fastapi import APIRouter, HTTPException
 from fastapi.requests import Request
-from fastapi.responses import HTMLResponse
+from fastapi.responses import HTMLResponse, FileResponse, RedirectResponse
+from email.utils import formatdate
 from hashlib import md5
+from markdown_it import MarkdownIt
+from mdit_py_plugins.footnote import footnote_plugin
+from mdit_py_plugins.deflist import deflist_plugin
+from mdit_py_plugins.tasklists import tasklists_plugin
+from mdit_py_plugins.anchors import anchors_plugin
+from mdit_py_plugins.container import container_plugin
+from mdit_py_plugins.dollarmath import dollarmath_plugin
 from pathlib import PurePath, Path
 from PIL import Image, ExifTags
+from urllib.parse import unquote
 from .cc_render import cc_render
 import os
 import json
-import md4c
 import re
 import requests
 import subprocess
@@ -15,22 +23,28 @@ import time
 
 app = APIRouter()
 
-parser_flags = 0
-for flag in [md4c.MD_FLAG_LATEXMATHSPANS,
-             md4c.MD_FLAG_PERMISSIVEURLAUTOLINKS,
-             md4c.MD_FLAG_TABLES]:
-    parser_flags |= flag
+parser = MarkdownIt('commonmark')
+parser.enable('table')
+parser.enable('strikethrough')
+parser.use(footnote_plugin)
+parser.use(deflist_plugin)
+parser.use(tasklists_plugin)
+parser.use(anchors_plugin, min_level=1, max_level=4,
+           permalink=True, permalinkSymbol='# ', permalinkBefore=True,
+           permalinkSpace=False)
+parser.use(container_plugin, name='callout')
+parser.use(dollarmath_plugin)
 
-parser = md4c.HTMLRenderer(parser_flags)
+whatever_parser = MarkdownIt('commonmark')
 
 relpath_pattern = re.compile(
-    '((?:src|href)[\\s]*?)(?:\\=[\\s]*?[\\\"\\\'])(?!/)'
+    '((?:src|href)[\\s]*?)(?:\\=[\\s]*?[\\\"\\\'])(?![/#])'
     + '(?!.[^\\\"\\\']+\\:[\\/]*)(.*?)(?:[\\s\\\"\\\'])'
 )
 
 
-def parse_article(mdtext, basepath: PurePath = None):
-    content = parser.parse(mdtext)
+def parse_article(mdtext, basepath: PurePath = None, parser = parser):
+    content = parser.render(mdtext)
 
     if basepath:
         content = relpath_pattern.sub(
@@ -106,7 +120,8 @@ def patch_article(catalog, basepath, layerpath, articlepath):
         basepath=basepath.as_posix(),
         title=meta.get('title'),
         subtitle=meta.get('subtitle'),
-        titleimage=basepath.joinpath(meta.get('titleimage')),
+        titleimage=basepath.joinpath(
+            meta.get('titleimage')) if meta.get('titleimage') else None,
         tags=meta.get('tags'),
         date=meta.get('date'),
         article=article,
@@ -396,3 +411,130 @@ async def proc_content(request: Request, urlpath: str = ''):
                 articlepath=articlepath,
                 layerpath=PurePath('/s', urlpath)
             )
+
+
+# --------------- Whatever mode
+
+
+html_matcher = re.compile(
+    r"(?:<[Hh][Tt][Mm][Ll](?:\s.*?)?>)(.*?)(?:</[Hh][Tt][Mm][Ll]>|$)", re.DOTALL)
+html_attr_matcher = re.compile(
+    r"(?:<[Hh][Tt][Mm][Ll])(\s.*?)(?:>)", re.DOTALL)
+lang_matcher = re.compile(
+    r"\s+[Ll][Aa][Nn][Gg]=", re.DOTALL)
+head_matcher = re.compile(
+    r"(?:<[Hh][Ee][Aa][Dd](?:\s.*?)?>)(.*?)(?:</[Hh][Ee][Aa][Dd]>|<[Bb][Oo][Dd][Yy].*?>|$)", re.DOTALL)
+head_rest_matcher = re.compile(
+    r"(?:</[Hh][Ee][Aa][Dd]>)(.*?)(?:</[Bb][Oo][Dd][Yy]>|</[Hh][Tt][Mm][Ll]>|$)", re.DOTALL)
+body_matcher = re.compile(
+    r"(?:<[Bb][Oo][Dd][Yy])((?:\s.*?)?)(?:>)(.*?)(?:</[Bb][Oo][Dd][Yy]>|</[Hh][Tt][Mm][Ll]>|$)", re.DOTALL)
+
+
+@app.get('/c/we')
+async def proc_retro(request: Request):
+
+    realurlpath = request.url.query
+    urlpath = os.path.abspath(unquote(realurlpath))
+
+    if not urlpath.startswith('/~'):
+        # Back then browsers only correctly supported redirecting to absolute URLs
+        return RedirectResponse(request.base_url.replace(path='/~/'))
+
+    filepath = 'database/c/we' + urlpath.removeprefix('/~')
+
+    testpath = os.path.abspath(unquote(os.path.dirname(realurlpath)))
+    if os.path.isdir(filepath):
+        if not testpath == urlpath:
+            return RedirectResponse(request.base_url.replace(path=urlpath + '/'))
+        else:
+            filepath = os.path.join(filepath, 'index.htm')
+    else:
+        if not testpath == os.path.dirname(urlpath):
+            return RedirectResponse(request.base_url.replace(path=urlpath))
+
+    fileext = os.path.splitext(filepath)[1]
+
+    if fileext in ['.htm', '.html']:
+        if not os.access(filepath, os.R_OK):
+            filepath = os.path.splitext(filepath)[0] + '.md'
+            fileext = '.md'
+
+    if not os.access(filepath, os.R_OK):
+        filepath = 'static/c/we' + urlpath.removeprefix('/~')
+        if not os.access(filepath, os.R_OK):
+            raise HTTPException(404)
+
+    html = ''
+
+    if fileext in ['.md']:
+        with open(filepath, 'r', encoding='latin-1') as mdfile:
+            article = parse_article(mdfile.read(), parser=whatever_parser)
+            html = cc_render(
+                template_path='c/we',
+                template_name='mdretro-t.html',
+                template_minify=False,
+                filename=PurePath(filepath).stem,
+                article=article
+            )
+
+    elif fileext in ['.htm', '.html']:
+        with open(filepath, 'r', encoding='latin-1') as htmlfile:
+            html = htmlfile.read()
+
+    elif fileext in ['.js']:
+        # Mozilla 3 compatible
+        return FileResponse(filepath, media_type='application/x-javascript')
+
+    else:
+        return FileResponse(filepath)
+
+    head = ''
+    body = ''
+    html_attr = ''
+    body_attr = ''
+
+    try:
+        head = head_matcher.search(html).group(1)
+        (body_attr, body) = body_matcher.search(html).groups()
+    except:
+        if head == '':
+            try:
+                body = html_matcher.search(html).group(1)
+            except:
+                body = html
+        else:
+            try:
+                body = head_rest_matcher.search(html).group(1)
+            except:
+                pass
+    try:
+        html_attr = html_attr_matcher.search(html).group(1)
+    except:
+        pass
+    if lang_matcher.search(html_attr) is None:
+        html_attr += ' lang="en"'
+
+    # treat '...//...' as a two-level directory '.../_/...'
+    # instead of omitting it
+    dirname = os.path.dirname(realurlpath.replace(
+        '//', '/_/').replace('//', '/_/'))
+    relpath = os.path.relpath('/~', dirname)
+    mtime = formatdate(os.path.getmtime(filepath), localtime=True)
+
+    return HTMLResponse(
+        bytes(cc_render(
+            template_path='c/we',
+            template_name='retro-t.html',
+            template_minify=False,
+            head=head,
+            body=body,
+            body_attr=body_attr,
+            html_attr=html_attr,
+            relpath=relpath,
+            mtime=mtime
+        ), 'latin-1'),
+        media_type=None,  # don't return charset
+        headers={
+            'Content-Type': 'text/html'
+        }
+    )
