@@ -46,12 +46,6 @@ function putHeaderAnchors() {
     
     if (!anchor) continue;
 
-    for (const type of ['mouseover', 'mouseleave']) {
-      header.addEventListener(type, e => {
-        anchor.style.opacity = e.type == 'mouseover' ? 100 : 0;
-      });
-    }
-
     if (header.tagName <= prevLayer) {
       const layerDiff = prevLayer.charAt(1) - header.tagName.charAt(1);
       tocList += '</ol>'.repeat(layerDiff) + '</li>';
@@ -84,7 +78,7 @@ function prepKatex() {
   for (const eq of equations) {
     katex.render(eq.textContent, eq, {
       throwOnError: false,
-      displayMode: eq.classList.contains('block')
+      displayMode: getComputedStyle(eq, false).display !== 'inline'
     });
   }
 }

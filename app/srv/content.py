@@ -4,6 +4,7 @@ from fastapi.responses import HTMLResponse, FileResponse, RedirectResponse
 from email.utils import formatdate
 from hashlib import md5
 from markdown_it import MarkdownIt
+from markdown_it.common.utils import escapeHtml
 from mdit_py_plugins.footnote import footnote_plugin
 from mdit_py_plugins.deflist import deflist_plugin
 from mdit_py_plugins.tasklists import tasklists_plugin
@@ -23,6 +24,19 @@ import time
 
 app = APIRouter()
 
+
+def render_callout(self, tokens, idx, _options, env):
+    title_tag = ''
+
+    if tokens[idx].nesting == 1:
+        tokens[idx].attrJoin("class", "callout")
+        title = re.match('^callout\\s+(.+)$', tokens[idx].info.strip())
+        if title:
+            title_tag = '<h5>' + escapeHtml(title[1]) + '</h5>\n'
+
+    return self.renderToken(tokens, idx, _options, env) + title_tag
+
+
 parser = MarkdownIt('commonmark')
 parser.enable('table')
 parser.enable('strikethrough')
@@ -32,7 +46,7 @@ parser.use(tasklists_plugin)
 parser.use(anchors_plugin, min_level=1, max_level=4,
            permalink=True, permalinkSymbol='# ', permalinkBefore=True,
            permalinkSpace=False)
-parser.use(container_plugin, name='callout')
+parser.use(container_plugin, name='callout', render=render_callout)
 parser.use(dollarmath_plugin)
 
 whatever_parser = MarkdownIt('commonmark')
