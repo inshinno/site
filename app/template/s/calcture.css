@@ -377,15 +377,21 @@ article.typeset .io {
   padding: .5rem calc(2rem - 3pt);
 }
 
-article.typeset .io input[type="radio"] {
-  display: none;
-}
-
 article.typeset .io .btn-sm {
   margin-top: -.40625rem;
   margin-bottom: 0;
   margin-inline-start: -.5rem;
   text-transform: none;
+  color: var(--link-color);
+}
+
+article.typeset .io .btn-sm.active {
+  color: var(--ink-color);
+  background-color: unset;
+}
+
+article.typeset .io>[name]:not(.show) {
+  display: none;
 }
 
 article.typeset .object-frame h5,

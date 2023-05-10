@@ -77,49 +77,76 @@ function prepLinks() {
   }
 }
 
-function prepIOs() {
-  const ios = document.getElementsByClassName('io');
+const ioStates = {}; // {ioName: inputN}
 
-  for (const io of ios) {
+function prepIOs() {
+  const ioElements = document.getElementsByClassName('io');
+  const ioNames = {}; // {ioName: [inputsName]}
+
+  const setState = (ioName, n) => {
+    const oldN = ioStates[ioName];
+
+    if (oldN != null) {
+      const containers = document.getElementsByClassName(`io-${ioName}-${oldN}`);
+      for (const c of containers) {
+        c.classList.remove('show');
+      }
+
+      const buttons = document.getElementsByClassName(`io-${ioName}-i${oldN}`);
+      for (const c of buttons) {
+        c.classList.remove('active');
+      }
+    }
+
+    const containers = document.getElementsByClassName(`io-${ioName}-${n}`);
+    for (const c of containers) {
+      c.classList.add('show');
+    }
+
+    const buttons = document.getElementsByClassName(`io-${ioName}-i${n}`);
+    for (const c of buttons) {
+      c.classList.add('active');
+    }
+
+    ioStates[ioName] = n;
+  }
+
+  for (const io of ioElements) {
     let ioName = io.getAttribute('name');
     if (ioName == null || ioName === '') ioName = 'io-default';
 
-    let inputs = [];
-    let cssSelectors = [];
-    let n = 0;
+    let inputs = ioName in ioNames ? ioNames[ioName] : [];
+    let inputsHere = [];
 
     for (const c of io.children) {
       let containerName = c.getAttribute('name');
       if (containerName == null || containerName === '') continue;
 
-      c.id = `${ioName}-${n}`;
+      if (!inputs.includes(containerName)) inputs.push(containerName);
 
-      const input = document.createElement('input');
-      input.type = 'radio';
-      input.name = ioName;
-      input.id = `${ioName}-i${n}`;
-      if (n === 0) input.setAttribute('checked', '');
-      inputs.push(input);
+      const n = inputs.indexOf(containerName);
+      c.classList.add(`io-${ioName}-${n}`);
 
-      const label = document.createElement('label');
-      label.className = 'btn btn-sm btn-primary';
-      label.htmlFor = input.id;
-      label.textContent = containerName;
-      inputs.push(label);
-
-      cssSelectors.push(`#${input.id}:not(:checked) ~ #${c.id}`);
-
-      n++;
+      inputsHere.push([n, containerName]);
     }
 
-    io.insertAdjacentElement('afterbegin', document.createElement('br'));
+    if (inputs.length > 0) ioNames[ioName] = inputs;
 
-    const style = document.createElement('style');
-    style.textContent = `${cssSelectors.join(',')}{display:none;}`;
-    io.insertAdjacentElement('afterbegin', style);
+    const header = document.createElement('header');
+    for (const [n, containerName] of inputsHere) {
+      const button = document.createElement('button');
+      button.className = 'btn btn-sm ' + `io-${ioName}-i${n}`;
+      button.textContent = containerName;
+      button.type = 'button';
+      button.onclick = () => setState(ioName, n);
+      header.appendChild(button);
+    }
 
-    let i = null;
-    while (i = inputs.pop()) io.insertAdjacentElement('afterbegin', i);
+    io.insertAdjacentElement('afterbegin', header);
+  }
+
+  for (const n in ioNames) {
+    setState(n, 0);
   }
 }
 
