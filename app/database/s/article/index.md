@@ -28,23 +28,24 @@
 </script>
 
 <script>
+  const base = '/s/res/article/index';
   const styleInlineCode = (
     'font-weight:400;font-family:SFMono-Regular,Menlo,' +
     'Monaco,Consolas,Liberation Mono,monospace;font-size:8pt;' +
     'border:.125rem solid #79949413;border-radius:2pt;' +
     'padding-inline:.125rem;background:#acb6c118'
-  )
+  );
 
   console.group(
     '直接执行 %cnewPoem()%c 函数，可以切换侧边栏中的诗。',
     styleInlineCode, ''
-  )
+  );
   console.log(
     '选自米沃什 (Czeslaw Milosz) 整理的诗集《明亮事物之书》(%cA Book of Luminous Things%c) 中的一部分。',
     'font-style:italic', ''
   );
   console.log(
-    '所有诗的列表位于 %c/s/res/article/index/list.txt%c 路径，列表中的序号也可以作为以上函数的参数。',
+    `所有诗的列表位于 %c${base}/list.txt%c 路径，列表中的序号也可以作为以上函数的参数。`,
     styleInlineCode, ''
   );
   console.groupEnd();
@@ -57,7 +58,7 @@
       return;
     }
 
-    fetch(target + '.txt')
+    fetch(`${base}/${target}.txt`)
       .then(r => {
         if (!r.ok) throw new Error('Failed to fetch poem');
         return r.body;

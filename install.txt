@@ -8,9 +8,10 @@ docker pull neilpang/acme.sh
 docker network create worldend
 docker run --name adoring_lamport --network worldend --network-alias inside --restart always -v /opt/site/app:/app/:rw -v /opt/site-objects:/app-objects/:rw -v /etc/localtime:/etc/localtime:ro -d tiangolo/uvicorn-gunicorn-fastapi
 
-# build.sh import.sh
-
 # -- /ax/... providers: ...services/dev.sh
+
+./build.sh
+./import.sh
 
 docker run --name reverent_lamarr --network worldend --network-alias outside -p 80:80 -p 443:443 --restart always -v /opt/site/nginx-conf/:/etc/nginx/:rw -v /opt/site/app:/app/:rw -v /opt/site-objects:/app-objects/:rw -v /etc/localtime:/etc/localtime:ro --label sh.acme.autoload.domain=srv -d nginx:alpine /etc/nginx/start.sh
 

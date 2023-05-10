@@ -1,4 +1,4 @@
-<img src="101225067_p0.webp" id="reimu-sticker" alt="青霊夢" title="pid = 101225067"/>
+<img src="101225067_p0.webp" id="reimu-sticker" alt="青霊夢" title="pid=101225067"/>
 
 id: strear_ovo <span lang="ja">「せりあ」</span>
 
@@ -12,8 +12,6 @@ id: strear_ovo <span lang="ja">「せりあ」</span>
 
 PGP 公钥：[`519D1D05EAB2F192`](https://keys.openpgp.org/search?q=4E19A12BFF8AE6BB48B80D61519D1D05EAB2F192)（2023）。
 
-> 欢迎联系😊
->
 > 祝福时间和世界……
 
 <!-- <p><img src="tongji.svg" alt="同济大学" style="height:1.5em"></p> -->

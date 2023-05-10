@@ -17,8 +17,13 @@
 window.addEventListener('DOMContentLoaded', init);
 
 function init() {
+  const firstTypeset = document.querySelector('article.typeset');
+  if (firstTypeset.dataset.jsProcessed === 'true') return;
+  firstTypeset.dataset.jsProcessed = true;
+
   putHeaderAnchors();
   prepLinks();
+  prepIOs();
   prepKatex();
 }
 
@@ -43,7 +48,7 @@ function putHeaderAnchors() {
     const text = Array.from(header.childNodes).reduce(textReducer, '');
 
     const anchor = header.getElementsByClassName('header-anchor')[0];
-    
+
     if (!anchor) continue;
 
     if (header.tagName <= prevLayer) {
@@ -69,6 +74,52 @@ function prepLinks() {
   for (const link of externalLinks) {
     link.target = '_blank';
     link.rel = 'noopener';
+  }
+}
+
+function prepIOs() {
+  const ios = document.getElementsByClassName('io');
+
+  for (const io of ios) {
+    let ioName = io.getAttribute('name');
+    if (ioName == null || ioName === '') ioName = 'io-default';
+
+    let inputs = [];
+    let cssSelectors = [];
+    let n = 0;
+
+    for (const c of io.children) {
+      let containerName = c.getAttribute('name');
+      if (containerName == null || containerName === '') continue;
+
+      c.id = `${ioName}-${n}`;
+
+      const input = document.createElement('input');
+      input.type = 'radio';
+      input.name = ioName;
+      input.id = `${ioName}-i${n}`;
+      if (n === 0) input.setAttribute('checked', '');
+      inputs.push(input);
+
+      const label = document.createElement('label');
+      label.className = 'btn btn-sm btn-primary';
+      label.htmlFor = input.id;
+      label.textContent = containerName;
+      inputs.push(label);
+
+      cssSelectors.push(`#${input.id}:not(:checked) ~ #${c.id}`);
+
+      n++;
+    }
+
+    io.insertAdjacentElement('afterbegin', document.createElement('br'));
+
+    const style = document.createElement('style');
+    style.textContent = `${cssSelectors.join(',')}{display:none;}`;
+    io.insertAdjacentElement('afterbegin', style);
+
+    let i = null;
+    while (i = inputs.pop()) io.insertAdjacentElement('afterbegin', i);
   }
 }
 
