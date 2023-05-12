@@ -113,7 +113,7 @@ function prepIOs() {
 
   for (const io of ioElements) {
     let ioName = io.getAttribute('name');
-    if (ioName == null || ioName === '') ioName = 'io-default';
+    if (ioName == null || ioName === '') ioName = 'iodefault';
 
     let inputs = ioName in ioNames ? ioNames[ioName] : [];
     let inputsHere = [];
@@ -133,6 +133,8 @@ function prepIOs() {
     if (inputs.length > 0) ioNames[ioName] = inputs;
 
     const header = document.createElement('header');
+    header.classList.add('inputs');
+
     for (const [n, containerName] of inputsHere) {
       const button = document.createElement('button');
       button.className = 'btn btn-sm ' + `io-${ioName}-i${n}`;

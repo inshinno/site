@@ -377,7 +377,7 @@ article.typeset .io {
   padding: .5rem calc(2rem - 3pt);
 }
 
-article.typeset .io .btn-sm {
+article.typeset .io>.inputs .btn-sm {
   margin-top: -.40625rem;
   margin-bottom: 0;
   margin-inline-start: -.5rem;
@@ -385,17 +385,35 @@ article.typeset .io .btn-sm {
   color: var(--link-color);
 }
 
-article.typeset .io .btn-sm.active {
+article.typeset .io>.inputs .btn-sm.active {
   color: var(--ink-color);
   background-color: unset;
 }
 
-article.typeset .io>[name]:not(.show) {
-  display: none;
+@media not print {
+  article.typeset .io>[name]:not(.show) {
+    display: none;
+  }
+}
+
+@media print {
+  article.typeset .io>.inputs {
+    display: none;
+  }
+
+  article.typeset .io>[name]::before {
+    content: attr(name);
+    display: block;
+    break-after: avoid-page;
+    color: var(--ink-washy-color);
+    margin: .5rem 0;
+    font-size: 1rem;
+  }
 }
 
 article.typeset .object-frame h5,
 article.typeset .callout h5 {
+  break-after: avoid-page;
   color: var(--ink-washy-color);
   margin: .5rem 0;
   font-size: 1rem;
