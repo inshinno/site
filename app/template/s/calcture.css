@@ -351,6 +351,7 @@ article.typeset .callout {
 
 article.typeset blockquote {
   padding: 1px calc(1rem - 3pt);
+  border: none;
   border-inline-start: 3pt solid var(--paint-highlight-color);
 }
 

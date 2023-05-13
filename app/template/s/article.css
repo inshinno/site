@@ -7,11 +7,12 @@
 
   @page {
     size: A4 portrait;
-    margin: 2.54cm 3.17cm;
+    margin: 2.54cm calc(3.17cm - 2rem);
   }
 
   body {
     min-width: 0 !important;
+    margin: 2rem;
   }
 
   main>aside {
