@@ -10,7 +10,7 @@ id: strear_ovo <span lang="ja">「せりあ」</span>
 * discord `strear#7134`
 <!-- * 电台呼号 `(guess?)` -->
 
-PGP 公钥：[`519D1D05EAB2F192`](https://keys.openpgp.org/search?q=4E19A12BFF8AE6BB48B80D61519D1D05EAB2F192)（2023）。
+PGP 公钥：[`519D1D05EAB2F192`](https://keys.openpgp.org/search?q=4E19A12BFF8AE6BB48B80D61519D1D05EAB2F192)<small>（2023）</small>。
 
 > 祝福时间和世界……
 
