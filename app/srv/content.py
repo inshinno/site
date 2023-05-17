@@ -450,11 +450,11 @@ async def proc_retro(request: Request):
     realurlpath = request.url.query
     urlpath = os.path.abspath(unquote(realurlpath))
 
-    if not urlpath.startswith('/~'):
+    if not urlpath.startswith('/c/page'):
         # Back then browsers only correctly supported redirecting to absolute URLs
-        return RedirectResponse(request.base_url.replace(path='/~/'))
+        return RedirectResponse(request.base_url.replace(path='/c/page/'))
 
-    filepath = 'database/c/we' + urlpath.removeprefix('/~')
+    filepath = 'database/c/we' + urlpath.removeprefix('/c/page')
 
     testpath = os.path.abspath(unquote(os.path.dirname(realurlpath)))
     if os.path.isdir(filepath):
@@ -474,7 +474,7 @@ async def proc_retro(request: Request):
             fileext = '.md'
 
     if not os.access(filepath, os.R_OK):
-        filepath = 'static/c/we' + urlpath.removeprefix('/~')
+        filepath = 'static/c/we' + urlpath.removeprefix('/c/page')
         if not os.access(filepath, os.R_OK):
             raise HTTPException(404)
 
@@ -532,7 +532,7 @@ async def proc_retro(request: Request):
     # instead of omitting it
     dirname = os.path.dirname(realurlpath.replace(
         '//', '/_/').replace('//', '/_/'))
-    relpath = os.path.relpath('/~', dirname)
+    relpath = os.path.relpath('/c/page', dirname)
     mtime = formatdate(os.path.getmtime(filepath), localtime=True)
 
     return HTMLResponse(
