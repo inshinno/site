@@ -384,6 +384,7 @@ article.typeset .io>.inputs .btn-sm {
   margin-inline-start: -.5rem;
   text-transform: none;
   color: var(--link-color);
+  user-select: text;
 }
 
 article.typeset .io>.inputs .btn-sm.active {
@@ -392,7 +393,7 @@ article.typeset .io>.inputs .btn-sm.active {
 }
 
 @media not print {
-  article.typeset .io>[name]:not(.show) {
+  article.typeset .io>.inputs+[name]:not(.show) {
     display: none;
   }
 }
