@@ -393,7 +393,7 @@ article.typeset .io>.inputs .btn-sm.active {
 }
 
 @media not print {
-  article.typeset .io>.inputs+[name]:not(.show) {
+  article.typeset .io>.inputs~[name]:not(.show) {
     display: none;
   }
 }
