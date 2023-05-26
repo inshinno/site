@@ -107,7 +107,7 @@ article.typeset .center {
 }
 
 article.typeset>:is(blockquote, .object-frame, .callout, .io, pre, table, figure, dl, ol, ul),
-article.typeset :is(div, details)>:is(blockquote, .object-frame, .callout, .io, pre, table, figure, dl, ol, ul) {
+article.typeset :is(div)>:is(blockquote, .object-frame, .callout, .io, pre, table, figure, dl, ol, ul) {
   margin: 1.8rem 0;
 }
 
@@ -130,36 +130,6 @@ article.typeset .step {
   border-block: 15pt solid;
   margin-block: calc(-15pt - 1.2rem);
   margin-inline-start: -2rem;
-}
-
-article.typeset summary :is(h1, h2, h3, h4) {
-  display: inline-block;
-}
-
-article.typeset summary {
-  padding-inline-start: 2rem;
-}
-
-article.typeset summary::marker {
-  content: none;
-}
-
-article.typeset summary::before {
-  content: '▶';
-  color: var(--ink-highlight-washy-color);
-  display: inline-block;
-  width: 1rem;
-  margin-inline-start: -2rem;
-  margin-inline-end: 1rem;
-}
-
-article.typeset details[open]>summary::before {
-  content: '▼';
-}
-
-article.typeset summary:has(>:is(h1, h2, h3, h4):hover)::before {
-  margin-inline-start: -3rem;
-  margin-inline-end: 2rem;
 }
 
 article.typeset blockquote.intense-quote,
