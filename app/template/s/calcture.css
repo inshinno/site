@@ -88,59 +88,78 @@ article.typeset>header .header-stats {
   font-size: .8rem;
 }
 
-article.typeset p,
-article.typeset blockquote,
-article.typeset .object-frame,
-article.typeset .callout,
-article.typeset .io,
-article.typeset pre,
-article.typeset table,
-article.typeset figure {
-  margin: .5rem 0;
-  text-align: start;
+article.typeset :is(h1, h2, h3, h4),
+article.typeset :is(p, blockquote, .object-frame, .callout, .io, pre, table, figure, dl, ol, ul) {
+  margin: 1.2rem 0;
   max-width: 100%;
   display: block;
 }
 
-article.typeset>.step {
+article.typeset .center :is(h1, h2, h3, h4),
+article.typeset .center :is(p, blockquote, .object-frame, .callout, .io, pre, dl, ol, ul) {
+  text-align: start;
+}
+
+article.typeset .center :is(h1, h2, h3, h4),
+article.typeset .center p,
+article.typeset .center {
+  text-align: center;
+}
+
+article.typeset>:is(blockquote, .object-frame, .callout, .io, pre, table, figure, dl, ol, ul),
+article.typeset :is(div, details)>:is(blockquote, .object-frame, .callout, .io, pre, table, figure, dl, ol, ul) {
+  margin: 1.8rem 0;
+}
+
+article.typeset :is(p, blockquote, .object-frame, .callout, .io, pre, table, figure, dl, ol, ul) :is(p, blockquote, .object-frame, .callout, .io, pre, table, figure, dl, ol, ul) {
+  margin: .5rem 0;
+}
+
+article.typeset .step {
   border-image: url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzNSIgaGVpZ2h0PSIxMDAiIHN0cm9rZT0iI2RmZTdmNSIgZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIzcHQiPgo8cG9seWxpbmUgcG9pbnRzPSIyNywyIDksMTEuNTQ3IDksODguNDUzIDI3LDk4IDE4LDgyLjQxMTYiLz4KPC9zdmc+);
   border-image-slice: 20 0 20 32;
 }
 
-[data-theme=dark] article.typeset>.step {
+[data-theme=dark] article.typeset .step {
   border-image: url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzNSIgaGVpZ2h0PSIxMDAiIHN0cm9rZT0iIzI4NDg3ZiIgZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIzcHQiPgo8cG9seWxpbmUgcG9pbnRzPSIyNywyIDksMTEuNTQ3IDksODguNDUzIDI3LDk4IDE4LDgyLjQxMTYiLz4KPC9zdmc+);
   border-image-slice: 20 0 20 32;
 }
 
-article.typeset>.step {
+article.typeset .step {
   border-inline-start: 2rem solid;
   border-block: 15pt solid;
   margin-block: calc(-15pt - 1.2rem);
   margin-inline-start: -2rem;
 }
 
-article.typeset>*:not(header),
-article.typeset>p,
-article.typeset>.step>*,
-article.typeset>.step>p {
-  margin: 1.2rem 0;
+article.typeset summary :is(h1, h2, h3, h4) {
+  display: inline-block;
 }
 
-article.typeset>blockquote,
-article.typeset>.object-frame,
-article.typeset>.callout,
-article.typeset>.io,
-article.typeset>pre,
-article.typeset>table,
-article.typeset>figure,
-article.typeset>.step>blockquote,
-article.typeset>.step>.object-frame,
-article.typeset>.step>.callout,
-article.typeset>.step>.io,
-article.typeset>.step>pre,
-article.typeset>.step>table,
-article.typeset>.step>figure {
-  margin: 1.8rem 0;
+article.typeset summary {
+  padding-inline-start: 2rem;
+}
+
+article.typeset summary::marker {
+  content: none;
+}
+
+article.typeset summary::before {
+  content: '▶';
+  color: var(--ink-highlight-washy-color);
+  display: inline-block;
+  width: 1rem;
+  margin-inline-start: -2rem;
+  margin-inline-end: 1rem;
+}
+
+article.typeset details[open]>summary::before {
+  content: '▼';
+}
+
+article.typeset summary:has(>:is(h1, h2, h3, h4):hover)::before {
+  margin-inline-start: -3rem;
+  margin-inline-end: 2rem;
 }
 
 article.typeset blockquote.intense-quote,
@@ -148,10 +167,7 @@ article.typeset table {
   margin-inline: auto;
 }
 
-article.typeset>h1,
-article.typeset>h2,
-article.typeset>h3,
-article.typeset>h4 {
+article.typeset>:is(h1, h2, h3, h4) {
   margin: -2.2rem 0 1.2rem 0;
   padding-top: clamp(2.5rem, calc(2.5rem + 1vw - 6px), 3rem);
   padding-bottom: clamp(.5rem, calc(.5rem + 1vw - 6px), 1rem);
@@ -273,12 +289,9 @@ article.typeset p {
 }
 
 article.typeset p.no-indent,
-article.typeset p.center {
+article.typeset p.center,
+article.typeset .center p {
   text-indent: 0 !important;
-}
-
-article.typeset p.center {
-  text-align: center;
 }
 
 article.typeset p>img,
