@@ -89,21 +89,20 @@ article.typeset>header .header-stats {
 }
 
 article.typeset :is(h1, h2, h3, h4),
-article.typeset :is(p, blockquote, .object-frame, .callout, .io, pre, table, figure, dl, ol, ul) {
+article.typeset :is(p, blockquote, .object-frame, .callout, .io, pre, figure, dl, ol, ul) {
   margin: 1.2rem 0;
   max-width: 100%;
   display: block;
 }
 
+article.typeset blockquote.intense-quote,
+article.typeset table {
+  margin-inline: auto;
+}
+
 article.typeset :is(h1, h2, h3, h4),
 article.typeset :is(p, blockquote, .object-frame, .callout, .io, pre, dl, ol, ul) {
   text-align: start;
-}
-
-article.typeset .center :is(h1, h2, h3, h4),
-article.typeset .center p,
-article.typeset .center {
-  text-align: center;
 }
 
 article.typeset>:is(blockquote, .object-frame, .callout, .io, pre, table, figure, dl, ol, ul),
@@ -130,11 +129,6 @@ article.typeset .step {
   border-block: 15pt solid;
   margin-block: calc(-15pt - 1.2rem);
   margin-inline-start: -2rem;
-}
-
-article.typeset blockquote.intense-quote,
-article.typeset table {
-  margin-inline: auto;
 }
 
 article.typeset>:is(h1, h2, h3, h4) {
@@ -258,10 +252,17 @@ article.typeset p {
   text-indent: 2rem;
 }
 
+article.typeset .center :is(h1, h2, h3, h4),
+article.typeset .center p,
+article.typeset .center,
+article.typeset figure {
+  text-align: center;
+}
+
 article.typeset p.no-indent,
 article.typeset p.center,
 article.typeset .center p {
-  text-indent: 0 !important;
+  text-indent: 0;
 }
 
 article.typeset p>img,
@@ -590,8 +591,6 @@ article.typeset>img {
 }
 
 article.typeset figure {
-  text-align: center;
-  text-indent: 0;
   font-size: smaller;
 }
 
