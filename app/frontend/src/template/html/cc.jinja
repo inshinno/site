@@ -33,10 +33,10 @@
 
       {%- block navbutton -%}{%- endblock -%}
 
-      {%- if navigators -%}
       <li id="cc-navmenu">
         <button type="button" class="cci close" data-ccio="nav" data-cci="menu">🎋</button>
         <nav class="menu cco" data-ccio="nav" data-cci="menu">
+          {%- if navigators -%}
           {%- for entry_as_dict in navigators -%}
 
           {%- if entry_as_dict.get('label') -%}
@@ -63,9 +63,14 @@
           {%- endif -%}
 
           {%- endfor -%}
+
+          {%- else -%}
+
+          <a href="/">site home&ensp;</a>
+
+          {%- endif -%}
         </nav>
       </li>
-      {%- endif -%}
     </menu>
   </header>
 
