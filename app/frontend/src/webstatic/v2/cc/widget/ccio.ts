@@ -144,30 +144,30 @@ const escapeKeyListener = (e: KeyboardEvent) => {
   if (e.key === 'Escape') closeCcOutputs()
 }
 
-const mouseoverListener = (e: MouseEvent) => {
-  if (e.target == null) return
-  const t = e.target as HTMLElement
+// const mouseoverListener = (e: MouseEvent) => {
+//   if (e.target == null) return
+//   const t = e.target as HTMLElement
 
-  const isInput = t.classList.contains('cci')
-  if (!isInput) return
+//   const isInput = t.classList.contains('cci')
+//   if (!isInput) return
 
-  const show = t.classList.contains('show')
-  if (show) return
+//   const show = t.classList.contains('show')
+//   if (show) return
   
-  const ioName = t.dataset.ccio
-  const inputName = t.dataset.cci?.split(' ')
-  if (ioName == null || inputName == null) return
+//   const ioName = t.dataset.ccio
+//   const inputName = t.dataset.cci?.split(' ')
+//   if (ioName == null || inputName == null) return
 
-  const close = document.querySelector(`.cci.close.show[data-ccio="${ioName}"]`)
-  if (close == null) return
+//   const close = document.querySelector(`.cci.close.show[data-ccio="${ioName}"]`)
+//   if (close == null) return
 
-  switchCcOutputs(ioName, inputName)
-}
+//   switchCcOutputs(ioName, inputName)
+// }
 
 const initCcInputListeners = () => {
   document.addEventListener('click', userSwitchOutputs)
   document.addEventListener('keyup', escapeKeyListener)
-  document.addEventListener('mouseover', mouseoverListener)
+  // document.addEventListener('mouseover', mouseoverListener)
 }
 
 export { switchCcOutputs, closeCcOutputs, initCcInputListeners }
