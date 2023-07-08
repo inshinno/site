@@ -1,0 +1,33 @@
+select {
+  display: inline-block;
+  line-height: 1.6;
+  padding: calc(.5rem - .3em) .5rem;
+  text-align: start;
+  user-select: none;
+  background: transparent;
+  border: none;
+  border-radius: .25rem;
+
+  appearance: none;
+  color: inherit;
+  font-size: inherit;
+  margin: 0;
+}
+
+select:not(:disabled) {
+  cursor: pointer;
+  transition: background-color .2s var(--hover-transition);
+
+  &:hover {
+    background: var(--hover);
+  }
+
+  &:active {
+    background: var(--press);
+  }
+
+  &:focus-visible {
+    outline: none;
+    background: var(--hover);
+  }
+}

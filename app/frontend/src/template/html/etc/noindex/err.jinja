@@ -1,0 +1,56 @@
+{%- extends "cc.jinja" -%}
+
+{%- block title -%}{{ dgettext('err', 'Error page') }}{%- endblock -%}
+
+{%- block nav_mainlink -%}/{%- endblock -%}
+
+{%- block nav_title -%}{{ dgettext('err', 'Error occurred') }}{%- endblock -%}
+
+{%- block head -%}
+<%= htmlWebpackPlugin.tags.headTags %>
+{%- endblock -%}
+
+{%- block body -%}
+<div id="coverage">
+  <div id="display-frame">
+    <div id="display-wrapper">
+      <main id="display">
+        <img id="errpic" alt="error.."
+          src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABAAgMAAADXB5lNAAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAACVBMVEUAAADR09UAAACF3mpoAAAAAXRSTlMAQObYZgAAAAFiS0dEAIgFHUgAAAAJcEhZcwAAGdYAABnWARjRyu0AAAAHdElNRQfnBhYOIwnwTJ62AAABq0lEQVQ4y2WTQc7rMAiEQQr7RML3wVK8J5K5/1X+wbjqS58XafJ1DGPARK/V7P3N4W8gET/AfgE1ol/0s/5TzM3DXgDZot64fASdUZbECuvNI74xYQdfMr8h6DHPjR+gCDXLky7gpBmSEfDcqTLbSZ+jVyrEhP7YqXSFlAqcYKr4krbySe75hqjHqiNxf7zSrSQTQNLZWUCU8iBIpWf5VLsi0pVun24P6qHdZIPHHqRKsCrMT7fHCiyfbL33Ye5sPFaSvgF9ABQmoQ+y9zym4AchjhFWQM9u2YNAa54ErseVNc7jFDi1DWizVVcC05CwE8PUSkHapPrYSkHetK2aK1XLESTLI1O55mlAaTkRpyynPHC2BEJlncM8t8aI66ayvkoZPVodTsaKHdZb9W3sVpq0VUIdXGOEv9beOfagcdRV8F4NO3gW6IOr+rIB2iivmyBYVjO8AcsKws7zo1jDKPMalU3q1jQv50uBwsh0v78AC/0qBUraR8TN/wDrcUPJ9x4gNkcazfylyHozuWzHhvE6Gh5tT1QPaGfKNhiINhz7p9RUQonNKIHHAn9HG13QmDSt8gAAACV0RVh0ZGF0ZTpjcmVhdGUAMjAyMy0wNi0yMlQxNDozMToyMiswMDowMAWI5Y4AAAAldEVYdGRhdGU6bW9kaWZ5ADIwMjMtMDYtMjJUMTQ6MzA6NTErMDA6MDCgOiWIAAAAAElFTkSuQmCC"></img>
+
+        <br> {{ dgettext('err', 'HTTP status code') }} =
+        <a href="https://tools.ietf.org/html/rfc7231#:~:text=|%20{{ code }}%20%20|,%0A" target="_blank">{{ code }}</a>
+
+        {%- if code == 400 %} Bad Request
+        {%- elif code == 403 %} Forbidden
+        {%- elif code == 404 %} Not Found
+        {%- elif code == 500 %} Internal Server Error
+        {%- elif code == 502 %} Bad Gateway
+        {%- elif code == 503 %} Service Unavailable
+        {%- elif code == 504 %} Gateway Timeout
+        {%- endif -%}
+
+        <strong>
+          <br><br> {{ path }}
+          <br>
+          {%- if code == 400 -%}{{ dgettext('err', 'Invalid request. No reply needed.') }}
+          {%- elif code == 403 -%}{{ dgettext('err', 'This way is blocked, stay away.') }}
+          {%- elif code == 404 -%}{{ dgettext('err', 'Object missing in action.') }}
+          {%- elif code == 500 -%}{{ dgettext('err', 'A weird programming error.') }}
+          {%- elif code == 502 -%}{{ dgettext('err', 'Server is under maintenance. Come back later.') }}
+          {%- elif code == 503 -%}{{ dgettext('err', 'Server is swamped, please hold on.') }}
+          {%- elif code == 504 -%}{{ dgettext('err', 'Server is snoozing. Wake it up and see.') }}
+          {%- endif -%}
+        </strong>
+
+        <br><br><a href="javascript:history.back()">{{ dgettext('err', 'Click here to go back.') }}</a>
+        <br>{{ dgettext('err', 'There have been {count} visitors to this site with this problem.').format(count=occur_count) }}
+        <br>{{ dgettext('err', 'If you are still having problems, please contact the page provider.') }}
+        <br><br> {{ dgettext('err', 'Transmission maximum bitrate 33,554,432') }}
+      </main>
+    </div>
+  </div>
+</div>
+
+<%= htmlWebpackPlugin.tags.bodyTags %>
+{%- endblock -%}

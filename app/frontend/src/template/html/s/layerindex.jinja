@@ -1,0 +1,35 @@
+{%- extends "layer.jinja" -%}
+
+{%- block head -%}
+<meta name="generator" content="markdown-it-py">
+<%= htmlWebpackPlugin.tags.headTags %>
+{%- endblock -%}
+
+{%- block layer_body -%}
+<header>
+  <h1>{{ title }}</h1>
+
+  <small>
+    {{- '' -}}
+    📅&ensp;<time>{{ date }}</time>
+  </small>
+</header>
+
+<section id="toc" class="menu {% if not toc %}placeholder{% endif %}">
+  <ul>
+    <li><label>{{ dgettext('a', 'On this page') }}</label></li>
+    <li><a href="#">{{ dgettext('a', '(top of page)') }}</a></li>
+    {%- for entry in toc -%}
+    {%- set id_attr = entry[0] -%}
+    {%- set text = entry[1] -%}
+    <li><a href="#{{ id_attr }}">{{ text }}</a></li>
+    {%- endfor -%}
+  </ul>
+</section>
+
+<article class="typeset">
+  {{- article | safe -}}
+</article>
+
+<%= htmlWebpackPlugin.tags.bodyTags %>
+{%- endblock -%}

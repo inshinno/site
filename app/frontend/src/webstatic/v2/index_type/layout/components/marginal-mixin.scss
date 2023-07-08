@@ -1,0 +1,27 @@
+@use 'aside-margins' as margins;
+
+@mixin marginal($grid-row) {
+  body>main>#marginal {
+    @include margins.aside-margins();
+
+    @media (min-width: 769px) {
+      grid-area: #{$grid-row} / 2;
+    }
+
+    >article {
+      color: var(--ink-shading);
+
+      font-size: .75rem;
+      // line-height: 1.2rem; .75rem * 1.6
+
+      padding-inline: 1.6rem 0;
+      padding-block: 0 1.6rem;
+      margin-block: (0rem - .75rem * .3);
+
+      &,
+      * {
+        font-family: var(--text-font);
+      }
+    }
+  }
+}

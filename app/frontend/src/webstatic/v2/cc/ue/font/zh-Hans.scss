@@ -1,0 +1,38 @@
+@mixin pick($name, $src, $style, $weight) {
+  @font-face {
+    font-family: '#{$name} picks';
+    font-style: $style;
+    font-weight: $weight;
+    src: $src;
+    unicode-range:
+      // 标点、笔画
+      U+B7, U+2014, U+2018-201F, U+2026, U+2E80-2FDF, U+3000-303F, U+31C0-31EF, U+FF01-FF5E,
+      // 字
+      U+3400-4DB5, U+4E00-9FA5, U+9FA6-9FBB, U+F900-FA2D, U+FA30-FA6A, U+FA70-FAD9, U+20000-2A6D6, U+2F800-2FA1D;
+  }
+}
+
+@mixin normal($name, $src) {
+  @include pick($name, $src, normal, 400);
+
+  // trick to let chrome use normal glyphs for other variants
+  // @include pick($name, $src, normal, 400);
+  // @include pick($name, $src, italic, 400);
+  // @include pick($name, $src, italic, 400);
+}
+
+@include normal('SongTi',
+  (local('FZShuSong-Z01'), local('Songti SC'), local('SimSun'),
+    local('STSong'), local('Noto Serif CJK SC')));
+
+@include normal('KaiTi',
+  (local('FZKai-Z03'), local('Kaiti SC'), local('KaiTi'),
+    local('STKaiti')));
+
+*:lang(zh) {
+  --ui-font: 'Inter', 'Inter webfont', 'Helvetica Neue',
+    'Hiragino Sans GB', 'PingFang SC', 'Heiti SC', 'Noto Sans CJK SC',
+    'Source Han Sans SC', 'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif;
+  --text-font: 'SongTi picks', 'Crimson Text', 'Crimson Text webfont', Cambria, Cochin, Georgia, Times, serif;
+  --text-emphasis-font: 'KaiTi picks', 'SongTi picks', 'Crimson Text', 'Crimson Text webfont', Cambria, Cochin, Georgia, Times, serif;
+}

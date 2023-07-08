@@ -1,0 +1,13 @@
+@mixin assets {
+  article.typeset .step {
+    border-image: url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzNSIgaGVpZ2h0PSIxMDAiIHN0cm9rZT0iI2RmZTdmNSIgZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIzcHQiPgo8cG9seWxpbmUgcG9pbnRzPSIyNywyIDksMTEuNTQ3IDksODguNDUzIDI3LDk4IDE4LDgyLjQxMTYiLz4KPC9zdmc+);
+    border-image-slice: 20 0 20 32;
+  }
+
+  [data-theme=dark] article.typeset .step {
+    border-image: url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzNSIgaGVpZ2h0PSIxMDAiIHN0cm9rZT0iIzI4NDg3ZiIgZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIzcHQiPgo8cG9seWxpbmUgcG9pbnRzPSIyNywyIDksMTEuNTQ3IDksODguNDUzIDI3LDk4IDE4LDgyLjQxMTYiLz4KPC9zdmc+);
+    border-image-slice: 20 0 20 32;
+  }
+
+  // TODO: svg
+}

@@ -1,0 +1,192 @@
+import { activatePrismjs } from '../article-libs/prism/activate'
+import { activateKatex } from '../article-libs/katex/activate'
+
+const prepHighlights = () => {
+  activatePrismjs()
+}
+
+const prepMath = () => {
+  activateKatex()
+}
+
+const putHeaderAnchors = () => {
+  const headersSelector = 'article.typeset>:is(h1,h2,h3,h4)[id]'
+  const headers = document.querySelectorAll(headersSelector)
+
+  for (const header of Array.from(headers)) {
+    header.insertAdjacentHTML(
+      'afterbegin',
+      `<a class="header-anchor" href="#${header.id}"># </a>`
+    )
+  }
+}
+
+const initScrollListener = () => {
+  let ticking = false
+  let oldIndex = -1
+
+  const h = (
+    Array
+      .from(document.querySelectorAll('main>#toc a:not([href="#"])'))
+      .flatMap(a => {
+        const id = /#(.*)$/.exec((a as HTMLAnchorElement).href)?.[1]
+        if (id == null) return []
+
+        const h = document.getElementById(decodeURIComponent(id))
+        if (h == null) return []
+
+        return [[a, h]]
+      })
+  )
+
+  const check = () => {
+    const clientRectAbove = (i: number) => (
+      h[i][1].getBoundingClientRect().top < window.innerHeight / 2
+    )
+
+    const binarySearch = () => {
+      let low = 0
+      let high = h.length - 1
+      while (low <= high) {
+        const mid = Math.floor((low + high) / 2)
+        if (clientRectAbove(mid)) {
+          low = mid + 1
+        } else {
+          high = mid - 1
+        }
+      }
+      return high // -1 if not found
+    }
+
+    const newIndex = binarySearch()
+
+    if (oldIndex !== newIndex) {
+      if (oldIndex !== -1) {
+        h[oldIndex][0].classList.remove('active')
+      }
+
+      if (newIndex !== -1) {
+        h[newIndex][0].classList.add('active')
+      }
+
+      oldIndex = newIndex
+    }
+  }
+
+  const scrollListener: EventListener = () => {
+    if (!ticking) {
+      window.requestAnimationFrame(() => {
+        check()
+        ticking = false
+      })
+      ticking = true
+    }
+  }
+
+  if (h.length >= 0) {
+    document.addEventListener('scroll', scrollListener)
+  }
+}
+
+const prepIOs = () => {
+  const ioElements = document.getElementsByClassName('io')
+  const ioNames = {} as Record<string, string[]> // {ioName: [inputsName]}
+
+  for (const io of Array.from(ioElements)) {
+    let ioName = io.getAttribute('name')
+    if (ioName == null || ioName === '') ioName = 'iodefault'
+
+    const inputs = ioName in ioNames ? ioNames[ioName] : []
+    const inputsHere = [] as Array<[number, string]>
+
+    for (const c of Array.from(io.children)) {
+      const containerName = c.getAttribute('name')
+      if (containerName == null || containerName === '') continue
+
+      let n = inputs.indexOf(containerName)
+      if (n === -1) {
+        n = inputs.length
+        inputs.push(containerName)
+      }
+
+      c.classList.add('cco')
+      c.setAttribute('data-ccio', ioName)
+      c.setAttribute('data-cci', n.toString())
+
+      inputsHere.push([n, containerName])
+    }
+
+    if (inputs.length > 0) ioNames[ioName] = inputs
+
+    const header = document.createElement('header')
+    header.classList.add('inputs')
+
+    for (const [n, containerName] of inputsHere) {
+      const button = document.createElement('button')
+      button.className = 'cci'
+      button.textContent = containerName
+      button.type = 'button'
+      button.dataset.ccio = ioName
+      button.dataset.cci = n.toString()
+      header.appendChild(button)
+    }
+
+    io.insertAdjacentElement('afterbegin', header)
+  }
+
+  for (const n in ioNames) {
+    document
+      .querySelectorAll(`.cci[data-ccio="${n}"][data-cci="0"]`)
+      .forEach(el => el.classList.add('show'))
+
+    document
+      .querySelectorAll(`.cco[data-ccio="${n}"][data-cci="0"]`)
+      .forEach(el => el.classList.add('show', 'unmask'))
+  }
+}
+
+// const chineseCompressPunctuations = () => {
+//   const elem = document.querySelector('article.typeset')
+
+//   const spanTag = '<span class=cp></span>'
+//   const punctuation = [
+//     '“‘『「（［〔【《〈',
+//     '”’』」）、］〕】。，、；：？！》〉'
+//   ]
+
+//   let html = elem.innerHTML
+//   let oldHtml: string
+//   let touched = false
+
+//   for (const idx of [[0, 0], [1, 1], [1, 0]]) {
+//     const regex = new RegExp(`([${punctuation[idx[0]]}])([${punctuation[idx[1]]}])`, 'g')
+
+//     oldHtml = html
+//     html = html.replace(regex, `$1${spanTag}$2`)
+//     html = html.replace(regex, `$1${spanTag}$2`)
+//     if (oldHtml != html) touched = true
+//   }
+
+//   if (touched) {
+//     html += '<style>.cp{margin-inline-start:-.5rem}</style>'
+//     elem.innerHTML = html
+//   }
+// }
+
+window.addEventListener('DOMContentLoaded', () => {
+  const firstTypeset = document.querySelector('article.typeset') as HTMLElement
+  if (firstTypeset == null) return
+
+  if (firstTypeset.dataset.jsProcessed !== 'true') {
+    firstTypeset.dataset.jsProcessed = 'true'
+    prepHighlights()
+    prepMath()
+  
+    // chineseCompressPunctuations()
+  
+    putHeaderAnchors()
+    prepIOs()
+  }
+
+  initScrollListener()
+})

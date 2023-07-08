@@ -1,0 +1,35 @@
+article.typeset {
+
+  &,
+  * {
+    &:lang(ja) {
+      font-variant-east-asian: proportional-width;
+    }
+
+    &:lang(zh) {
+      font-synthesis: none;
+    }
+  }
+
+
+  >h1 {
+
+    &:lang(zh)::before,
+    &:lang(ja)::before {
+      content: counter(counter_h1, cjk-decimal) '.';
+    }
+  }
+
+
+  em,
+  strong {
+
+    &,
+    * {
+      &:lang(zh) {
+        font-style: normal;
+      }
+    }
+  }
+
+}

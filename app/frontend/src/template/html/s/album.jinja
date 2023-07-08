@@ -1,0 +1,67 @@
+{%- extends "layer.jinja" -%}
+
+{%- block head -%}
+<%= htmlWebpackPlugin.tags.headTags %>
+{%- endblock -%}
+
+{%- block layer_body -%}
+<article>
+  {%- if album -%}
+  {%- for entry in album -%}
+
+  {%- if entry.get('meta') -%}
+  <figcaption>
+    <date>{{ entry['meta']['date'] }}</date>
+    {%- if entry['meta'].get('coord') -%}
+    <address>{{ geo_display(entry['meta']['coord'], lang) }}</address>
+    {%- endif -%}
+  </figcaption>
+  {%- endif -%}
+
+  {%- if entry.get('text') -%}
+  <p>
+    {{ entry['text'] }}
+  </p>
+  {%- endif -%}
+
+  {%- if entry.get('picture') -%}
+  {%- set img = entry['picture'] -%}
+  <img src="{{ img['path'] }}" alt="{{ img['alt'] }}" width="{{ img['size'][0] }}" height="{{ img['size'][1] }}">
+  {%- endif -%}
+
+  {%- endfor -%}
+
+  <footer>
+    {%- set pagenav_min = ([1, current_page - 5] | max) -%}
+    {%- set pagenav_max = ([pages_num, pagenav_min + 7] | min) -%}
+    {%- set dummy_query = query or {} -%}
+
+    {%- if ([current_page - 1, 1] | min) != 1 -%}
+    <span>&lt;</span>
+    {%- else -%}
+    {%- set _dummy = dummy_query.update({ 'p': current_page - 1 }) -%}
+    <a href="?{{ dummy_query | urlencode | replace('/', '%2F') }}">&lt;</a>
+    {%- endif -%}
+
+    {%- for pageno in range(pagenav_min, pagenav_max + 1) -%}
+    {%- if pageno == current_page -%}
+    <span>{{ pageno }}</span>
+    {%- else -%}
+    {%- set _dummy = dummy_query.update({ 'p': pageno }) -%}
+    <a href="?{{ dummy_query | urlencode | replace('/', '%2F') }}">{{ pageno }}</a>
+    {%- endif -%}
+    {%- endfor -%}
+
+    {%- if ([current_page + 1, pages_num] | max) != pages_num -%}
+    <span>&gt;</span>
+    {%- else -%}
+    {%- set _dummy = dummy_query.update({ 'p': current_page + 1 }) -%}
+    <a href="?{{ dummy_query | urlencode | replace('/', '%2F') }}">&gt;</a>
+    {%- endif -%}
+  </footer>
+
+  {%- endif -%}
+</article>
+
+<%= htmlWebpackPlugin.tags.bodyTags %>
+{%- endblock -%}

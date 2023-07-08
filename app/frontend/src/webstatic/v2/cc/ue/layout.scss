@@ -1,0 +1,86 @@
+*,
+:before,
+:after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-tap-highlight-color: transparent;
+}
+
+:root {
+  // 1rem: 
+  //  16px (1024px) ->
+  //  18px (1440px) ->
+  //  20px (1856px)
+
+  font-size: 12pt;
+
+  // @media (min-width: 1024px) {
+  //   font-size: calc(100vw / 234 + 1020pt / 117);
+  // }
+
+  // A performance improved declaration
+  $stairs: 16;
+  @for $i from 0 to $stairs {
+    $viewport_width: calc(1024px + $i * (1856px - 1024px) / $stairs);
+    @media (min-width: $viewport_width) {
+      font-size: calc(($viewport_width + 2304px) / 208);
+    }
+  }
+
+  @media (min-width: 1856px) {
+    font-size: 15pt;
+  }
+
+  // content width:
+  //  256-540px  100vw-3.2rem
+  //  540-1024px linear
+  //  1024px   56rem
+  //  1024px-1440px(scaled 1280px) linear
+  //  1440px+  60rem
+
+  --page-margin: 1.6rem;
+
+  @media (min-width: 540px) {
+    --page-margin: calc(4800vw / 605 - 652rem / 605);
+  }
+
+  @media (min-width: 1024px) {
+    --page-margin: calc(300vw / 8 - 20rem);
+  }
+
+  @media (min-width: 1440px) {
+    --page-margin: calc(50vw - 30rem);
+  }
+
+  // weak margin: 3.25rem + .25rem + 1rem
+
+  // preferred margin: 
+  //  256-540px page margin
+  //  >540px  page margin + weak margin
+  --page-preferred-margin: var(--page-margin);
+
+  @media (min-width: 540px) {
+    --page-preferred-margin: calc(var(--page-margin) + 4.5rem);
+  }
+}
+
+body {
+  color: var(--ink);
+  background: var(--paper);
+  text-align: start;
+
+  margin: 0;
+  width: 100%;
+  min-width: 16rem;
+  position: relative;
+
+  line-height: 1.6;
+  text-size-adjust: 100%;
+
+  font-weight: 400;
+  direction: ltr;
+  text-rendering: optimizeLegibility;
+}

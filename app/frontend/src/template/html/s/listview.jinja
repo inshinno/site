@@ -1,0 +1,143 @@
+{%- extends "layer.jinja" -%}
+
+{%- block head -%}
+<%= htmlWebpackPlugin.tags.headTags %>
+{%- endblock -%}
+
+{%- block layer_body -%}
+<section id="articles">
+  {%- if query.get('tag') and query.get('q') -%}
+  <header>
+    {{-
+      dgettext('a', 'Search results for {query} with the {tag} tag').format(
+        query='<em>%s</em>' % (query['q'] | e),
+        tag='<em>%s</em>' % (query['tag'] | e)
+      ) | safe
+    -}}
+  </header>
+  {%- elif query.get('tag') -%}
+  <header>
+    {{-
+      dgettext('a', 'Pages tagged with {tag} (click {here} to search within content instead)').format(
+        tag='<em>%s</em>' % (query['tag'] | e),
+        here='<a href="?q=%s">%s</a>' % ((query['tag'] | urlencode | replace('/', '%2F')), dgettext('a', 'here'))
+      ) | safe
+    -}}
+  </header>
+  {%- elif query.get('q') -%}
+  <header>
+    {{- 
+      dgettext('a', 'Search results for {query}').format(
+        query='<em>%s</em>' % (query['q'] | e)
+      ) | safe
+    -}}
+  </header>
+  {%- endif -%}
+
+  {%- if not article_entries -%}
+  <header>
+    {%- if query.get('tag') or query.get('q') -%}
+    {{- dgettext('a', 'The conditions did not match any results.') -}}
+    {%- else -%}
+    {{- dgettext('a', 'There are no pages here yet.') -}}
+    {%- endif -%}
+  </header>
+  {%- else -%}
+  <ol>
+    {%- for entry in article_entries -%}
+    <li>
+      <a type="button" href="{{ entry['path'] }}">
+        <aside>
+          {%- if entry.get('titleimage') -%}
+          {%- set img = entry['titleimage'] -%}
+          <img src="{{ img['path'] }}" alt="{{ img['alt'] }}" width="{{ img['size'][0] }}"
+            height="{{ img['size'][1] }}">
+          {%- endif -%}
+        </aside>
+        <aside>
+          <span class="entry-title">{{ entry['title'] }}&ensp;</span>
+          {%- if entry.get('date') -%}
+          <span class="entry-date">{{ entry['date'] }}&ensp;</span>
+          {%- endif -%}
+          {%- if entry.get('description') -%}
+          <span class="entry-description">{{ entry['description'] }}</span>
+          {%- endif -%}
+        </aside>
+      </a>
+    </li>
+    {%- endfor -%}
+  </ol>
+  {%- endif -%}
+
+  <footer>
+    {%- set pagenav_min = ([1, current_page - 5] | max) -%}
+    {%- set pagenav_max = ([pages_num, pagenav_min + 7] | min) -%}
+    {%- set dummy_query = query or {} -%}
+
+    {%- if ([current_page - 1, 1] | min) != 1 -%}
+    <span>&lt;</span>
+    {%- else -%}
+    {%- set _dummy = dummy_query.update({ 'p': current_page - 1 }) -%}
+    <a href="?{{ dummy_query | urlencode | replace('/', '%2F') }}">&lt;</a>
+    {%- endif -%}
+
+    {%- for pageno in range(pagenav_min, pagenav_max + 1) -%}
+    {%- if pageno == current_page -%}
+    <span>{{ pageno }}</span>
+    {%- else -%}
+    {%- set _dummy = dummy_query.update({ 'p': pageno }) -%}
+    <a href="?{{ dummy_query | urlencode | replace('/', '%2F') }}">{{ pageno }}</a>
+    {%- endif -%}
+    {%- endfor -%}
+
+    {%- if ([current_page + 1, pages_num] | max) != pages_num -%}
+    <span>&gt;</span>
+    {%- else -%}
+    {%- set _dummy = dummy_query.update({ 'p': current_page + 1 }) -%}
+    <a href="?{{ dummy_query | urlencode | replace('/', '%2F') }}">&gt;</a>
+    {%- endif -%}
+  </footer>
+</section>
+
+<aside id="search-form">
+  <form action=".">
+    {%- if query.get('tag') or query.get('q') -%}
+    <input type="search" name="qort" id="search-box" list="layer-tags"
+      placeholder="{{ dgettext('a', 'Search further...') }}">
+    {%- else -%}
+    <input type="search" name="qort" id="search-box" list="layer-tags"
+      placeholder="{{ dgettext('a', 'Search text / tags...') }}">
+    {%- endif -%}
+
+    {%- if query.get('tag') -%}
+    <input type="hidden" name="tag" value="{{ query['tag'] }}">
+    {%- endif -%}
+
+    <output>
+      {{-
+          dngettext(
+            'a', 'One subpage in total', '{num} subpages in total', articles_num
+          ).format(
+            num=articles_num
+          )
+      -}}
+    </output>
+
+    <datalist id="layer-tags">
+      {%- for tag in tag_collection -%}
+      <option value="{{ tag }}"></option>
+      {%- endfor -%}
+    </datalist>
+  </form>
+</aside>
+
+{%- if marginal -%}
+<aside id="marginal">
+  <article>
+    {{- marginal | safe -}}
+  </article>
+</aside>
+{%- endif -%}
+
+<%= htmlWebpackPlugin.tags.bodyTags %>
+{%- endblock -%}

@@ -1,0 +1,84 @@
+@font-face {
+  font-family: 'Unifont subset';
+  src: url('../../../../../assets/brew/out/unifont_jp.min.woff2') format('woff2');
+}
+
+html {
+  overflow-y: auto;
+}
+
+body {
+  overflow-x: hidden;
+  background-color: var(--paper-shading);
+}
+
+body>header:first-child {
+  position: absolute;
+  inset-inline: 0;
+}
+
+#coverage {
+  margin-top: calc(50vh - 20rem);
+  margin-inline: -100%;
+}
+
+#display-frame {
+  border: 9rem solid transparent;
+  border-image: url('./bluscr.svg') 90 stretch;
+  background-color: #05257c;
+  background-clip: padding-box;
+  position: relative;
+  z-index: 980;
+  margin: auto;
+  width: 40rem;
+}
+
+#display-frame:before {
+  content: '';
+  position: absolute;
+  inset: -1%;
+  background: #05257c;
+  z-index: -1;
+}
+
+#display-wrapper {
+  display: flex;
+  min-height: 22rem;
+  justify-content: center;
+  align-items: center;
+  margin: auto;
+}
+
+#display {
+  height: min-content;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: min(20rem, max(87.5vw, 14rem));
+  max-width: max(87.5vw, 14rem);
+}
+
+#display,
+#display * {
+  font-family: 'Unifont', 'Unifont subset', 'Courier New', Courier, monospace;
+  font-size: .875rem;
+  border-left: .25rem solid black;
+  border-top: .25rem solid black;
+  color: #b3b3b3;
+  line-height: 1.5;
+}
+
+#display a {
+  text-decoration: underline !important;
+  background: none;
+}
+
+#display strong {
+  font-weight: normal;
+  color: white;
+}
+
+#errpic {
+  width: 4em;
+  image-rendering: pixelated;
+  filter: brightness(.7);
+}

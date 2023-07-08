@@ -1,0 +1,47 @@
+@use 'aside-margins' as margins;
+
+@use '../../../cc/widget/input';
+
+@mixin search-form($grid-row) {
+  body>main>#search-form {
+    @include margins.aside-margins();
+
+    margin-block-end: 1.6rem;
+
+    background: var(--paint-shading);
+    border-radius: .25rem;
+
+    font-size: .875rem;
+    color: var(--ink-shading);
+
+    @media (min-width: 769px) {
+      grid-area: #{$grid-row} / 2;
+    }
+
+    >form {
+      display: grid;
+      margin: 0;
+
+      input,
+      output {
+        display: block;
+      }
+
+      input {
+        margin-block: (1.6rem - .5rem) 0;
+        margin-inline: 1.6rem - .5rem;
+
+        &::-webkit-calendar-picker-indicator {
+          display: none !important;
+        }
+      }
+
+      output {
+        font-size: .75rem;
+        line-height: 1.2rem; // .75rem * 1.6
+        margin-block: (1.6rem - .5rem - .75rem * .3) (1.6rem - .75rem * .3);
+        margin-inline: 1.6rem;
+      }
+    }
+  }
+}

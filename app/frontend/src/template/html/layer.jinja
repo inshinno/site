@@ -1,0 +1,26 @@
+{%- extends "cc.jinja" -%}
+
+{%- block body -%}
+<main>
+  {%- if layer_nav -%}
+  <section id="layer-nav">
+    <nav class="menu">
+      {%- for entry in layer_nav -%}
+      {%- set href = entry[0] -%}
+      {%- set name = entry[1] -%}
+      {%- set label = entry[0] if entry[2] == '_' else entry[2] -%}
+      <a href="{{ href | urlencode }}">
+        {{- name -}}&ensp;
+        {%- if label -%}
+        <small>{{ label }}</small>&ensp;
+        {%- endif -%}
+      </a>
+      {%- endfor -%}
+    </nav>
+  </section>
+  {%- endif -%}
+
+  {%- block layer_body -%}
+  {%- endblock -%}
+</main>
+{%- endblock -%}

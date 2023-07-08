@@ -1,0 +1,56 @@
+{
+  "name": "site-webstatic",
+  "version": "2.0.0",
+  "description": "static web files for strear.cc",
+  "main": "index.js",
+  "author": "strear",
+  "license": "MIT",
+  "private": true,
+  "sideEffects": false,
+  "browserslist": [
+    "last 2 versions and > .5%"
+  ],
+  "scripts": {
+    "build": "webpack --mode=production",
+    "dev": "webpack --mode=development --watch --progress"
+  },
+  "dependencies": {
+    "@fontsource/crimson-text": "^5.0.3",
+    "@fontsource/fira-code": "^5.0.3",
+    "@fontsource/inter": "^5.0.3",
+    "ansi_up": "^5.2.1",
+    "autoprefixer": "^10.4.14",
+    "katex": "^0.16.8",
+    "md5": "^2.3.0",
+    "prism-themes": "^1.9.0",
+    "prismjs": "^1.29.0",
+    "yakuhanjp": "^3.4.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.3.1",
+    "@typescript-eslint/eslint-plugin": "^5.60.0",
+    "@typescript-eslint/parser": "^5.60.0",
+    "copy-webpack-plugin": "^11.0.0",
+    "css-loader": "^6.8.1",
+    "css-minimizer-webpack-plugin": "^5.0.1",
+    "csso": "^5.0.5",
+    "eslint": "^8.43.0",
+    "html-webpack-plugin": "^5.5.3",
+    "mini-css-extract-plugin": "^2.7.6",
+    "postcss": "^8.4.24",
+    "postcss-loader": "^7.3.3",
+    "sass": "^1.63.6",
+    "sass-loader": "^13.3.2",
+    "script-loader": "^0.7.2",
+    "style-loader": "^3.3.3",
+    "terser-webpack-plugin": "^5.3.9",
+    "ts-loader": "^9.4.3",
+    "ts-node": "^10.9.1",
+    "typescript": "^5.1.3",
+    "webpack": "^5.88.0",
+    "webpack-cli": "^5.1.4",
+    "webpack-remove-empty-scripts": "^1.0.3",
+    "webpack-stats-plugin": "^1.1.3",
+    "webpack-subresource-integrity": "^5.2.0-rc.1"
+  }
+}

@@ -1,0 +1,98 @@
+@use 'ue/color';
+@use 'ue/font';
+@use 'ue/layout';
+
+@use 'widget/widget';
+@use 'widget/arrow-mixin' as arrow;
+@use 'widget/widget-mixin' as widgets;
+
+// header height: 4.56rem
+
+body>header:first-child {
+  padding-inline: var(--page-margin);
+  padding-block: 1rem;
+  background: var(--paint-shading);
+  vertical-align: middle;
+  margin-top: .25rem;
+
+  // will be defined by the specified pages
+  // position: relative;
+  z-index: 900;
+
+  >a:first-child {
+    font-size: 1.166rem;
+    background: none;
+    color: var(--ink-highlight);
+
+    img {
+      $avatar-aspect-ratio: calc(28 / 31);
+
+      height: 2.56rem;
+
+      // weak margin in layout.scss = 3.25rem + .25rem + 1rem
+      width: 4.5rem - 1rem;
+      vertical-align: middle;
+      margin-inline-end: 1rem;
+      padding-inline-end: 4.5rem - 1.25rem - calc(2.56rem * $avatar-aspect-ratio);
+      color: var(--paint);
+      border-inline-end: .25rem solid;
+      transition: border-color .2s var(--hover-transition);
+    }
+
+    &:hover>img {
+      border-inline-end-color: var(--paint-highlight);
+    }
+  }
+
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+
+  >a:first-child {
+    display: flex;
+    align-items: center;
+  }
+
+  >menu {
+    margin: 0;
+    margin-inline-start: auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    align-items: center;
+    list-style: none;
+
+    >li {
+      position: relative;
+      z-index: 990;
+
+      .cci[type=button]::after {
+        @include arrow.arrow();
+      }
+    }
+
+    [type=button] {
+      font-size: 1rem;
+    }
+
+    .menu {
+      @include widgets.vertical-menu();
+      max-height: 80vh;
+    }
+  }
+}
+
+// 1rem = 16px = 12pt
+// 3pt = .25rem
+
+// .25rem .5rem .62rem 1.6rem 2.56rem 4rem 6.55rem
+
+// .75rem, .875rem, 1rem, 1.08rem, 1.166rem, 1.333rem
+
+// 2   2.7    2.333
+// 1.4 1.8    1.666
+// 1.3 1.6    1.5
+// 1.2 1.4    1.333
+// 1.0 1.1    1
+
+// [.2rem .5rem]

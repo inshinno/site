@@ -1,0 +1,10 @@
+@use 'font/latin';
+
+@use 'font/ja';
+@use 'font/zh-Hans';
+
+// Select every single elements directly, so that
+// different variables are applied for different languages
+* {
+  font-family: var(--ui-font);
+}

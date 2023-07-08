@@ -1,0 +1,203 @@
+@use '../layout/grid';
+@use '../layout/components/search-form-mixin' as search-form;
+@use '../layout/components/marginal-mixin' as marginal;
+@use '../layout/components/pagination-mixin' as pagination;
+@use '../../cc/widget/empty' as empty;
+
+@include search-form.search-form(3);
+@include marginal.marginal(4);
+
+body>main>#search-form {
+  output em {
+    font-style: normal;
+    color: var(--ink);
+  }
+}
+
+body>main>#file-list {
+  margin-block: (1.6rem - .7rem) -.7rem;
+  margin-inline: 0;
+  overflow-x: auto;
+  max-height: 80vh;
+
+  @media (min-width: 769px) {
+    grid-area: 1 / 1 / 6 / 1;
+    margin-block: (2.56rem - .7rem) 0;
+    padding-bottom: (2.56rem - .7rem);
+  }
+
+  table {
+    border-collapse: separate;
+    border-spacing: 0;
+    width: calc(100% - 2 * var(--page-margin));
+    height: min-content;
+    margin-block: 0;
+    margin-inline-start: var(--page-preferred-margin);
+
+    @media (min-width: 540px) {
+      margin-inline-start: calc(var(--page-preferred-margin) - 2.4rem);
+      width: calc(100% - 2 * (var(--page-preferred-margin) - 2.4rem));
+    }
+
+    @media (min-width: 769px) {
+      padding-inline-end: calc(4rem / 2);
+      width: calc(100% - (var(--page-preferred-margin) - 2.4rem));
+    }
+
+    &,
+    a {
+      font-size: .875rem;
+      line-height: 1.4rem; // .875rem * 1.6
+    }
+
+    // .7rem = (1.4rem - .875rem) / 2 * 2 + .875rem
+    // cell height: .7rem * 2 + .875rem = 2.275rem
+    $cell-padding: calc(.7rem - (1.4rem - .875rem) / 2) 0;
+
+    thead {
+      position: relative;
+      top: -.0625rem; // let the header's background come out a little bit higher
+    }
+
+    th {
+      font-weight: normal;
+      border: 0rem;
+      border-bottom: .25rem solid var(--paint-matching-2);
+      border-image: linear-gradient(to right, var(--paint-matching-2) 50%, transparent 50%) 30 30 stretch;
+      white-space: nowrap;
+      padding: 0;
+
+      position: sticky;
+      background: var(--paper);
+      z-index: 1;
+
+      top: -.0625rem;
+      padding-top: .0625rem;
+
+      >span {
+        display: block;
+        padding: $cell-padding;
+        min-width: 100%;
+        text-align: start;
+
+        @media screen {
+          resize: horizontal;
+          overflow: auto; // for resizable
+        }
+
+        a {
+          background: none;
+          color: var(--ink-shading);
+        }
+      }
+
+      &.sorted a {
+        font-weight: bold;
+      }
+
+      &:nth-child(1) {
+        padding-inline-start: 2.4rem;
+      }
+
+      &:nth-child(4) {
+        border-image: linear-gradient(to right, transparent 50%, var(--paint-matching-2) 50%) 30 30 stretch;
+      }
+    }
+
+    th:nth-child(4)>span,
+    td:nth-child(4) {
+      text-align: end;
+    }
+
+    th,
+    td {
+
+      &:nth-child(3) {
+        display: none;
+
+        @media (min-width: 540px) {
+          display: revert;
+        }
+      }
+
+      &:nth-child(4) {
+        display: none;
+
+        @media (min-width: 769px) {
+          display: revert;
+        }
+      }
+    }
+
+    td {
+      padding: $cell-padding;
+      text-align: start;
+      vertical-align: top;
+
+      &:nth-child(1) {
+        min-width: 11rem;
+        padding: 0;
+
+        a {
+          display: block;
+          position: relative;
+          width: 100%;
+          cursor: grab;
+          color: var(--ink);
+          text-align: start;
+          word-break: break-word;
+
+          padding: $cell-padding;
+          padding-inline-start: (1rem + 2 * .7rem);
+
+          &::before {
+            content: '';
+            width: 1rem;
+            height: 1rem;
+            display: inline-block;
+            position: absolute;
+            margin-inline: (0 - (1rem + .7rem)) .7rem;
+            margin-block: calc((1.4rem - 1rem) / 2);
+          }
+        }
+      }
+
+      &:nth-child(2) {
+        width: 5rem;
+        min-width: 5rem;
+      }
+
+      &:nth-child(3) {
+        width: 9rem;
+        min-width: 9rem;
+
+        &:not([title]) {
+          color: var(--ink-shading);
+        }
+      }
+
+      &:not(:last-child) {
+        padding-inline-end: .7rem;
+      }
+
+      &:nth-child(4) {
+        width: 9.5rem;
+        min-width: 9.5rem;
+      }
+    }
+
+    tr.folder-item td:nth-child(1) a::before {
+      background: no-repeat center url('./folder.svg');
+      background-size: contain;
+    }
+
+    tr.file-item td:nth-child(1) a::before {
+      background: no-repeat center url('./file.svg');
+      background-size: contain;
+    }
+
+    tbody {
+      @include empty.placeholder();
+    }
+  }
+}

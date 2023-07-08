@@ -1,0 +1,53 @@
+@media print {
+  :root {
+    font-size: 12pt;
+  }
+
+  @page {
+    size: A4 portrait;
+    margin: 2.54cm calc(3.17cm - 1.6rem);
+  }
+
+  body {
+    min-width: 0 !important;
+    margin: 0;
+
+    >:not(main),
+    >main>:not(header):not(#toc):not(article.typeset) {
+      display: none !important;
+    }
+
+    >main {
+      display: block !important;
+
+      >header {
+        text-align: center;
+        border: none !important;
+        margin: unset !important;
+        padding: unset !important;
+
+        img {
+          margin: auto;
+          max-height: unset !important;
+          width: 80%;
+        }
+
+        h1 {
+          font-size: 2rem !important;
+        }
+      }
+
+      >#toc {
+        display: none !important;
+      }
+
+      >article.typeset {
+        text-align: justify;
+        border: none !important;
+        margin-block: 2.56rem;
+        margin-inline: 1.6rem;
+        padding: unset;
+      }
+    }
+  }
+}

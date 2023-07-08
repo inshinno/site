@@ -1,0 +1,101 @@
+{%- extends "layer.jinja" -%}
+
+{%- block head -%}
+<%= htmlWebpackPlugin.tags.headTags %>
+{%- endblock -%}
+
+{%- block layer_body -%}
+
+{%- if show_form -%}
+<section id="form">
+  <form method="post" onsubmit="return messageSubmit()">
+    <header>
+      <img alt="( ´･･)ﾉ">
+      <div>
+        <input placeholder="{{ dgettext('m', 'Name') }}" name="name" required>
+      </div>
+      <div>
+        <div>
+          <select disabled title="{{ dgettext('m', 'Select an ID type') }}" name="idType">
+            <option value="0">{{ dgettext('m', 'Email') }}</option>
+            <option value="1">{{ dgettext('m', 'QQ') }}</option>
+            <option value="2">{{ dgettext('m', 'GitHub') }}</option>
+          </select>
+        </div>
+        <input type="email" name="id" required>
+      </div>
+      <div>
+        <input disabled id="save-toggle" type="checkbox">
+        <label for="save-toggle">
+          {{- dgettext('m', 'Remember me') -}}
+        </label>
+        <template>
+          {{-
+            dgettext(
+              'm',
+              'Click "Confirm" to allow the use of cookies and agree to save the ' +
+              'information you entered on this site. There is a link to the privacy policy ' +
+              'on the homepage.'
+            )
+          -}}
+        </template>
+      </div>
+    </header>
+
+    <div>
+      <textarea name="content" required></textarea>
+      <div>
+        {# <output id="counter"></output> #}
+        <button type="submit">
+          {{- dgettext('m', 'Leave a message') -}}
+        </button>
+      </div>
+    </div>
+  </form>
+</section>
+{%- endif -%}
+
+{%- if marginal -%}
+<aside id="marginal">
+  <article>
+    {{- marginal | safe -}}
+  </article>
+</aside>
+{%- endif -%}
+
+<article id="messages">
+  {%- if messages -%}
+  {%- for entry in messages -%}
+  <section>
+    <header>
+      <img width="48" height="48" alt="( ´･･)ﾉ" data-id="{{ entry['id'] }}" data-id-type="{{ entry['id_type']}}">
+      <div>{{ entry['name'] }}&ensp;<time>{{ entry['timestamp'] }}</time></div>
+    </header>
+
+    {%- if entry['id_type'] == 234 -%}
+    <pre>{{ entry['content'] }}</pre>
+
+    {%- else -%}
+    {%- for line in entry['content'].split('\n') -%}
+    <p>{{ line }}</p>
+    {%- endfor -%}
+
+    {%- endif -%}
+  </section>
+  {%- endfor -%}
+  <footer>
+    {%- if end -%}
+    {{- dgettext('m', 'The end') -}}
+    {%- endif -%}
+  </footer>
+  {%- endif -%}
+</article>
+
+<section id="templates">
+  <data id="p" value="{{ p + 1 }}"></data>
+  <template id="footer-loading">{{ dgettext('m', 'Loading') }}</template>
+  <template id="footer-end">{{ dgettext('m', 'The end') }}</template>
+</section>
+
+<%= htmlWebpackPlugin.tags.bodyTags %>
+{%- endblock -%}

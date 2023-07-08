@@ -1,5 +1,10 @@
-app/static/**/*.js
-app/static/**/*.css
-app/static/ex/*
-app/template/ex/*
-app/database/s/res/**/thumbnail-*
+app/frontend/assets/dist/*
+app/frontend/serve/*
+app/frontend/src/assets/brew/out/*
+app/frontend/src/webstatic/node_modules
+app/frontend/src/webstatic/yarn.lock
+app/frontend/src/webstatic/pnpm-lock.yaml
+app/storage/roaming/*
+**/__pycache__
+**/.pnpm-store
+**/*.apk-new

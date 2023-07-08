@@ -1,1 +1,0 @@
-/dcdncert/aliyun dcdn SetDcdnDomainCertificate --DomainName strear.cc --SSLProtocol on --CertName 'acme' --ForceSet 1 --SSLPub " $(cat /acme.sh/strear.cc_ecc/fullchain.cer) " --SSLPri " $(cat /acme.sh/strear.cc_ecc/strear.cc.key) "

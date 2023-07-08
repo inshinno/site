@@ -1,0 +1,13 @@
+@mixin aside-margins {
+  margin-block: 1.6rem 0;
+  margin-inline: var(--page-margin);
+
+  @media (min-width: 540px) {
+    margin-inline: calc(var(--page-margin) + 4.5rem - 1.6rem);
+  }
+
+  @media (min-width: 769px) {
+    margin-inline: calc(4rem / 2) var(--page-margin);
+    margin-block: 2.56rem 0;
+  }
+}

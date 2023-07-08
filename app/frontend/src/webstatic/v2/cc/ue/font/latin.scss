@@ -1,0 +1,28 @@
+@use '@fontsource/inter/scss/mixins' as Inter;
+@use '@fontsource/crimson-text/scss/mixins' as CrimsonText;
+@use '@fontsource/fira-code/scss/mixins' as FiraCode;
+
+@include Inter.faces($family: 'Inter webfont',
+  $weights: (400, 700),
+  $styles: all,
+  $directory: '@fontsource/inter/files'
+);
+
+@include CrimsonText.faces($family: 'Crimson Text webfont',
+  $weights: (400, 700),
+  $styles: all,
+  $directory: '@fontsource/crimson-text/files'
+);
+
+@include FiraCode.faces($family: 'Fira Code webfont',
+  $weights: (400, 700),
+  $styles: all,
+  $directory: '@fontsource/fira-code/files'
+);
+
+* {
+  --ui-font: 'Inter', 'Inter webfont', 'Segoe UI', 'Helvetica Neue', Arial, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --text-font: 'Crimson Text', 'Crimson Text webfont', Cambria, Cochin, Georgia, Times, serif;
+  --text-emphasis-font: var(--text-font);
+  --monospace-font: 'Fira Code', 'Fira Code webfont', Menlo, Monaco, 'Andale Mono', Consolas, 'Liberation Mono', monospace;
+}

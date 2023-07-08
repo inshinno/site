@@ -1,0 +1,10 @@
+{
+  "compilerOptions": {
+    "outDir": "../../assets/dist",
+    "module": "ESNext",
+    "target": "es5",
+    "allowJs": true,
+    "esModuleInterop": true,
+    "moduleResolution": "node"
+  }
+}

@@ -1,0 +1,13 @@
+@use 'yakuhanjp/dist/scss/yakuhanjp' with ($yakuhanjp-eot-use: false,
+  $yakuhanjp-font-dir: 'yakuhanjp/dist/fonts',
+  $yakuhanjp-weight: (400:'Regular', 700:'Bold'));
+
+@use 'yakuhanjp/dist/scss/yakuhanmp' with ($yakuhanmp-eot-use: false,
+  $yakuhanmp-font-dir: 'yakuhanjp/dist/fonts',
+  $yakuhanmp-weight: (400:'Regular', 700:'Bold'));
+
+*:lang(ja) {
+  --ui-font: 'YakuHanJP', 'Inter', 'Inter webfont', 'Segoe UI', 'Helvetica Neue', Arial, 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', Meiryo, sans-serif;
+  --text-font: 'YakuHanMP', 'Hiragino Mincho ProN', 'Noto Serif JP', 'Yu Mincho', YuMincho, serif;
+  --text-emphasis-font: var(--text-font);
+}

@@ -1,0 +1,7 @@
+@use '../layout/grid';
+@use '../layout/components/toc-mixin' as toc;
+@use '../layout/article' as article;
+
+@include toc.toc(5);
+
+@include article.article();

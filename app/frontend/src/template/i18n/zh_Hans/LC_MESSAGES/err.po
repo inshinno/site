@@ -1,0 +1,53 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: \n"
+"POT-Creation-Date: 2023-07-04 19:13+0800\n"
+"PO-Revision-Date: 2023-07-04 19:13+0800\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: zh\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "error page"
+msgstr "错误页"
+
+msgid "Error occurred"
+msgstr "出错了"
+
+msgid "HTTP status code"
+msgstr "HTTP 状态码"
+
+msgid "Invalid request. No reply needed."
+msgstr "无效请求，无需回复。"
+
+msgid "This way is blocked, stay away."
+msgstr "此路不通，勿入为妙。"
+
+msgid "Object missing in action."
+msgstr "找不到对象。"
+
+msgid "A weird programming error."
+msgstr "程序出错了，怪不得有点怪。"
+
+msgid "Server is under maintenance. Come back later."
+msgstr "服务器正在维护，暂停营业。"
+
+msgid "Server is swamped, please hold on."
+msgstr "服务器很忙，稍后再试吧。"
+
+msgid "Server is snoozing. Wake it up and see."
+msgstr "服务器睡着了，叫醒它再说。"
+
+msgid "Click here to go back."
+msgstr "单击此处返回上一页。"
+
+msgid "There have been {count} visitors to this site with this problem."
+msgstr "您是本站第 {count} 个遇到此问题的访问者。"
+
+msgid "If you are still having problems, please contact the page provider."
+msgstr "如果仍有问题，请与网页提供者联系。"
+
+msgid "Transmission maximum bitrate 33,554,432"
+msgstr "电传最高比特率是 33,554,432"

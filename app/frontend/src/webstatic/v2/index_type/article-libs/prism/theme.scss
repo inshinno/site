@@ -1,0 +1,11 @@
+@use 'sass:meta';
+
+@layer prismjs {
+  @include meta.load-css('../../../../node_modules/prism-themes/themes/prism-one-light.css');
+
+  [data-theme='dark'] {
+    // Expect the minimizer to combine the includes and remove duplications
+    @include meta.load-css('../../../../node_modules/prism-themes/themes/prism-one-dark.css');
+    @include meta.load-css('../../../../node_modules/prism-themes/themes/prism-nord.css');
+  }
+}

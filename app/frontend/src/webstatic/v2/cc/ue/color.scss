@@ -1,0 +1,82 @@
+:root {
+  color-scheme: light;
+
+  --paper-shading: hsl(0 0% 98%);
+  --paper: white;
+
+  --paint-shading: hsl(220 50% 98%);
+  --paint: hsl(220 52% 93%);
+  --paint-highlight: hsl(220 52% 81%);
+
+  --ink-shading: hsl(0 0% 49%);
+  --ink: black;
+  --ink-highlight: hsl(220 52% 52%);
+
+  --link-shading: hsl(220 52% 71%);
+  --link: hsl(220 90% 54%);
+  --link-highlight: hsl(230 90% 44%);
+
+  --hover: hsl(0 0% 0% / 5%);
+  --press: hsl(0 0% 0% / 10%);
+
+  --paint-matching-1: hsl(354, 70%, 82%);
+  --paint-matching-2: hsl(156 54% 74%);
+  --paint-matching-3: hsl(39 62% 81%);
+
+  --grayscale-25: hsl(240 2% 25%);
+  --grayscale-35: hsl(240 2% 35%);
+  --grayscale-45: hsl(240 2% 45%);
+}
+
+:root[data-theme=dark] {
+  color-scheme: dark;
+
+  --paper-shading: hsl(240 7% 17%);
+  --paper: hsl(240 8% 9%);
+
+  --paint-shading: hsl(220 6% 12%);
+  --paint: hsl(220 52% 33%);
+  --paint-highlight: hsl(220 37% 48%);
+
+  --ink-shading: hsl(0 0% 49%);
+  --ink: white;
+  --ink-highlight: hsl(220 95% 64%);
+
+  --link-shading: hsl(220 52% 50%);
+  --link: hsl(220 90% 54%);
+  --link-highlight: hsl(210 90% 64%);
+
+  --hover: hsl(0 0% 100% / 6%);
+  --press: hsl(0 0% 100% / 10%);
+
+  --paint-matching-1: hsl(354, 53%, 67%);
+  --paint-matching-2: hsl(156 53% 47%);
+  --paint-matching-3: hsl(39 53% 66%);
+
+  --grayscale-25: hsl(240 2% 95%);
+  --grayscale-35: hsl(240 2% 85%);
+  --grayscale-45: hsl(240 2% 75%);
+}
+
+:root {
+  --box-shadow:
+    0 .2rem .5rem rgba(0, 0, 0, .05),
+    0 0 .05rem rgba(0, 0, 0, .1);
+
+  --overlay-shadow:
+    rgb(255, 255, 255) 0rem 0rem 0rem 0rem,
+    rgba(51, 65, 85, 0.1) 0rem 0rem 0rem .0625rem,
+    rgba(0, 0, 0, 0.05) 0rem 1.25rem 1.5625rem -.3125rem,
+    rgba(0, 0, 0, 0.05) 0rem .5rem .625rem -.375rem;
+
+  &[data-theme=dark] {
+    --overlay-shadow:
+      rgb(0, 0, 0) 0rem 0rem 0rem 0rem,
+      rgba(15, 23, 42, 0.05) 0rem 0rem 0rem .0625rem,
+      rgba(0, 0, 0, 0.1) 0rem 1.25rem 1.5625rem -.3125rem,
+      rgba(0, 0, 0, 0.1) 0rem .5rem .625rem -.375rem;
+  }
+
+  --hover-transition: cubic-bezier(.4, 0, .2, 1);
+  --motion-transition: cubic-bezier(.075, .82, .165, 1);
+}

@@ -1,0 +1,75 @@
+{%- extends "layer.jinja" -%}
+
+{%- block head -%}
+<meta name="generator" content="markdown-it-py">
+<%= htmlWebpackPlugin.tags.headTags %>
+{%- endblock -%}
+
+{%- block layer_body -%}
+<header>
+  {%- if titleimage -%}
+  {%- set img = titleimage -%}
+  <img src="{{ img['path'] }}" alt="{{ img['alt'] }}" width="{{ img['size'][0] }}" height="{{ img['size'][1] }}">
+  {%- endif -%}
+
+  <h1>{{ title }}</h1>
+
+  {%- if metadata.get('description') -%}
+  <p>{{ metadata['description'] }}</p>
+  {%- endif -%}
+
+  <small>
+    {{- '' -}}
+    📅&ensp;<time>{{ date }}</time>
+
+    {%- if metadata.get('tags') -%}
+    &ensp;·&ensp;🔖&ensp;
+    {%- for tag in metadata['tags'] -%}
+    <a href=".?tag={{ tag | urlencode | replace('/', '%2F') }}">{{ tag }}</a>
+    {%- if not loop.last %}, {% endif -%}
+    {%- endfor -%}
+    {%- endif -%}
+  </small>
+</header>
+
+<section id="toc" class="menu {% if not toc %}placeholder{% endif %}">
+  <ul>
+    <li><label>{{ dgettext('a', 'On this page') }}</label></li>
+    <li><a href="#">{{ dgettext('a', '(top of page)') }}</a></li>
+    {%- for entry in toc -%}
+    {%- set id_attr = entry[0] -%}
+    {%- set text = entry[1] -%}
+    <li><a href="#{{ id_attr }}">{{ text }}</a></li>
+    {%- endfor -%}
+  </ul>
+</section>
+
+<article class="typeset">
+  {{- article | safe -}}
+</article>
+
+<aside id="search-form">
+  <form action="/">
+    <input type="search" name="qort" id="search-box" list="layer-tags"
+      placeholder="{{ dgettext('a', 'Search other pages...') }}">
+
+    <output>
+      {{-
+          dngettext(
+            'a', 'One subpage in total', '{num} subpages in total', articles_num
+          ).format(
+            num=articles_num
+          )
+      -}}
+    </output>
+
+    <datalist id="layer-tags">
+      {%- for tag in tag_collection -%}
+      <option value="{{ tag }}"></option>
+      {%- endfor -%}
+    </datalist>
+  </form>
+</aside>
+
+<%= htmlWebpackPlugin.tags.bodyTags %>
+{%- endblock -%}

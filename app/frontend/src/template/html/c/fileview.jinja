@@ -1,0 +1,84 @@
+{%- extends "layer.jinja" -%}
+
+{%- block head -%}
+<%= htmlWebpackPlugin.tags.headTags %>
+{%- endblock -%}
+
+{%- block layer_body -%}
+<section id="file-list">
+  <table>
+    <thead>
+      <tr>
+        <th><span><a href="javascript:sort(0)">{{ dgettext('c', 'Name') }}</a></span></th>
+        <th><span><a href="javascript:sort(1)">{{ dgettext('c', 'Size') }}</a></span></th>
+        <th><span><a href="javascript:sort(2)">{{ dgettext('c', 'Type') }}</a></span></th>
+        <th><span><a href="javascript:sort(3)">{{ dgettext('c', 'Last modified') }}</a></span></th>
+      </tr>
+    </thead>
+    <tbody>
+      {%- for item in items -%}
+      <tr class="{{ 'folder-item' if item['is_dir'] else 'file-item' }}">
+        <td title="{{ item['display_name'] }}">
+          <a type="button" href="{{ item['data_path'] }}">
+            {{- item['display_name'] -}}
+          </a>
+        </td>
+
+        {%- if item.get('data_size') -%}
+        <td title="{{ item['data_size'] }}">
+          {{- human_file_size(item['data_size']) -}}
+        </td>
+        {%- else -%}
+        <td></td>
+        {%- endif -%}
+
+        {%- if item['is_dir'] -%}
+        <td lang="en-US">{{'<directory>'}}</td>
+        {%- else -%}
+        <td title="{{ item['data_type'] }}" lang="en-US">
+          {{- reduce_type_details(item['data_type']) -}}
+        </td>
+        {%- endif -%}
+
+        <td title="{{ item['data_mtime'] }}">
+          {{- item['display_mtime'] -}}
+        </td>
+      </tr>
+      {%- endfor -%}
+    </tbody>
+  </table>
+</section>
+
+<aside id="search-form">
+  <form onsubmit="false">
+    <input type="search" disabled onkeyup="filter(this.value)" id="search-box" placeholder="{{ dgettext('c', 'Filter') }}">
+
+    <output>
+      {{-
+        dgettext('c', '{dir_num}, {file_num}').format(
+          dir_num=dngettext(
+            'c', '<em>One</em> folder', '<em>{dir_num}</em> folders', dir_num
+          ).format(
+            dir_num=dir_num
+          ),
+          file_num=dngettext(
+            'c', '<em>one</em> file', '<em>{file_num}</em> files', file_num
+          ).format(
+            file_num=file_num
+          )
+        ) | safe
+      -}}
+    </output>
+  </form>
+</aside>
+
+{%- if marginal -%}
+<aside id="marginal">
+  <article>
+    {{- marginal | safe -}}
+  </article>
+</aside>
+{%- endif -%}
+
+<%= htmlWebpackPlugin.tags.bodyTags %>
+{%- endblock -%}
