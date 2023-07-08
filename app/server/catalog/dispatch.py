@@ -123,7 +123,7 @@ def _dispatch(
         dispatch_ans.title = current_layer.get('title')
         dispatch_ans.sublayers = current_layer.get('sublayers') or {}
         dispatch_ans.parent_layer = parent_layer_j
-            
+
 
     return dispatch_ans
 

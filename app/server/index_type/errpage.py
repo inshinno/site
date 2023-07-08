@@ -29,7 +29,7 @@ def errpage(query: dict, headers: typing.Mapping[str, str]):
     return template(
         'etc/noindex/err.jinja',
         
-        lang=choose_web_language(headers.get('accept-language')),
+        lang=choose_web_language(headers.get('accept-language')) or 'en',
         code=code,
         path=path,
         occur_count=occur_count
