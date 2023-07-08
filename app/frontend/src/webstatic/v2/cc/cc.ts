@@ -1,4 +1,4 @@
-import { ccConsolePrompt, showGlobalPrompts } from './etc/consolePrompts'
+import { ccConsolePrompt } from './etc/consolePrompts'
 import { closeCcOutputs, initCcInputListeners, switchCcOutputs } from './widget/ccio'
 import { nightswitch } from './widget/nightswitch'
 import { initSearchKeyListener } from './widget/searchbox'
@@ -6,7 +6,6 @@ import { initSearchKeyListener } from './widget/searchbox'
 window.addEventListener('DOMContentLoaded', () => {
   initCcInputListeners()
   initSearchKeyListener()
-  showGlobalPrompts()
 })
 
 // export functions to 'globalThis' for other usage

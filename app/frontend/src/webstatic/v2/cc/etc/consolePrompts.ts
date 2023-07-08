@@ -62,11 +62,4 @@ const ccConsolePrompt = (text: string): string[] => {
   return [ans, ...styleArray]
 }
 
-const showGlobalPrompts = () => {
-  console.info(...ccConsolePrompt(
-    'To match the text size on the page with the text size ' +
-    'on your device, try `$(\'html\').style.fontSize = \'medium\'`.'
-  ))
-}
-
-export { ccConsolePrompt, showGlobalPrompts }
+export { ccConsolePrompt }
