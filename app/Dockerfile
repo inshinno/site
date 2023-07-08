@@ -16,6 +16,6 @@ copy op/init_s.sh ./op/
 run op/init_s.sh
 
 copy . .
-run op/build_f.sh
+run op/make_f.sh
 
 cmd ./envstart.sh

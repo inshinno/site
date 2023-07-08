@@ -1,5 +1,6 @@
 app/frontend/assets/dist/*
-app/frontend/serve/*
+app/frontend/serve/html/*
+app/frontend/serve/i18n/*
 app/frontend/src/assets/brew/out/*
 app/frontend/src/webstatic/node_modules
 app/frontend/src/webstatic/yarn.lock

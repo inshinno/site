@@ -8,6 +8,8 @@
 
 // header height: 4.56rem
 
+#cc-header,
+// for external apps
 body>header:first-child {
   padding-inline: var(--page-margin);
   padding-block: 1rem;
