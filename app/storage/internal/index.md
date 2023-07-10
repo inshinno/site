@@ -22,7 +22,7 @@ articles:
 来自黄渡的问候~  
 
 陇 ICP 备 2020004289 号  
-[版权和隐私说明](/s/about/terms)
+[版权和隐私说明](/about/terms)
 
 <style>
   .poem {

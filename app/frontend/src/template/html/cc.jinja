@@ -49,7 +49,8 @@
           {%- else -%}
           {%- set label = entry[0] -%}
           {%- set href = entry[1] -%}
-          <a class="menu-header" href="{{ href | urlencode }}">{{ label }}&ensp;</a>
+          <a class="menu-header" href="{{ href }}">{{ label }}&ensp;</a>
+          {# (href already encoded in getnav.py) #}
 
           {%- endif -%}
 
@@ -58,7 +59,8 @@
 
           {%- set label = entry[0] -%}
           {%- set href = entry[1] -%}
-          <a href="{{ href | urlencode }}">{{ label }}&ensp;</a>
+          <a href="{{ href }}">{{ label }}&ensp;</a>
+          {# (href already encoded in getnav.py) #}
 
           {%- endif -%}
 

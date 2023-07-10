@@ -1,61 +1,61 @@
 :root {
   color-scheme: light;
 
-  --paper-shading: hsl(0 0% 98%);
+  --paper-shading: #fbfbfb;
   --paper: white;
 
-  --paint-shading: hsl(220 50% 98%);
-  --paint: hsl(220 52% 93%);
-  --paint-highlight: hsl(220 52% 81%);
+  --paint-shading: #f8fbfe;
+  --paint: #d8ebfe;
+  --paint-highlight: #abd0f5;
 
-  --ink-shading: hsl(0 0% 49%);
+  --ink-shading: #908e8e;
   --ink: black;
-  --ink-highlight: hsl(220 52% 52%);
+  --ink-highlight: #3763c5;
 
-  --link-shading: hsl(220 52% 71%);
-  --link: hsl(220 90% 54%);
-  --link-highlight: hsl(230 90% 44%);
+  --link-shading: #84a2d4;
+  --link: #216cf3;
+  --link-highlight: #0637b0;
 
-  --hover: hsl(0 0% 0% / 5%);
-  --press: hsl(0 0% 0% / 10%);
+  --hover: hsl(0 0% 0% / 4%);
+  --press: hsl(0 0% 0% / 8%);
 
-  --paint-matching-1: hsl(354, 70%, 82%);
-  --paint-matching-2: hsl(156 54% 74%);
-  --paint-matching-3: hsl(39 62% 81%);
+  --paint-matching-1: #fad2df;
+  --paint-matching-2: #cef2e6;
+  --paint-matching-3: #f3e5c3;
 
-  --grayscale-25: hsl(240 2% 25%);
-  --grayscale-35: hsl(240 2% 35%);
-  --grayscale-45: hsl(240 2% 45%);
+  --grayscale-25: #403f3f;
+  --grayscale-35: #5a5858;
+  --grayscale-45: #747272;
 }
 
 :root[data-theme=dark] {
   color-scheme: dark;
 
-  --paper-shading: hsl(240 7% 17%);
-  --paper: hsl(240 8% 9%);
+  --paper-shading: #101114;
+  --paper: #08090c;
 
-  --paint-shading: hsl(220 6% 12%);
-  --paint: hsl(220 52% 33%);
-  --paint-highlight: hsl(220 37% 48%);
+  --paint-shading: #060b13;
+  --paint: #294783;
+  --paint-highlight: #4b6eb5;
 
-  --ink-shading: hsl(0 0% 49%);
+  --ink-shading: #807e7e;
   --ink: white;
-  --ink-highlight: hsl(220 95% 64%);
+  --ink-highlight: #5186ef;
 
-  --link-shading: hsl(220 52% 50%);
-  --link: hsl(220 90% 54%);
-  --link-highlight: hsl(210 90% 64%);
+  --link-shading: #4368b9;
+  --link: #216cf3;
+  --link-highlight: #5da0f9;
 
   --hover: hsl(0 0% 100% / 6%);
   --press: hsl(0 0% 100% / 10%);
 
-  --paint-matching-1: hsl(354, 53%, 67%);
-  --paint-matching-2: hsl(156 53% 47%);
-  --paint-matching-3: hsl(39 53% 66%);
+  --paint-matching-1: #792b45;
+  --paint-matching-2: #244c3f;
+  --paint-matching-3: #7a5f1c;
 
-  --grayscale-25: hsl(240 2% 95%);
-  --grayscale-35: hsl(240 2% 85%);
-  --grayscale-45: hsl(240 2% 75%);
+  --grayscale-25: #f2f2f2;
+  --grayscale-35: #d9d8d8;
+  --grayscale-45: #c0bfbf;
 }
 
 :root {

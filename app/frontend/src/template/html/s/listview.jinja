@@ -46,7 +46,7 @@
   <ol>
     {%- for entry in article_entries -%}
     <li>
-      <a type="button" href="{{ entry['path'] }}">
+      <a type="button" href="{{ entry['path'] | urlencode }}">
         <aside>
           {%- if entry.get('titleimage') -%}
           {%- set img = entry['titleimage'] -%}

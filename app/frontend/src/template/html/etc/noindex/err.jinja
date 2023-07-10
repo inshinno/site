@@ -31,7 +31,7 @@
         {%- endif -%}
 
         <strong>
-          <br><br> {{ path }}
+          <br><br> {{ path | urlencode }}
           <br>
           {%- if code == 400 -%}{{ dgettext('err', 'Invalid request. No reply needed.') }}
           {%- elif code == 403 -%}{{ dgettext('err', 'This way is blocked, stay away.') }}

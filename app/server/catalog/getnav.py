@@ -1,5 +1,5 @@
 from pathlib import PurePath
-from urllib.parse import urlparse
+from urllib.parse import urlparse, quote
 
 
 def branch_or_title(layer: dict, default: str):
@@ -32,7 +32,7 @@ def _parse_navigators(
             if item == 'branch_or_title':
                 bot = branch_or_title(layer, layer_path.parts[-1])
                 new_nav.append({
-                    'label': [ bot, layer_path.as_posix() ]
+                    'label': [ bot, quote(layer_path.as_posix()) ]
                 })
 
             elif item == 'sublayers' and 'sublayers' in layer:
@@ -42,7 +42,7 @@ def _parse_navigators(
 
                     bot = branch_or_title(layer, sub_name)
                     new_nav.append({
-                        'link': [ bot, (layer_path / sub_name).as_posix() ]
+                        'link': [ bot, quote((layer_path / sub_name).as_posix()) ]
                     })
 
             elif item == 'inherit':
@@ -52,16 +52,18 @@ def _parse_navigators(
             if not (isinstance(item, dict) and ('label' in item or 'link' in item)):
                 continue
 
+            entry = None
+
             if 'label' in item:
                 entry = item['label']
-                if len(entry) >= 2:
-                    if not urlparse(entry[1]).netloc and not PurePath(entry[1]).is_absolute():
-                        entry[1] = (layer_path / entry[1]).as_posix()
-            
             elif 'link' in item:
                 entry = item['link']
                 if len(entry) < 2:
                     raise ValueError('invalid link in navigators')
+
+            if entry and len(entry) >= 2:
+                if not urlparse(entry[1]).netloc and not PurePath(entry[1]).is_absolute():
+                    entry[1] = quote((layer_path / entry[1]).as_posix())
 
             new_nav.append(item)
 
@@ -80,7 +82,7 @@ def _concat_navigators(
                     navigators, parent_layer, ['sublayers', 'inherit'],
                     prev_path, layer_path.parts[-1]
                 )
-    
+
         if len(navigators) < 1 or 'label' not in navigators[0]:
             navigators = _parse_navigators(
                 navigators, parent_layer, ['branch_or_title', 'inherit'],

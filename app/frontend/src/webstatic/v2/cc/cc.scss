@@ -78,6 +78,7 @@ body>header:first-child {
 
     .menu {
       @include widgets.vertical-menu();
+      background: var(--paper-shading);
       max-height: 80vh;
     }
   }

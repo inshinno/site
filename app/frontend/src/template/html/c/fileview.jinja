@@ -19,7 +19,7 @@
       {%- for item in items -%}
       <tr class="{{ 'folder-item' if item['is_dir'] else 'file-item' }}">
         <td title="{{ item['display_name'] }}">
-          <a type="button" href="{{ item['data_path'] }}">
+          <a type="button" href="{{ item['data_path'] | urlencode }}">
             {{- item['display_name'] -}}
           </a>
         </td>
