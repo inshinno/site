@@ -1,4 +1,4 @@
-@layer cc-widgets {
+@mixin cc-widgets {
   :focus-visible {
     outline: .16rem dashed var(--link);
   }
@@ -147,5 +147,51 @@
     line-height: 1.6rem;
     padding-block: (1.6rem - .3rem);
     color: var(--ink-shading);
+  }
+}
+
+@mixin vertical-menu {
+  padding-inline: 0;
+  padding-block: 1.1rem;
+  flex-direction: column;
+  overflow-x: unset;
+  overflow-y: auto;
+
+  a,
+  label {
+    padding-inline: 1.6rem;
+    padding-block: (.5rem - .2rem);
+    // line-height: 1.4rem;
+    // height: 2rem;
+    width: 100%;
+    text-align: start;
+  }
+
+  a.menu-header,
+  label {
+    padding-block: (.5rem - .3rem);
+    // line-height: 1.6rem;
+  }
+
+  a:not(.menu-header) {
+
+    &:has(+a.menu-header),
+    &:has(+label) {
+      padding-bottom: .3rem + .6rem;
+      // height: 2rem + .6rem;
+    }
+  }
+
+  a.menu-header,
+  label {
+    &+a:not(.menu-header) {
+      padding-top: .3rem + .6rem;
+      // height: 2rem + .6rem;
+
+      // &:has(+a.menu-header),
+      // &:has(+label) {
+      //   height: 2rem + .6rem + .6rem;
+      // }
+    }
   }
 }

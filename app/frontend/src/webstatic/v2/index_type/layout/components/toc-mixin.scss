@@ -1,6 +1,6 @@
 @use 'aside-margins' as margins;
 
-@use '../../../cc/widget/widget-mixin' as widgets;
+@use '../../../cc/widget/widget' as widgets;
 
 @mixin toc($grid-row) {
   body>main>#toc {

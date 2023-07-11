@@ -2,15 +2,20 @@
 @use 'ue/font';
 @use 'ue/layout';
 
-@use 'widget/widget';
+@use 'widget/widget' as widgets;
 @use 'widget/arrow-mixin' as arrow;
-@use 'widget/widget-mixin' as widgets;
 
 // header height: 4.56rem
 
 #cc-header,
-// for external apps
-body>header:first-child {
+body>header,
+body>main {
+  @include widgets.cc-widgets();
+}
+
+// use #cc-header only for external apps
+#cc-header,
+body>header {
   padding-inline: var(--page-margin);
   padding-block: 1rem;
   background: var(--paint-shading);
