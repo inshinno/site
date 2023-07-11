@@ -7,9 +7,7 @@
 
 // header height: 4.56rem
 
-#cc-header,
-body>header,
-body>main {
+:where(#cc-header, body>header, body>main) {
   @include widgets.cc-widgets();
 }
 

@@ -7,7 +7,7 @@ const HtmlWebpackPlugin = require('html-webpack-plugin')
 const MiniCssExtractPlugin = require('mini-css-extract-plugin')
 const RemoveEmptyScriptsPlugin = require('webpack-remove-empty-scripts')
 const TerserPlugin = require('terser-webpack-plugin')
-const { SubresourceIntegrityPlugin } = require('webpack-subresource-integrity')
+// const { SubresourceIntegrityPlugin } = require('webpack-subresource-integrity')
 
 const { resolve } = require('node:path')
 
@@ -136,7 +136,7 @@ const config = (_env, argv) => {
       }),
 
       ...(devMode ? [] : [
-        new SubresourceIntegrityPlugin(),
+        // new SubresourceIntegrityPlugin(),
         new MiniCssExtractPlugin({
           filename: (
             devMode ? '[name].css' : '[contenthash]/[name].css'
