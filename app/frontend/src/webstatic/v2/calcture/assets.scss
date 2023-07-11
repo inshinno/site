@@ -8,4 +8,9 @@
     border-image: url('data:image/svg+xml;<svg xmlns="http://www.w3.org/2000/svg" width="35" height="100" stroke="#274c8f" fill="none" stroke-width="3pt"><polyline points="27,2 9,11.547 9,88.453 27,98 18,82.4116"/></svg>');
     border-image-slice: 20 0 20 32;
   }
+
+  @font-face {
+    font-family: 'List Item Circle icon';
+    src: url('data:font/woff2;base64,d09GMk9UVE8AAAKoAAwAAAAABNQAAAJdAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAADYITHEIGYAAEATYCJAMEBAYFgxoHIBckGAQb/gMALgacsokHZ3DRFXPJ8yBONFHxr/U4jJCkk+e/P8xz/9uUVrACh1rlcARCsAgBXAyF6nilzd/b5Tuj449wAANwz4FZtO7atJm07r0bE9juByDTnQ/WVawBcPWaXJPTPt9NvcPDswP5JBGW0KaoMMGxaC3wgAMPsBdgFEYLsVh0m+hRr2SoTYKO2AWj0yQZP2ur6ytN9KnLwi1ASq4IGSE/5CoJBYlQkgkVhUDU7/yfRgXAwOzXIA0XKwCGXjbabJWBfziuUgDsPG4mviTY3szNwpe5Ofg2NxtfFQEjGRw5ru1IzFHhlkoC+vxYAYJgfg8kSv3VbWWoIjyofrlz7amJfQ1ay/Xs5ha2lc5sysesqEdj6nBTUJ0GQyLapHxv5C+Dm3uCE38fHygABk4O6JejV2Nfi1LidQFIGHXIh34UqWyE3J4bHwTdjCcGQLew4T7QHWwYA93FJodBhwr//wCoeq1NA4Y9iIM8rVk9Z7+ANqgTkXKrs2wrAx/Zf6z6/35Q3aiBCrQ58i22kUAQ9upZ2yNwvTOrPqHXfRd6PWb+B/s+mphyg3ERhOr2U58R5HoUcNiptfMOBEPuUaQzgkfgIxbNopl3jHLkHB0HnjBgOcTnD1qMQsgXUwAJGjFqzrg+KWmTkICEPv36DEtBSvlVa1MGqRAeR1dDygxLGjFuCGZSnxHDkEYJMWnDRgwakTJ32l/RKNWmTp9SCX3U7MxahM2aNA4TMAgTM6AUZticPihzEk1V+TTzfDo6iTZLGDfRSb06vEzYpTCKfR8Y+EO+/sbvmm5ZMuJUPQA=') format('woff2');
+  }
 }
