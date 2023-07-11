@@ -264,13 +264,12 @@ article.typeset {
   }
 
   ul {
-    list-style: 'ⵔ';
+    list-style: '〇';
 
     ::marker {
       color: var(--paint-highlight);
-      font-synthesis: weight;
-      font-weight: 900;
-      font-family: 'List Item Circle icon', ui-sans-serif;
+      font-family: 'List Item Circle icon';
+      font-size: .875rem;
     }
   }
 
