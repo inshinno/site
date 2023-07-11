@@ -126,18 +126,22 @@ const userSwitchOutputs = (e: MouseEvent) => {
     }
   }
 
-  const clickingOutputs = (a: HTMLElement | null) => {
-    if (a == null) return []
+  // Finds all output elements corresponding to the position
+  // where the click was made and ignores them.
+  // Comment this out since the output elements don't need to be ignored either.
 
-    if (a.classList.contains('cco') && a.dataset.ccio != null) {
-      return [...clickingOutputs(a.parentElement), a.dataset.ccio]
-    }
+  // const clickingOutputs = (a: HTMLElement | null) => {
+  //   if (a == null) return []
 
-    return clickingOutputs(a.parentElement)
-  }
+  //   if (a.classList.contains('cco') && a.dataset.ccio != null) {
+  //     return [...clickingOutputs(a.parentElement), a.dataset.ccio]
+  //   }
+
+  //   return clickingOutputs(a.parentElement)
+  // }
 
   // close outputs for inputs with 'close' class
-  closeCcOutputs([processedIOName, ...clickingOutputs(t)])
+  closeCcOutputs([processedIOName])
 }
 
 const escapeKeyListener = (e: KeyboardEvent) => {
