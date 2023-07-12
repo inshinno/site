@@ -1,0 +1,8 @@
+*:lang(ko) {
+  --ui-font: 'Inter', 'Inter webfont', 'Helvetica Neue', Helvetica,
+    'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+  --text-font: 'Crimson Text', 'Crimson Text webfont', Cambria, Cochin, Georgia, Times,
+    'Gowun Batang', 'JejuMyeongjo', 'NanumMyeongjo', 'KoPubBatang',
+    'Batang', 'AppleMyeongjo', 'Noto Serif KR', serif;
+  --text-emphasis-font: var(--text-font);
+}
