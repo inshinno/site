@@ -130,10 +130,10 @@ publiée par <i>Librairie Félix Alcan</i>.
 <style>
   @font-face {
     font-family: 'Standard Galactic Alphabet';
-    src: url('SgaSmoothRegular.ttf');
+    src: url('./assets/winter-boat/SgaSmoothRegular.ttf');
   }
   .sga {
-    font-family: 'Standard Galactic Alphabet';
+    font-family: 'Standard Galactic Alphabet' !important;
     font-size: smaller;
     color: var(--grayscale-45);
   }
