@@ -9,13 +9,18 @@ article.typeset {
     &:lang(zh) {
       font-synthesis: none;
     }
+
+    :where(&:lang(ko)) {
+      word-break: keep-all;
+    }
   }
 
 
   >h1 {
 
     &:lang(zh)::before,
-    &:lang(ja)::before {
+    &:lang(ja)::before,
+    &:lang(ko)::before {
       content: counter(counter_h1, cjk-decimal) '.';
     }
   }
