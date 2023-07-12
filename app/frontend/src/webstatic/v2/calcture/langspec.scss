@@ -29,6 +29,11 @@ article.typeset {
       &:lang(zh) {
         font-style: normal;
       }
+
+      &:lang(ko) {
+        font-style: normal;
+        font-weight: bold;
+      }
     }
   }
 

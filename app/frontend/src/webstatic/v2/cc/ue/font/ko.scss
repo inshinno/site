@@ -1,0 +1,5 @@
+*:lang(ko) {
+  --ui-font: 'Inter', 'Inter webfont', 'Segoe UI', 'Helvetica Neue', Arial, '나눔고딕', 'nanumgothic', 'AppleSDGothicNeo', 'malgun gothic', '맑은 고딕', sans-serif;
+  --text-font: var(--text-font); // 이것이 한국 현지에서 사용되는 방식입니다.
+  --text-emphasis-font: var(--text-font);
+}
