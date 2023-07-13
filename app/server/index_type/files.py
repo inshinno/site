@@ -1,17 +1,18 @@
+import os
 from datetime import datetime, timezone
 from pathlib import PurePath
-import os
+from urllib.parse import quote
 
 import babel.dates
 import magic
 from catalog.dispatch import DispatchRecord
-from catalog.getnav import branch_or_title, canonical_directory, is_hidden_layer
+from catalog.getnav import (branch_or_title, canonical_directory,
+                            is_hidden_layer)
 from handler.helper import lang_nodash
 from handler.response import error, redirect, static_file
 from handler.template import dgettext, format_decimal, template
 
 from .articles import article_all
-
 
 file_host = 'https://srv.strear.cc'
 
@@ -172,7 +173,7 @@ def handle_files(d: DispatchRecord):
 
         path = (d.layer_path / layer_rest_file).as_posix()
         if is_dir:
-            path += '/'
+            path = quote(path + '/')
         else:
             path = file_host + path
 
