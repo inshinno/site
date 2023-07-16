@@ -1,8 +1,4 @@
 @mixin article {
-  body>header:first-child {
-    position: relative;
-  }
-
   body>main {
     >#search-form {
       margin-bottom: 1.6rem;

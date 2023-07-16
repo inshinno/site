@@ -19,8 +19,7 @@ body>header {
   background: var(--paint-shading);
   vertical-align: middle;
 
-  // will be defined by the specified pages
-  // position: relative;
+  position: relative;
   z-index: 900;
 
   >a:first-child {
