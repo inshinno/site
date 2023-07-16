@@ -177,9 +177,11 @@ const addFormListeners = () => {
 }
 
 const initForm = () => {
-    if (document.cookie) {
+    const savedName = getCookie('name')
+
+    if (savedName) {
         saveToggle.checked = true
-        nameField.value = getCookie('name')
+        nameField.value = savedName
         idTypeSelect.value = getCookie('idType')
         idField.value = getCookie('id')
 
