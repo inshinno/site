@@ -10,17 +10,22 @@ docker run --name adoring_lamport --network worldend --network-alias inside --re
 
 # -- /ax/... providers: ...services/dev.sh
 
-docker run --name reverent_lamarr --network worldend --network-alias outside -p 80:80 -p 443:443 --restart always -v /opt/site/nginx-conf/:/etc/nginx/:rw -v /opt/site-objects/certs/srv:/certs/:ro -v /etc/localtime:/etc/localtime:ro --label sh.acme.autoload.domain=srv -d nginx:alpine /etc/nginx/start.sh
+docker run --name reverent_lamarr --network worldend --network-alias outside -p 80:80 -p 443:443 --restart always -v /opt/site/nginx-conf/:/etc/nginx/:rw -v /etc/localtime:/etc/localtime:ro --label sh.acme.autoload.domain=srv -d nginx:alpine /etc/nginx/start.sh
 
 # private service: ...
 
 # -- acme.sh
 # Ali keys to be manually filled with real values
 
-docker run --name romantic_archimedes -itd --net host --restart always -v /etc/localtime:/etc/localtime:ro -v /opt/site-objects/certs/dcdncert:/dcdncert -v /var/run/docker.sock:/var/run/docker.sock neilpang/acme.sh daemon
-docker exec romantic_archimedes acme.sh --register-account -m strear@qq.com
+docker run --name recursing_cartwright --network worldend --network-alias customs -p 7890:7890 -p 7891:7891 --restart always -v /opt/services/customs/config.yml:/root/.config/clash/config.yaml:ro -v /etc/localtime:/etc/localtime:ro -d dreamacro/clash
+
+docker run --name romantic_archimedes --network worldend --restart always -v /etc/localtime:/etc/localtime:ro -v /opt/site-objects/certs/dcdncert:/dcdncert -v /var/run/docker.sock:/var/run/docker.sock -itd neilpang/acme.sh daemon
+
+docker exec -it romantic_archimedes sh -c 'echo "proxy=http://customs:7890" > /root/.curlrc'
+docker exec romantic_archimedes acme.sh --register-account -m streamgree@gmail.com --server google --eab-kid "..." --eab-hmac-key "..."
+docker exec romantic_archimedes acme.sh --set-default-ca --server google
 docker exec -e Ali_Key="..." -e Ali_Secret="..." romantic_archimedes acme.sh --issue --dns dns_ali -d "srv.strear.cc"
-docker exec -e DEPLOY_DOCKER_CONTAINER_LABEL=sh.acme.autoload.domain=srv -e DEPLOY_DOCKER_CONTAINER_KEY_FILE="/certs/srv/key.pem" -e DEPLOY_DOCKER_CONTAINER_CERT_FILE="/certs/srv/cert.pem" -e DEPLOY_DOCKER_CONTAINER_CA_FILE="/certs/srv/ca.pem" -e DEPLOY_DOCKER_CONTAINER_FULLCHAIN_FILE="/certs/srv/full.pem" -e DEPLOY_DOCKER_CONTAINER_RELOAD_CMD="service nginx force-reload" romantic_archimedes acme.sh --deploy -d "srv.strear.cc" --deploy-hook docker
+docker exec -e DEPLOY_DOCKER_CONTAINER_LABEL=sh.acme.autoload.domain=srv -e DEPLOY_DOCKER_CONTAINER_KEY_FILE="/certs/srv/key.pem" -e DEPLOY_DOCKER_CONTAINER_CERT_FILE="/certs/srv/cert.pem" -e DEPLOY_DOCKER_CONTAINER_CA_FILE="/certs/srv/ca.pem" -e DEPLOY_DOCKER_CONTAINER_FULLCHAIN_FILE="/certs/srv/full.pem" romantic_archimedes acme.sh --deploy -d "srv.strear.cc" --deploy-hook docker
 docker exec -e Ali_Key="..." -e Ali_Secret="..." romantic_archimedes acme.sh --issue --dns dns_ali -d "strear.cc" -d "www.strear.cc"
 docker exec -it romantic_archimedes apk add libc6-compat
 docker exec -it romantic_archimedes /dcdncert/aliyun configure --profile akProfile
