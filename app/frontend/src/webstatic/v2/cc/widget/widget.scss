@@ -20,12 +20,14 @@
         font-size: .75rem;
         position: relative;
         top: -.25rem;
+        inset-inline-start: 0;
         transition: inset .3s var(--motion-transition);
       }
 
       &:hover::after {
         color: var(--link);
         top: -.375rem;
+        inset-inline-start: .125rem;
       }
     }
   }
