@@ -40,4 +40,8 @@ input:not(:is([type=button],
   &:focus-visible {
     outline: none;
   }
+
+  &::placeholder {
+    color: var(--ink-shading);
+  }
 }
