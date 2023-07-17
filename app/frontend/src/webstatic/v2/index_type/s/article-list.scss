@@ -70,6 +70,10 @@ body>main>#articles {
 
       &:hover {
         background: var(--hover);
+
+        >aside:nth-child(1) img {
+          inset-inline-end: -70%;
+        }
       }
 
       &:active {
@@ -91,6 +95,7 @@ body>main>#articles {
           width: auto;
           top: 0;
           inset-inline-end: -60%;
+          transition: inset .3s var(--motion-transition);
           opacity: .25;
         }
       }
@@ -107,7 +112,7 @@ body>main>#articles {
 
         .entry-title {
           color: var(--ink);
-          font-size: 1.08rem;   
+          font-size: 1.08rem;
           text-wrap: balance;
 
           display: inline-block;
