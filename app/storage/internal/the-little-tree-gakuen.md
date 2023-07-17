@@ -1,7 +1,7 @@
 ---
 title: 小树学园
 description: 人间会陪伴着它等待的未来慢慢长大
-titleimage: cool-miku.jpeg
+titleimage: v1/cool-miku.jpeg
 date: 2021-12-10
 tags:
   - 国际学校

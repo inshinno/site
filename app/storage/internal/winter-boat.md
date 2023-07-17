@@ -1,7 +1,7 @@
 ---
 title: 一条冬天造的小船
 description: 关于这个网站的建立的一些想法
-titleimage: river.jpeg
+titleimage: v1/river.jpeg
 date: 2021-2-18
 tags:
   - Web
@@ -45,7 +45,7 @@ tags:
 然后，我们看见了一百年前的 菲利克斯·阿尔坎书馆 的宣传页，名字叫“新科学集锦”。它在给今天的人们讲述一个关于 出版 和 知识的传播 的故事。
 
 <figure>
-<img src="nouvelle-collection.webp">
+<img src="v1/nouvelle-collection.webp">
 <figcaption lang="fr">
 <i>Nouvelle Collection Scientifique</i>,<br>
 publiée par <i>Librairie Félix Alcan</i>.
@@ -126,11 +126,11 @@ publiée par <i>Librairie Félix Alcan</i>.
 
 也许这个网站对我来说，可以作为那艘《2001 太空漫游》的发现一号吧。
 
-<link rel="stylesheet" href="redmnd01.css">
+<link rel="stylesheet" href="v1/redmnd01.css">
 <style>
   @font-face {
     font-family: 'Standard Galactic Alphabet';
-    src: url('./assets/winter-boat/SgaSmoothRegular.ttf');
+    src: url('./assets/winter-boat/v1/SgaSmoothRegular.ttf');
   }
   .sga {
     font-family: 'Standard Galactic Alphabet' !important;

@@ -1,7 +1,7 @@
 ---
 title: 不可知论教学法
 description: 完美才不是悖论，因为它接受不完美
-titleimage: campus.jpeg
+titleimage: v1/campus.jpeg
 date: 2021-5-11
 tags:
   - 代数结构
@@ -48,7 +48,7 @@ $$
 到这里都是一堂平常算法课的内容。通常，接下来应该考察一下算法的时间复杂度了。
 
 <figure>
-<img class="invertable" src="timings-heap-sherwood.webp" alt="两种算法在不同参数 n 和 len(xs) 下的用时统计">
+<img class="invertable" src="v1/timings-heap-sherwood.webp" alt="两种算法在不同参数 n 和 len(xs) 下的用时统计">
 <figcaption>
 基于堆的选择(左) 和 随机划分选择(右) 两种算法的用时对比。<br>
 算法在 Python 3.8.5 上实现。
@@ -58,7 +58,7 @@ $$
 正是在这里，我们的课件中出现了一个直到结课都没人指出的错误。在我们没有教学的教学环境中，这只是一个平常时刻。
 
 <figure>
-<img class="invertable" src="mistaken-work-description.webp" alt="作业说明的截图，其中复杂度分析有误">
+<img class="invertable" src="v1/mistaken-work-description.webp" alt="作业说明的截图，其中复杂度分析有误">
 <figcaption>
 应该是 <span class="math inline">\mathcal{O}\left( n+\left( n-k \right)\log{n} \right)</span>
 </figcaption>
@@ -164,7 +164,7 @@ while (!done) {
 
 0 层公式 3 种，1 层 6 种，2 层 8 种，3 层 1 种。
 
-<img class="invertable" src="3varmap.webp" alt="3个变元各种无否定CNF的列举">
+<img class="invertable" src="v1/3varmap.webp" alt="3个变元各种无否定CNF的列举">
 
 类似地可以得到：
 
@@ -197,7 +197,7 @@ while (!done) {
 标点符号用法的分析化过程，可以作为一个例子，用来了解对丰富的知觉性思维的忽视。古典文本中的符号，只是漂在流水一样延续的正文上的记号而已，用法类似于阿拉伯文的元音标记；而从电报出现的时代开始，发生了一个连续的、给标点符号赋予“字”的意义的过程。比如英式和美式的英文中，破折号（<span lang="en">em dash</span>）和前后单词之间是否需要留空格的区别，就是这一过程造成的。
 
 <figure>
-<img src="ucr-poster-part.webp" alt="二战美国海报：庆祝双十节（文字部分）">
+<img src="v1/ucr-poster-part.webp" alt="二战美国海报：庆祝双十节（文字部分）">
 <figcaption>
 20 世纪 40 年代初的一张美国海报的一部分，内容是庆祝辛亥革命纪念日。<br>
 每个单词的间距是均匀的，而标点附着在字母之间。<br>
@@ -206,7 +206,7 @@ while (!done) {
 </figure>
 
 <figure>
-<img class="invertable" src="lotus-sutra-page.webp" alt="宋代法华经的书影">
+<img class="invertable" src="v1/lotus-sutra-page.webp" alt="宋代法华经的书影">
 <figcaption>
 （宋）釋戒環撰《妙法蓮華經解》書影，<br>
 釋德儀 明永樂 17 年（1419）印。<br>
@@ -215,7 +215,7 @@ while (!done) {
 </figure>
 
 <figure>
-<img class="invertable" src="zimermann-telegram-decode.webp" alt="齐默尔曼电报破译手稿（部分）">
+<img class="invertable" src="v1/zimermann-telegram-decode.webp" alt="齐默尔曼电报破译手稿（部分）">
 <figcaption>
 齐默尔曼电报的破译手稿中的一页。每个标点都有单独的编码。<br>
 图源 <a href="https://www.docsteach.org/documents/document/zimmermann-telegram-decode-worksheet">美国国家档案馆</a>。
@@ -269,7 +269,7 @@ art -> -> -> -> -> -> -> -> -> -> -> -> -> -> fantasies
 但是只要我们达到了更高程度的生命，旧的 `uncanny` 退入了 `chaos`，它们就不值一提了。这就是我们工业革命以来的历史。
 
 <figure>
-<img src="koishi-moon.webp" alt="恋恋和月亮">
+<img src="v1/koishi-moon.webp" alt="恋恋和月亮">
 <figcaption>
 有很多媒介作品，用月亮作为符号来指涉这种不可名状的他者。<br>
 《恋跳》（“KKHTA”）和 local58 是其中的两个系列。

@@ -1,13 +1,13 @@
 ---
 title: 二十周旅记
 description: 从前写的几首（或一部）小诗
-titleimage: peach.jpeg
+titleimage: v1/peach.jpeg
 date: 2019-5-20
 tags:
   - 文学
 ---
 
-<p><img class="invertable" src="march-sonnet-handwritten.webp" alt="手写的《三月的十四行诗》"></p>
+<p><img class="invertable" src="v1/march-sonnet-handwritten.webp" alt="手写的《三月的十四行诗》"></p>
 
 ---
 
@@ -161,7 +161,7 @@ tags:
 
 ---
 
-<p><img class="invertable" src="watchers.webp" alt="一幅画：《相望的少年人》"></p>
+<p><img class="invertable" src="v1/watchers.webp" alt="一幅画：《相望的少年人》"></p>
 
 <style>
 article.typeset>p { text-indent: 0; padding: 0 2rem }

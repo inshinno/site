@@ -60,9 +60,9 @@ const config = (_env, argv) => {
         assetModuleFilename: '[name][ext][query]',
         pathinfo: false,
       } : {
-        filename: '[contenthash]/[name].bundle.js',
-        chunkFilename: '[contenthash]/[name].js',
-        assetModuleFilename: '[contenthash]/[name][ext][query]',
+        filename: 'v2/[contenthash]/[name].bundle.js',
+        chunkFilename: 'v2/[contenthash]/[name].js',
+        assetModuleFilename: 'v2/[contenthash]/[name][ext][query]',
         pathinfo: true,
       })
     },
@@ -139,7 +139,7 @@ const config = (_env, argv) => {
         // new SubresourceIntegrityPlugin(),
         new MiniCssExtractPlugin({
           filename: (
-            devMode ? '[name].css' : '[contenthash]/[name].css'
+            devMode ? '[name].css' : 'v2/[contenthash]/[name].css'
           ),
           ignoreOrder: false,
         }),

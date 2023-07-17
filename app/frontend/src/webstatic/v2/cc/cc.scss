@@ -17,7 +17,6 @@ body>header {
   padding-inline: var(--page-margin);
   padding-block: 1rem;
   background: var(--paint-shading);
-  vertical-align: middle;
 
   position: relative;
   z-index: 900;
@@ -34,7 +33,6 @@ body>header {
 
       // weak margin in layout.scss = 3.25rem + .25rem + 1rem
       width: 4.5rem - 1rem;
-      vertical-align: middle;
       margin-inline-end: 1rem;
       padding-inline-end: 4.5rem - 1.25rem - calc(2.56rem * $avatar-aspect-ratio);
       color: var(--paint);

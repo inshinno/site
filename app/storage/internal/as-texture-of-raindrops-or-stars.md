@@ -1,7 +1,7 @@
 ---
 title: 像雨点或星星的织体
 description: 不会给我自由，但会给你自由
-titleimage: medieval-botanical-illustration.jpeg
+titleimage: v1/medieval-botanical-illustration.jpeg
 date: 2022-7-4
 tags:
   - 交响曲

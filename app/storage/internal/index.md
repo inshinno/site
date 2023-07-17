@@ -45,7 +45,7 @@ articles:
 
 <script>
   // @license http://www.jclark.com/xml/copying.txt Expat
-  const base = location.origin + location.pathname + 'assets/index';
+  const base = location.origin + location.pathname + 'assets/index/poem';
   const ccConsolePrompt = window['ccConsolePrompt']
   
   console.group(...ccConsolePrompt(
