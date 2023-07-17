@@ -51,6 +51,7 @@
   .menu a {
     cursor: pointer;
     transition: background .2s var(--hover-transition);
+    color: var(--ink);
 
     &:hover {
       background: var(--hover);
