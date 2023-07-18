@@ -249,20 +249,25 @@ body {
           }
         }
 
-        p,
         pre {
           font-size: 1rem;
           line-height: 1.6rem;
           margin-block: (1rem - .3rem) -.3rem;
+          white-space: pre-wrap;
+
+          &,
+          * {
+            font-family: var(--ui-font);
+            font-size: 1rem;
+          }
 
           @media (min-width: 540px) {
             margin-inline-start: 4rem;
           }
         }
 
-        pre {
+        output {
           line-height: .6rem + .42rem;
-          white-space: pre-wrap;
 
           &,
           * {

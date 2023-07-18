@@ -34,6 +34,13 @@ def redirect(path: PurePath, is_dir: bool, request: Request):
     return RedirectResponse(url)
 
 
+def redirect_get(path: PurePath, is_dir: bool, request: Request):
+    resp = redirect(path, is_dir, request)
+    resp.status_code = 303
+
+    return resp
+
+
 class ImageSpool(Spool[
     tuple[Path, int], tempfile.SpooledTemporaryFile[bytes]
 ]):

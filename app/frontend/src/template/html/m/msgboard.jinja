@@ -73,11 +73,11 @@
     </header>
 
     {%- if entry['id_type'] == 234 -%}
-    <pre>{{ entry['content'] }}</pre>
+    <pre><output>{{ entry['content'] }}</output></pre>
 
     {%- else -%}
     {%- for line in entry['content'].split('\n') -%}
-    <p>{{ line }}</p>
+    <pre>{{ line }}</pre>
     {%- endfor -%}
 
     {%- endif -%}
@@ -86,6 +86,12 @@
   <footer>
     {%- if end -%}
     {{- dgettext('m', 'The end') -}}
+
+    {%- else -%}
+    {%- set dummy_query = query or {} -%}
+    {%- set _dummy = dummy_query.update({ 'p': p + 1 }) -%}
+    <a href="?{{ dummy_query | urlencode | replace('/', '%2F') }}">{{- dgettext('a', 'next page') -}}</a>
+
     {%- endif -%}
   </footer>
   {%- endif -%}
@@ -93,6 +99,8 @@
 
 <section id="templates">
   <data id="p" value="{{ p + 1 }}"></data>
+  <data id="last-title" value="{{ title }}"></data>
+  <template id="footer-next">{{ dgettext('a', 'next page') }}</template>
   <template id="footer-loading">{{ dgettext('m', 'Loading') }}</template>
   <template id="footer-end">{{ dgettext('m', 'The end') }}</template>
 </section>

@@ -8,8 +8,7 @@ import babel.dates
 import yaml
 from catalog.cache import Cache, Spool
 from catalog.dispatch import DispatchRecord
-from handler.helper import lang_nodash
-from handler.response import error, redirect
+from handler.response import error, redirect, redirect_get
 from handler.template import dngettext, json, template
 from starlette.requests import Request
 
@@ -85,7 +84,7 @@ async def handle_put_message(d: DispatchRecord):
 
     name = form.get('name').strip()
     id_val = form.get('id').strip()
-    id_type = form.get('idType')
+    id_type = form.get('idType') or '0'
     content = form.get('content') # keep the content as is, don't strip (msgboard.ts)
 
     for n in [form, name, id_val, id_type, content]:
@@ -114,18 +113,10 @@ async def handle_put_message(d: DispatchRecord):
     with target_file.open('w') as f:
         yaml.safe_dump_all(prev_messages, f)
 
-    return json({ 'msg': 'ok' })
+    return None
 
 
-def handle_get_message(d: DispatchRecord):
-    as_json = False
-
-    if 'format' in d.query:
-        if d.query['format'] == 'json':
-            as_json = True
-        else:
-            return error(400) # not implemented
-
+def handle_get_message(d: DispatchRecord, as_json: bool):
     p = 0
     try:
         p = int(d.query.get('p', 0))
@@ -184,6 +175,7 @@ def handle_get_message(d: DispatchRecord):
         messages=messages,
         end=end,
         show_form=show_form,
+        query=d.query,
 
         title=title,
         branch=d.branch,
@@ -198,10 +190,22 @@ async def handle_messages(d: DispatchRecord):
     if not d.is_dir_request:
         return redirect(d.layer_path, True, d.request)
 
-    if 'action' in d.query:
-        if d.query['action'] == 'put':
-            return await handle_put_message(d)
+    as_json = False
+
+    if 'format' in d.query:
+        if d.query['format'] == 'json':
+            as_json = True
         else:
             return error(400) # not implemented
 
-    return handle_get_message(d)
+    if d.request.method.lower() == 'post':
+        ans = await handle_put_message(d)
+        if as_json and ans is None:
+            ans = json({ 'msg': 'ok' })
+        if ans is not None:
+            return ans
+        else:
+            # turn post into get
+            return redirect_get(d.layer_path, True, d.request)
+
+    return handle_get_message(d, as_json)

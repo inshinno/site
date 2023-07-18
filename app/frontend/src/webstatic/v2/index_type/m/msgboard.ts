@@ -13,6 +13,7 @@ let saveToggle: HTMLInputElement
 
 let footer: HTMLElement
 let pField: HTMLDataElement
+let lastTitleField: HTMLDataElement
 
 let lang: string
 
@@ -40,6 +41,7 @@ const setElementVariables = () => {
 
     footer = document.querySelector('#messages>footer')
     pField = document.querySelector('#templates #p')
+    lastTitleField = document.querySelector('#templates #last-title')
 }
 
 const getCookie = (name: string) => decodeURIComponent(
@@ -211,6 +213,7 @@ const setPageNum = (n: number) => {
 }
 
 const loadMessages = () => {
+    const nextText = document.querySelector('#templates #footer-next').innerHTML
     const loadingText = document.querySelector('#templates #footer-loading').innerHTML
     const endingText = document.querySelector('#templates #footer-end').innerHTML
 
@@ -234,24 +237,45 @@ const loadMessages = () => {
     fetch(`./?${query}`).then(r => r.json())
         .then(result => {
             setPageNum(result.p + 1)
-            document.title = result.title
+            document.title = document.title.replace(lastTitleField.value, result.title)
+            lastTitleField.value = result.title
 
+            // from msgboard.jinja
             for (const e of result.messages) {
-                footer.insertAdjacentHTML('beforebegin',
-                    '<section>' +
-                    '<header>' +
-                    '<img width="48" height="48" alt="( ´･･)ﾉ" ' +
-                    `src="${encodeURI(avatarURL(e['id'], e['id_type']))}">` +
-                    `<div>${e['name']}&ensp;` +
-                    `<time>${new Date(e['timestamp']).toLocaleString(lang)}</time></div>` +
-                    '</header>' +
-                    (
-                        e['id_type'] == 234
-                            ? `<pre>${e['content']}</pre>`
-                            : e['content'].split('\n').map(line => `<p>${line}</p>`).join('')
-                    ) +
-                    '</section>'
-                )
+                const section = document.createElement('section')
+                const header = document.createElement('header')
+
+                const img = document.createElement('img')
+                img.width = img.height = 48
+                img.alt = '( ´･･)ﾉ'
+                img.src = encodeURI(avatarURL(e['id'], e['id_type']))
+                header.appendChild(img)
+
+                const div = document.createElement('div')
+                div.append(e['name'])
+                div.innerHTML += '&ensp;'
+
+                const time = document.createElement('time')
+                time.innerText = new Date(e['timestamp']).toLocaleString(lang)
+                div.appendChild(time)
+                header.appendChild(div)
+                section.appendChild(header)
+
+                if (e['id_type'] == 234) {
+                    const pre = document.createElement('pre')
+                    const output = document.createElement('output')
+                    output.innerText = e['content']
+                    pre.appendChild(output)
+                    section.appendChild(pre)
+                } else {
+                    for (const line of e['content'].split('\n')) {
+                        const pre = document.createElement('pre')
+                        pre.innerText = line
+                        section.appendChild(pre)
+                    }
+                }
+
+                footer.insertAdjacentElement('beforebegin', section)
             }
 
             formatAnsi()
@@ -259,7 +283,10 @@ const loadMessages = () => {
             if (result.end) {
                 footer.innerText = endingText
             } else {
-                footer.innerText = ''
+                const nextQuery = new URLSearchParams(window.location.search)
+                nextQuery.set('p', getPageNum().toString())
+
+                footer.innerHTML = `<a href="?${nextQuery.toString()}">${nextText}</a>`
                 checkViewportAndLoad()
             }
         })
@@ -296,10 +323,11 @@ const formatInitialMessages = () => {
 }
 
 const checkViewportAndLoad = () => {
-    if (footer && !footer.innerText && (
-        window.innerHeight * 1.2 + window.scrollY
-        > document.body.scrollHeight
-    )) {
+    if (footer &&
+        footer.children[0]?.tagName.toLowerCase() === 'a' && (
+            window.innerHeight * 1.2 + window.scrollY
+            > document.body.scrollHeight
+        )) {
         loadMessages()
     }
 }
@@ -329,7 +357,7 @@ const messageSubmit = () => {
     form.append('idType', idTypeSelect.value)
     form.append('content', msgField.value)
 
-    fetch('./?action=put', { method: 'POST', body: form }).then(r => {
+    fetch('.', { method: 'POST', body: form }).then(r => {
         if (r.ok) {
             setFormMessage('')
             resetListMessages()
