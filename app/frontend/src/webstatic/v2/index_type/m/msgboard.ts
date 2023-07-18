@@ -248,7 +248,7 @@ const loadMessages = () => {
                     (
                         e['id_type'] == 234
                             ? `<pre>${e['content']}</pre>`
-                            : e['content'].split('\n').map(line => `<p>${line}</p>`)
+                            : e['content'].split('\n').map(line => `<p>${line}</p>`).join('')
                     ) +
                     '</section>'
                 )
