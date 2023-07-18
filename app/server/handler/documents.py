@@ -42,7 +42,7 @@ def handle_documents(d: DispatchRecord):
     is_dir = real_dirfile.is_dir()
 
     if is_dir != d.is_dir_request:
-        return redirect(d.layer_path / d.rest_dirfile, is_dir, d.query)
+        return redirect(d.layer_path / d.rest_dirfile, is_dir, d.request)
 
     if is_dir:
         real_dirfile = real_dirfile / 'index.htm'
