@@ -1,0 +1,47 @@
+section#toc {
+
+  a,
+  label {
+    // as in calcture.scss
+
+    &,
+    * {
+      font-family: var(--text-font);
+      font-size: .875rem;
+    }
+
+    * {
+      display: contents;
+    }
+
+    // ----------------------------------------------------------------
+
+    small {
+      font-size: .825em;
+    }
+
+    samp,
+    code,
+    kbd,
+    pre {
+      font-size: .825em;
+
+      &,
+      * {
+        font-family: var(--monospace-font);
+        hyphens: none;
+      }
+    }
+
+    em,
+    strong {
+      font-weight: normal;
+      &,
+      * {
+        font-family: var(--text-emphasis-font);
+        font-style: italic;
+      }
+    }
+
+  }
+}

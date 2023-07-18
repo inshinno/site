@@ -32,7 +32,7 @@ const initScrollListener = () => {
         const id = /#(.*)$/.exec((a as HTMLAnchorElement).href)?.[1]
         if (id == null) return []
 
-        const h = document.getElementById(decodeURIComponent(id))
+        const h = document.getElementById(id)
         if (h == null) return []
 
         return [[a, h]]

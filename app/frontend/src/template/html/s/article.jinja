@@ -38,8 +38,9 @@
     <li><a href="#">{{ dgettext('a', '(top of page)') }}</a></li>
     {%- for entry in toc -%}
     {%- set id_attr = entry[0] -%}
-    {%- set text = entry[1] -%}
-    <li><a href="#{{ id_attr }}">{{ text }}</a></li>
+    {%- set header = entry[1] -%}
+    {# (header already encoded in toc.py) #}
+    <li><a href="#{{ id_attr }}">{{ header | safe }}</a></li>
     {%- endfor -%}
   </ul>
 </section>

@@ -310,6 +310,7 @@ article.typeset {
 
   .math {
     font-size: .825rem;
+
     &.block {
       font-size: .75rem;
     }
@@ -494,6 +495,29 @@ article.typeset {
     color: inherit;
   }
 
+  em,
+  strong {
+    font-weight: normal;
+    background: linear-gradient(to top, var(--press) .25rem, transparent .25rem);
+
+    &,
+    * {
+      font-family: var(--text-emphasis-font);
+      font-style: italic;
+    }
+  }
+
+  strong {
+    color: var(--ink-highlight);
+  }
+
+  em strong,
+  strong em {
+    font-weight: bold;
+  }
+
+  // ----------------------------------------------------------------
+
   pre {
     padding: 0;
     background: none;
@@ -567,27 +591,6 @@ article.typeset {
       background: no-repeat center linear-gradient(var(--paint-washy) 0 100%);
       background-size: calc(100% - .25rem);
     }
-  }
-
-  em,
-  strong {
-    font-weight: normal;
-    background: linear-gradient(to top, var(--press) .25rem, transparent .25rem);
-
-    &,
-    * {
-      font-family: var(--text-emphasis-font);
-      font-style: italic;
-    }
-  }
-
-  strong {
-    color: var(--ink-highlight);
-  }
-
-  em strong,
-  strong em {
-    font-weight: bold;
   }
 
   >img,

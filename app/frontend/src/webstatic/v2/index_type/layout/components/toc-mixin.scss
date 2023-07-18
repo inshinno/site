@@ -38,15 +38,7 @@
       width: 100%;
     }
 
-    a,
-    label {
-      font-family: var(--text-font);
-
-      &,
-      * {
-        font-size: .875rem;
-      }
-    }
+    // a, label: defined in calcture/toc.scss
 
     a[href$="#"] {
       color: var(--ink-shading);

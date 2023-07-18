@@ -129,7 +129,7 @@ def handle_get_message(d: DispatchRecord, as_json: bool):
 
     if d.query.get('234bot') == 'yes':
         id_type = unquote(str(d.request.cookies.get('idType')))
-        id_val = quote(unquote(str(d.request.cookies.get('id'))))
+        id_val = quote(unquote(str(d.request.cookies.get('id'))), safe='')
         real_message_dir = 'for-%s-%s' % (id_type, id_val)
         show_form = False
     
