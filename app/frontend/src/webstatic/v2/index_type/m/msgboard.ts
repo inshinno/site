@@ -319,7 +319,8 @@ window.addEventListener('DOMContentLoaded', () => {
 const messageSubmit = () => {
     if (!formValid()) return false
 
-    setFormMessage(msgField.value.trim())
+    // keep the content as is, don't trim
+    // setFormMessage(msgField.value.trim())
     if (!msgField.reportValidity()) return false
 
     const form = new FormData()

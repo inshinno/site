@@ -86,7 +86,7 @@ async def handle_put_message(d: DispatchRecord):
     name = form.get('name').strip()
     id_val = form.get('id').strip()
     id_type = form.get('idType')
-    content = form.get('content').strip()
+    content = form.get('content') # keep the content as is, don't strip (msgboard.ts)
 
     for n in [form, name, id_val, id_type, content]:
         if not n:
