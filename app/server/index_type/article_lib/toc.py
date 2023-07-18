@@ -23,7 +23,7 @@ def toc(html: str):
     min_level = min(*[int(header.name[1]) for header in headers])
 
     for header in headers:
-        spaces = '  ' * (int(header.name[1]) - min_level) * 2
+        spaces = '&ensp;' * (int(header.name[1]) - min_level) * 2
         text = spaces + header.get_text()
         
         id_attr = re.sub('\\s+', '-', text)
