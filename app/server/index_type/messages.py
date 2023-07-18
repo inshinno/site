@@ -83,10 +83,10 @@ async def handle_put_message(d: DispatchRecord):
     request: Request = d.request
     form = await request.form()
 
-    name = form.get('name')
-    id_val = form.get('id')
+    name = form.get('name').strip()
+    id_val = form.get('id').strip()
     id_type = form.get('idType')
-    content = form.get('content')
+    content = form.get('content').strip()
 
     for n in [form, name, id_val, id_type, content]:
         if not n:

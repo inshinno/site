@@ -52,7 +52,7 @@ const getCookie = (name: string) => decodeURIComponent(
 const avatarURL = (id: string, idType: number) => {
     switch (idType) {
         case 0:
-            return `https://gravatar.loli.net/avatar/${md5(id.trim().toLowerCase())}`
+            return `https://gravatar.loli.net/avatar/${md5(id.toLowerCase())}`
         case 1:
             return `https://q1.qlogo.cn/g?b=qq&nk=${id}&s=640`
         case 2:
@@ -65,7 +65,7 @@ const avatarURL = (id: string, idType: number) => {
 const updateFieldAvatar = () => {
     if (idField.checkValidity()) {
         const url = avatarURL(
-            idField.value, parseInt(idTypeSelect.value)
+            idField.value.trim(), parseInt(idTypeSelect.value)
         )
         if (url) {
             fieldAvatar.src = url
@@ -93,9 +93,14 @@ const formatAnsi = async () => {
     }
 }
 
-const formValid = () => (
-    idField.reportValidity() && nameField.reportValidity()
-)
+const formValid = () => {
+    for (const e of [nameField, idField]) {
+        e.value = e.value.trim()
+        if (!e.reportValidity()) return false
+    }
+
+    return true
+}
 
 function updateIdSaves() {
     const entries = [
@@ -159,8 +164,8 @@ const messageKeyUp = (e?: KeyboardEvent) => {
     }
 }
 
-const resetMessageField = () => {
-    msgField.value = ''
+const setFormMessage = (message: string) => {
+    msgField.value = message
     messageKeyUp()
 }
 
@@ -191,7 +196,7 @@ const initForm = () => {
     addFormListeners()
 
     idTypeChange()
-    resetMessageField()
+    setFormMessage('')
 
     idTypeSelect.disabled = false
     saveToggle.disabled = false
@@ -260,7 +265,7 @@ const loadMessages = () => {
         })
 }
 
-const resetMessages = () => {
+const resetListMessages = () => {
     document.querySelectorAll('#messages>section').forEach(s => s.remove())
     setPageNum(0)
     loadMessages()
@@ -312,7 +317,10 @@ window.addEventListener('DOMContentLoaded', () => {
 })
 
 const messageSubmit = () => {
-    if (!formValid() && msgField.reportValidity()) return false
+    if (!formValid()) return false
+
+    setFormMessage(msgField.value.trim())
+    if (!msgField.reportValidity()) return false
 
     const form = new FormData()
     form.append('name', nameField.value)
@@ -322,8 +330,8 @@ const messageSubmit = () => {
 
     fetch('./?action=put', { method: 'POST', body: form }).then(r => {
         if (r.ok) {
-            resetMessageField()
-            resetMessages()
+            setFormMessage('')
+            resetListMessages()
         }
     })
 
