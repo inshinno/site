@@ -140,7 +140,8 @@ article.typeset {
     }
   }
 
-  :is(#{$h1234}):hover .header-anchor {
+  :is(#{$h1234}):hover .header-anchor,
+  .header-anchor:focus-visible {
     opacity: 1;
   }
 
