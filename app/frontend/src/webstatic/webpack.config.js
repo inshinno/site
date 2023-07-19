@@ -6,7 +6,7 @@ const CssMinimizerPlugin = require('css-minimizer-webpack-plugin')
 const HtmlWebpackPlugin = require('html-webpack-plugin')
 const MiniCssExtractPlugin = require('mini-css-extract-plugin')
 const RemoveEmptyScriptsPlugin = require('webpack-remove-empty-scripts')
-const TerserPlugin = require('terser-webpack-plugin')
+const HtmlMinimizerPlugin = require('html-minimizer-webpack-plugin')
 // const { SubresourceIntegrityPlugin } = require('webpack-subresource-integrity')
 
 const { resolve } = require('node:path')
@@ -72,7 +72,8 @@ const config = (_env, argv) => {
         template: '../template/html/cc.jinja',
         filename: '../../serve/html/cc.jinja',
         scriptLoading: 'blocking',
-        inject: false
+        inject: false, // defined in the template
+        minify: false  // handled by HtmlMinimizerPlugin
       }),
       new CopyPlugin({
         patterns: [{
@@ -80,59 +81,40 @@ const config = (_env, argv) => {
           to: '../../serve/html/layer.jinja'
         }],
       }),
-      new HtmlWebpackPlugin({
-        chunks: ['article_list'],
-        template: '../template/html/s/listview.jinja',
-        filename: '../../serve/html/s/listview.jinja',
-        inject: false
-      }),
-      new HtmlWebpackPlugin({
-        chunks: ['article'],
-        template: '../template/html/s/article.jinja',
-        filename: '../../serve/html/s/article.jinja',
-        inject: false
-      }),
-      new HtmlWebpackPlugin({
-        chunks: ['about'],
-        template: '../template/html/s/layerindex.jinja',
-        filename: '../../serve/html/s/layerindex.jinja',
-        inject: false
-      }),
-      new HtmlWebpackPlugin({
-        chunks: ['album'],
-        template: '../template/html/s/album.jinja',
-        filename: '../../serve/html/s/album.jinja',
-        inject: false
-      }),
-      new HtmlWebpackPlugin({
-        chunks: ['files'],
-        template: '../template/html/c/fileview.jinja',
-        filename: '../../serve/html/c/fileview.jinja',
-        inject: false
-      }),
-      new HtmlWebpackPlugin({
-        chunks: ['messages'],
-        template: '../template/html/m/msgboard.jinja',
-        filename: '../../serve/html/m/msgboard.jinja',
-        inject: false
-      }),
+
+      ...(
+        Object.entries(
+          {
+            's/listview.jinja': ['article_list'],
+            's/article.jinja': ['article'],
+            's/layerindex.jinja': ['about'],
+            's/album.jinja': ['album'],
+            'c/fileview.jinja': ['files'],
+            'm/msgboard.jinja': ['messages'],
+            'etc/noindex/err.jinja': ['err']
+          }
+        ).map(([path, chunks]) => (
+          new HtmlWebpackPlugin({
+            chunks,
+            template: `../template/html/${path}`,
+            filename: `../../serve/html/${path}`,
+            inject: false,
+            minify: false
+          })
+        ))
+      ),
+
       new CopyPlugin({
         patterns: [
           {
-            from: '../template/html/c/doc/retro.jinja',
-            to: '../../serve/html/c/doc/retro.jinja'
+            from: '../template/html/c/doc/retro-raw.jinja',
+            to: '../../serve/html/c/doc/retro-raw.jinja'
           },
           {
-            from: '../template/html/c/doc/mdretro.jinja',
-            to: '../../serve/html/c/doc/mdretro.jinja'
+            from: '../template/html/c/doc/mdretro-raw.jinja',
+            to: '../../serve/html/c/doc/mdretro-raw.jinja'
           }
         ],
-      }),
-      new HtmlWebpackPlugin({
-        chunks: ['err'],
-        template: '../template/html/etc/noindex/err.jinja',
-        filename: '../../serve/html/etc/noindex/err.jinja',
-        inject: false
       }),
 
       ...(devMode ? [] : [
@@ -187,7 +169,9 @@ const config = (_env, argv) => {
         new CssMinimizerPlugin({
           minify: CssMinimizerPlugin.cssoMinify
         }),
-        new TerserPlugin()
+        new HtmlMinimizerPlugin({
+          test: /(?<!-raw)(?:\.jinja|\.html)/i,
+        }),
       ],
       removeEmptyChunks: true
     }),

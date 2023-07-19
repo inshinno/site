@@ -63,7 +63,7 @@ def handle_documents(d: DispatchRecord):
             html = file.read()
         html = whatever_parser.render(html)
         html = _template(
-            'c/doc/mdretro.jinja',
+            'c/doc/mdretro-raw.jinja',
             title=real_dirfile.stem,
             article=html
         )
@@ -119,7 +119,7 @@ def handle_documents(d: DispatchRecord):
     mtime = formatdate(real_dirfile.stat().st_mtime, localtime=True)
 
     final_html = _template(
-        'c/doc/retro.jinja',
+        'c/doc/retro-raw.jinja',
         layer_path=layer_path,
         head=head or '',
         body=body or '',
