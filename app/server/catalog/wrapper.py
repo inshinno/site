@@ -1,3 +1,5 @@
+keep_wrapper_keys = ['sublayers']
+
 class DictWrapper(dict):
     def __init__(self, dict1: dict, dict2: dict):
         self.dict1 = dict1
@@ -13,13 +15,19 @@ class DictWrapper(dict):
 
         if key in self.dict1:
             if isinstance(self.dict1[key], dict):
-                return self.dict1[key] | { '_parent': 0 }
+                if key in keep_wrapper_keys:
+                    return DictWrapper(self.dict1[key], {})
+                else:
+                    return self.dict1[key] | { '_parent': 0 }
             
             return self.dict1[key]
         
         else:
             if isinstance(self.dict2[key], dict):
-                return self.dict2[key] | { '_parent': 1 }
+                if key in keep_wrapper_keys:
+                    return DictWrapper({}, self.dict2[key])
+                else:
+                    return self.dict2[key] | { '_parent': 1 }
             
             return self.dict2[key]
 

@@ -38,8 +38,8 @@ PGP 公钥：[`519D1D05EAB2F192`](https://keys.openpgp.org/search?q=4E19A12BFF8A
   @media(min-width:769px) {
     #reimu-sticker {
       float: right;
-      margin-inline: 4rem -1.6rem;
-      margin-block: 0 1rem;
+      margin-inline-end: -1.6rem;
+      margin-bottom: 1rem;
     }
   }
 
