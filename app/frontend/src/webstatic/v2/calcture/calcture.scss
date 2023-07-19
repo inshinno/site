@@ -294,10 +294,9 @@ article.typeset {
           content: '✘';
           color: var(--paint-matching-1);
           display: inline-block;
-          width: 1rem;
-          margin-inline: -2rem 1rem;
-          text-align: center;
-          font-size: 1rem;
+          width: 1em;
+          margin-inline-start: calc(-1rem - 1em);
+          text-align: end;
         }
 
         &[checked]::before {
