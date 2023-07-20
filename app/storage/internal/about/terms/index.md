@@ -9,14 +9,16 @@ date: 2021-1-27
 
 本站的原创内容，除非另有特别说明，否则均遵循以下版权许可：
 
-- 所有文字或媒体内容（包括文章，图片，视频，音频等），均采用[知识共享 署名-相同方式共享 4.0 国际许可协议](https://creativecommons.org/licenses/by-sa/4.0/deed.zh)（CC BY-SA 4.0）进行授权。在遵守该协议的前提下，您可以自由地复制、传播、展示、演绎或修改本站的内容，但必须保留原作者的署名，并以相同的许可协议分享衍生作品。  
-![CC BY-SA 4.0 标志](https://licensebuttons.net/l/by-sa/4.0/80x15.png)
+- ![CC BY-SA 4.0 标志](https://licensebuttons.net/l/by-sa/4.0/80x15.png)  
+所有文字或媒体内容（包括文章、图片、视频、音频等），均按照[知识共享 署名-相同方式共享 4.0 国际许可协议](https://creativecommons.org/licenses/by-sa/4.0/deed.zh)（CC BY-SA 4.0）授权。  
+在遵守该协议的前提下，您可以自由地复制、传播、展示、演绎或修改本站的内容，但必须保留原作者的署名，并以相同的许可协议分享衍生作品。
 
-- 所有展示的代码示例，均采用 [MIT 许可证](https://opensource.org/licenses/MIT)进行授权。在遵守该许可证的前提下，您可以自由地复制、分发、修改或商用本站的源码，但必须保留原作者的版权声明和许可声明。  
-![MIT 许可证标志](https://img.shields.io/badge/license-MIT-yellow)
+- ![MIT 许可证标志](https://img.shields.io/badge/license-MIT-yellow)  
+所有展示的代码示例，均按照 [MIT 许可证](https://opensource.org/licenses/MIT)授权。  
+在遵守该许可证的前提下，您可以自由地复制、分发、修改或商用本站的源码，但必须保留原作者的版权声明和许可声明。
 
-- 本站的前端代码（包括 JavaScript 脚本、CSS 文件等）和服务器端程序（包括脚本、资源文件等），同样采用 [MIT 许可证](https://opensource.org/licenses/MIT)进行授权。  
-![MIT 许可证标志](https://img.shields.io/badge/license-MIT-yellow)
+- ![MIT 许可证标志](https://img.shields.io/badge/license-MIT-yellow)  
+本站的前端代码（包括 JavaScript 脚本、CSS 文件等）和服务器端程序（包括脚本、资源文件等），同样按照 [MIT 许可证](https://opensource.org/licenses/MIT)授权。
 
 本站的转载内容，均遵循其来源网站或作者的版权许可，版权归属于其原始作者或来源方。本站转载内容仅出于传递更多信息之目的，并不意味着本站赞同其观点或证实其内容的真实性。本站对转载内容不承担任何责任，也不对其真实性、准确性、合法性或完整性提供任何保证。如有侵犯您的合法权益，请及时联系本站，本站将在核实后尽快删除相关内容。
 
