@@ -27,7 +27,7 @@ const initScrollListener = () => {
 
   const h = (
     Array
-      .from(document.querySelectorAll('main>#toc a:not([href='#'])'))
+      .from(document.querySelectorAll('main>#toc a:not([href="#"])'))
       .flatMap(a => {
         const id = /#(.*)$/.exec((a as HTMLAnchorElement).href)?.[1]
         if (id == null) return []
@@ -178,8 +178,6 @@ const bubbleWindow = (separateNode: Node, followingNodesNum: number = 0) => {
     throw new ReferenceError('bubbling a node out of current document')
   }
 
-  let htmlNode = document.documentElement.cloneNode(false) as HTMLElement
-
   const newWindow = window.open(
     'about:blank', '_blank',
     'popup,left=50,top=50,width=640,height=400'
@@ -188,21 +186,23 @@ const bubbleWindow = (separateNode: Node, followingNodesNum: number = 0) => {
   const afterWindowOpened = requestIdleCallback || requestAnimationFrame
 
   afterWindowOpened(() => {
-    newWindow.document.write(htmlNode.outerHTML)
-    htmlNode = newWindow.document.documentElement
+    const newDocument = newWindow.document
+    const pureHtmlNode = document.documentElement.cloneNode(false) as HTMLElement
+    newDocument.write(pureHtmlNode.outerHTML)
 
-    const headNode = document.head.cloneNode(true)
-    htmlNode.removeChild(newWindow.document.head)
-    htmlNode.appendChild(headNode)
+    const newHtmlNode = newDocument.documentElement
 
-    const bodyNode = document.body.cloneNode(false)
+    const newHeadNode = newDocument.importNode(document.head, true)
+    newHtmlNode.removeChild(newDocument.head)
+    newHtmlNode.appendChild(newHeadNode)
+
     const newSeparateNode = separateNode.cloneNode(true)
 
     let currentOldNode = separateNode
-    let upmostNewNode = newSeparateNode
+    let upmostNewNode = newSeparateNode // will be the body node finally
     while (currentOldNode != document.body) {
       const parentOldNode = currentOldNode.parentNode
-      const parentNewNode = parentOldNode.cloneNode(false)
+      const parentNewNode = newDocument.importNode(parentOldNode, false)
       parentNewNode.appendChild(upmostNewNode)
       currentOldNode = parentOldNode
       upmostNewNode = parentNewNode
@@ -212,13 +212,12 @@ const bubbleWindow = (separateNode: Node, followingNodesNum: number = 0) => {
     for (let i = 0; i < followingNodesNum; i++) {
       currentOldNode = currentOldNode.nextSibling
       if (currentOldNode == null) break
-      const currentNewElement = currentOldNode.cloneNode(true)
+      const currentNewElement = newDocument.importNode(currentOldNode, true)
       newSeparateNode.parentElement.appendChild(currentNewElement)
     }
 
-    bodyNode.appendChild(upmostNewNode)
-    htmlNode.removeChild(newWindow.document.body)
-    htmlNode.appendChild(bodyNode)
+    newHtmlNode.removeChild(newDocument.body)
+    newHtmlNode.appendChild(upmostNewNode)
   })
 }
 
