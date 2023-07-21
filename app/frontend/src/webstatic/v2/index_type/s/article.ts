@@ -183,7 +183,7 @@ const bubbleWindow = (separateNode: Node, followingNodesNum: number = 0) => {
     'popup,left=50,top=50,width=640,height=400'
   )
 
-  const afterWindowOpened = requestIdleCallback || requestAnimationFrame
+  const afterWindowOpened = window.requestIdleCallback || window.requestAnimationFrame
 
   afterWindowOpened(() => {
     const newDocument = newWindow.document
