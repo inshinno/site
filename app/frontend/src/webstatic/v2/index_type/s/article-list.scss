@@ -65,7 +65,7 @@ body>main>#articles {
       box-shadow: var(--box-shadow);
       padding: 0;
       display: grid;
-      grid-template-columns: 3.5rem auto;
+      grid-template-columns: 3.25rem auto;
       overflow: hidden;
 
       &:hover {
@@ -82,7 +82,6 @@ body>main>#articles {
 
       >aside:nth-child(1) {
         position: relative;
-        border-inline-end: .25rem solid var(--paper);
         overflow: hidden;
 
         &:empty {
@@ -102,6 +101,7 @@ body>main>#articles {
 
       >aside:nth-child(2) {
         text-align: start;
+        border-inline-start: .25rem solid var(--paper);
         padding-inline: 1rem 1.6rem;
         padding-block: (1.6rem - 1.08rem * .3) (1.5rem - .75rem * .3);
         color: var(--ink-shading);
