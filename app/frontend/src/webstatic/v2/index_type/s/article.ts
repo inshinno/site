@@ -222,6 +222,8 @@ const bubbleWindow = (separateNode: Node, followingNodesNum: number = 0) => {
     newHtmlNode.removeChild(newDocument.body)
     newHtmlNode.appendChild(upmostNewNode)
   })
+
+  return newWindow
 }
 
 window['bubbleWindow'] = bubbleWindow
