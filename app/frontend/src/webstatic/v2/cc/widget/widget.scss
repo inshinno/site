@@ -1,6 +1,7 @@
 @mixin cc-widgets {
   :focus-visible {
-    outline: .25rem dotted var(--link-shading);
+    outline: .16rem solid var(--link-shading);
+    outline-offset: -.06rem;
   }
 
   a {
