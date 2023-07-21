@@ -182,6 +182,9 @@ const bubbleWindow = (separateNode: Node, followingNodesNum: number = 0) => {
     'about:blank', '_blank',
     'popup,left=50,top=50,width=640,height=400'
   )
+  if (newWindow == null) {
+    throw new Error('failed to open a new window for bubbling')
+  }
 
   const afterWindowOpened = window.requestIdleCallback || window.requestAnimationFrame
 
@@ -196,7 +199,7 @@ const bubbleWindow = (separateNode: Node, followingNodesNum: number = 0) => {
     newHtmlNode.removeChild(newDocument.head)
     newHtmlNode.appendChild(newHeadNode)
 
-    const newSeparateNode = separateNode.cloneNode(true)
+    const newSeparateNode = newDocument.importNode(separateNode, true)
 
     let currentOldNode = separateNode
     let upmostNewNode = newSeparateNode // will be the body node finally
