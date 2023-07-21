@@ -1,8 +1,6 @@
 @mixin cc-widgets {
   :focus-visible {
-    outline-style: auto;
-
-    // The browser wizard decides the fate of these declarations.
+    outline-style: solid;
     outline-color: var(--link-shading);
     outline-offset: -.0625rem;
     outline-width: .16rem;
