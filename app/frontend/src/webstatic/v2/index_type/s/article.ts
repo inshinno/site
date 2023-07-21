@@ -16,7 +16,7 @@ const putHeaderAnchors = () => {
   for (const header of Array.from(headers)) {
     header.insertAdjacentHTML(
       'afterbegin',
-      `<a class="header-anchor" href="#${header.id}"># </a>`
+      `<a class='header-anchor' href='#${header.id}'># </a>`
     )
   }
 }
@@ -27,7 +27,7 @@ const initScrollListener = () => {
 
   const h = (
     Array
-      .from(document.querySelectorAll('main>#toc a:not([href="#"])'))
+      .from(document.querySelectorAll('main>#toc a:not([href='#'])'))
       .flatMap(a => {
         const id = /#(.*)$/.exec((a as HTMLAnchorElement).href)?.[1]
         if (id == null) return []
@@ -136,11 +136,11 @@ const prepIOs = () => {
 
   for (const n in ioNames) {
     document
-      .querySelectorAll(`.cci[data-ccio="${n}"][data-cci="0"]`)
+      .querySelectorAll(`.cci[data-ccio='${n}'][data-cci='0']`)
       .forEach(el => el.classList.add('show'))
 
     document
-      .querySelectorAll(`.cco[data-ccio="${n}"][data-cci="0"]`)
+      .querySelectorAll(`.cco[data-ccio='${n}'][data-cci='0']`)
       .forEach(el => el.classList.add('show', 'unmask'))
   }
 }
@@ -173,6 +173,57 @@ const prepIOs = () => {
 //   }
 // }
 
+const bubbleWindow = (separateNode: Node, followingNodesNum: number = 0) => {
+  if (!document.contains(separateNode)) {
+    throw new ReferenceError('bubbling a node out of current document')
+  }
+
+  let htmlNode = document.documentElement.cloneNode(false) as HTMLElement
+
+  const newWindow = window.open(
+    'about:blank', '_blank',
+    'popup,left=50,top=50,width=640,height=400'
+  )
+
+  const afterWindowOpened = requestIdleCallback || requestAnimationFrame
+
+  afterWindowOpened(() => {
+    newWindow.document.write(htmlNode.outerHTML)
+    htmlNode = newWindow.document.documentElement
+
+    const headNode = document.head.cloneNode(true)
+    htmlNode.removeChild(newWindow.document.head)
+    htmlNode.appendChild(headNode)
+
+    const bodyNode = document.body.cloneNode(false)
+    const newSeparateNode = separateNode.cloneNode(true)
+
+    let currentOldNode = separateNode
+    let upmostNewNode = newSeparateNode
+    while (currentOldNode != document.body) {
+      const parentOldNode = currentOldNode.parentNode
+      const parentNewNode = parentOldNode.cloneNode(false)
+      parentNewNode.appendChild(upmostNewNode)
+      currentOldNode = parentOldNode
+      upmostNewNode = parentNewNode
+    }
+
+    currentOldNode = separateNode
+    for (let i = 0; i < followingNodesNum; i++) {
+      currentOldNode = currentOldNode.nextSibling
+      if (currentOldNode == null) break
+      const currentNewElement = currentOldNode.cloneNode(true)
+      newSeparateNode.parentElement.appendChild(currentNewElement)
+    }
+
+    bodyNode.appendChild(upmostNewNode)
+    htmlNode.removeChild(newWindow.document.body)
+    htmlNode.appendChild(bodyNode)
+  })
+}
+
+window['bubbleWindow'] = bubbleWindow
+
 window.addEventListener('DOMContentLoaded', () => {
   const firstTypeset = document.querySelector('article.typeset') as HTMLElement
   if (firstTypeset == null) return
@@ -181,9 +232,9 @@ window.addEventListener('DOMContentLoaded', () => {
     firstTypeset.dataset.jsProcessed = 'true'
     prepHighlights()
     prepMath()
-  
+
     // chineseCompressPunctuations()
-  
+
     putHeaderAnchors()
     prepIOs()
   }
