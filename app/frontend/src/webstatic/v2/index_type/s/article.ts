@@ -84,6 +84,7 @@ const initScrollListener = () => {
   }
 
   if (h.length >= 0) {
+    check()
     document.addEventListener('scroll', scrollListener)
   }
 }
@@ -176,6 +177,9 @@ const prepIOs = () => {
 const bubbleWindow = (separateNode: Node, followingNodesNum = 0) => {
   const oldDocument = separateNode.ownerDocument
   if (!oldDocument.body.contains(separateNode)) {
+    // WebComponents can only be copied in such a way that how the
+    // original developer's js framework generated the tags, they
+    // have to be generated again in the new window.
     throw new ReferenceError('bubbling a node out of document body')
   }
 
@@ -235,13 +239,12 @@ window.addEventListener('DOMContentLoaded', () => {
 
   if (firstTypeset.dataset.jsProcessed !== 'true') {
     firstTypeset.dataset.jsProcessed = 'true'
-    prepHighlights()
-    prepMath()
 
     // chineseCompressPunctuations()
-
     putHeaderAnchors()
     prepIOs()
+    prepHighlights()
+    prepMath()
   }
 
   initScrollListener()
