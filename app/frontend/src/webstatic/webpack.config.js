@@ -3,10 +3,11 @@
 
 const CopyPlugin = require('copy-webpack-plugin')
 const CssMinimizerPlugin = require('css-minimizer-webpack-plugin')
+const HtmlMinimizerPlugin = require('html-minimizer-webpack-plugin')
 const HtmlWebpackPlugin = require('html-webpack-plugin')
 const MiniCssExtractPlugin = require('mini-css-extract-plugin')
 const RemoveEmptyScriptsPlugin = require('webpack-remove-empty-scripts')
-const HtmlMinimizerPlugin = require('html-minimizer-webpack-plugin')
+const TerserPlugin = require("terser-webpack-plugin")
 // const { SubresourceIntegrityPlugin } = require('webpack-subresource-integrity')
 
 const { resolve } = require('node:path')
@@ -172,6 +173,7 @@ const config = (_env, argv) => {
         new HtmlMinimizerPlugin({
           test: /(?<!-raw)(?:\.jinja|\.html)/i,
         }),
+        new TerserPlugin()
       ],
       removeEmptyChunks: true
     }),
