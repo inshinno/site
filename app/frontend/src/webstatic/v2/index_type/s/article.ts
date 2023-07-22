@@ -200,9 +200,18 @@ const bubbleWindow = (separateNode: Node, followingNodesNum = 0) => {
 
     const newHtmlNode = newDocument.documentElement
 
-    const newHeadNode = newDocument.importNode(oldDocument.head, true)
+    const newHeadNode = newDocument.importNode(oldDocument.head, false)
     newHtmlNode.removeChild(newDocument.head)
     newHtmlNode.appendChild(newHeadNode)
+
+    const oldHeadNodes = oldDocument.head.querySelectorAll(
+      'meta, link[rel="icon"], link[rel="stylesheet"], style'
+    )
+    for (const n of Array.from(oldHeadNodes)) {
+      const ni = newDocument.importNode(n, true)
+      newHeadNode.appendChild(ni)
+    }
+    newDocument.title = 'Page snippet'
 
     const newSeparateNode = newDocument.importNode(separateNode, true)
 
