@@ -173,9 +173,10 @@ const prepIOs = () => {
 //   }
 // }
 
-const bubbleWindow = (separateNode: Node, followingNodesNum: number = 0) => {
-  if (!document.contains(separateNode)) {
-    throw new ReferenceError('bubbling a node out of current document')
+const bubbleWindow = (separateNode: Node, followingNodesNum = 0) => {
+  const oldDocument = separateNode.ownerDocument
+  if (!oldDocument.body.contains(separateNode)) {
+    throw new ReferenceError('bubbling a node out of document body')
   }
 
   const newWindow = window.open(
@@ -190,12 +191,12 @@ const bubbleWindow = (separateNode: Node, followingNodesNum: number = 0) => {
 
   afterWindowOpened(() => {
     const newDocument = newWindow.document
-    const pureHtmlNode = document.documentElement.cloneNode(false) as HTMLElement
+    const pureHtmlNode = oldDocument.documentElement.cloneNode(false) as HTMLElement
     newDocument.write(pureHtmlNode.outerHTML)
 
     const newHtmlNode = newDocument.documentElement
 
-    const newHeadNode = newDocument.importNode(document.head, true)
+    const newHeadNode = newDocument.importNode(oldDocument.head, true)
     newHtmlNode.removeChild(newDocument.head)
     newHtmlNode.appendChild(newHeadNode)
 
@@ -203,7 +204,7 @@ const bubbleWindow = (separateNode: Node, followingNodesNum: number = 0) => {
 
     let currentOldNode = separateNode
     let upmostNewNode = newSeparateNode // will be the body node finally
-    while (currentOldNode != document.body) {
+    while (currentOldNode != oldDocument.body) {
       const parentOldNode = currentOldNode.parentNode
       const parentNewNode = newDocument.importNode(parentOldNode, false)
       parentNewNode.appendChild(upmostNewNode)
