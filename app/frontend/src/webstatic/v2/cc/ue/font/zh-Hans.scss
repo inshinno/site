@@ -23,15 +23,18 @@
 
 @include normal('SongTi',
   (local('FZShuSong-Z01'), local('Songti SC'), local('GB_SS_GB18030'),
-   local('SimSun'), local('STSong'), local('Noto Serif SC')));
+   local('SimSun'), local('STSong'),
+   local('Noto Serif SC'), local('Noto Serif CJK SC'), local('Source Han Sans SC')));
 
 @include normal('KaiTi',
   (local('FZKai-Z03'), local('Kaiti SC'), local('GB_KT_GB18030'),
    local('KaiTi'), local('STKaiti')));
 
+$noto-sans-sc: 'Noto Sans SC', 'Noto Sans CJK SC', 'Source Han Sans SC';
+
 *:lang(zh) {
   --ui-font: 'Inter', 'Inter webfont', 'Helvetica Neue',
-    'Hiragino Sans GB', 'PingFang SC', 'Heiti SC', 'Noto Sans SC',
+    'Hiragino Sans GB', 'PingFang SC', 'Heiti SC', #{$noto-sans-sc},
     'Source Han Sans SC', 'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif;
   --text-font: 'SongTi picks', 'Crimson Text', 'Crimson Text webfont', Cambria, Cochin, Georgia, Times, serif;
   --text-emphasis-font: 'KaiTi picks', 'SongTi picks', 'Crimson Text', 'Crimson Text webfont', Cambria, Cochin, Georgia, Times, serif;

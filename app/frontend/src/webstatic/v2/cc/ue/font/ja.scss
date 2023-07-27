@@ -6,8 +6,11 @@
   $yakuhanmp-font-dir: 'yakuhanjp/dist/fonts',
   $yakuhanmp-weight: (400:'Regular', 700:'Bold'));
 
+$noto-sans-jp: 'Noto Sans JP', 'Noto Sans CJK JP', 'Source Han Sans JP';
+$noto-serif-jp: 'Noto Serif JP', 'Noto Serif CJK JP', 'Source Han Serif JP';
+
 *:lang(ja) {
-  --ui-font: 'YakuHanJP', 'Inter', 'Inter webfont', 'Segoe UI', 'Helvetica Neue', Arial, 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', Meiryo, sans-serif;
-  --text-font: 'YakuHanMP', 'Hiragino Mincho ProN', 'Noto Serif JP', 'Yu Mincho', YuMincho, serif;
+  --ui-font: 'YakuHanJP', 'Inter', 'Inter webfont', 'Segoe UI', 'Helvetica Neue', Arial, 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', #{$noto-sans-jp}, Meiryo, sans-serif;
+  --text-font: 'YakuHanMP', 'Hiragino Mincho ProN', #{$noto-serif-jp}, 'Yu Mincho', YuMincho, serif;
   --text-emphasis-font: var(--text-font);
 }
