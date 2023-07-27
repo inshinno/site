@@ -22,12 +22,12 @@
 }
 
 @include normal('SongTi',
-  (local('FZShuSong-Z01'), local('Songti SC'), local('SimSun'),
-    local('STSong'), local('Noto Serif SC')));
+  (local('FZShuSong-Z01'), local('Songti SC'), local('GB_SS_GB18030'),
+   local('SimSun'), local('STSong'), local('Noto Serif SC')));
 
 @include normal('KaiTi',
-  (local('FZKai-Z03'), local('Kaiti SC'), local('KaiTi'),
-    local('STKaiti')));
+  (local('FZKai-Z03'), local('Kaiti SC'), local('GB_KT_GB18030'),
+   local('KaiTi'), local('STKaiti')));
 
 *:lang(zh) {
   --ui-font: 'Inter', 'Inter webfont', 'Helvetica Neue',
