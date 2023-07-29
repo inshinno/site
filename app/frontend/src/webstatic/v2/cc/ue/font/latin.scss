@@ -1,4 +1,5 @@
 @use '@fontsource/inter/scss/mixins' as Inter;
+@use '@fontsource/crimson-text/scss/mixins' as CrimsonText;
 @use '@fontsource/eb-garamond/scss/mixins' as EBGaramond;
 @use '@fontsource/fira-code/scss/mixins' as FiraCode;
 
@@ -10,8 +11,14 @@
 
 @include EBGaramond.faces($family: 'EB Garamond webfont',
   $weights: (400, 700),
-  $styles: all,
+  $styles: normal,
   $directory: '@fontsource/eb-garamond/files'
+);
+
+@include CrimsonText.faces($family: 'EB Garamond webfont',
+  $weights: (400, 700),
+  $styles: italic, // A trick to make italics look better
+  $directory: '@fontsource/crimson-text/files'
 );
 
 @include FiraCode.faces($family: 'Fira Code webfont',
