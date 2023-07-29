@@ -110,7 +110,7 @@ publiée par <i>Librairie Félix Alcan</i>.
 
 那么，这些就是我需要的了；只要有真正需要的东西就好了，最好做得简单又好用一点。想象这是一张可以点击的纸，自己是在往上面填内容，而不是在抠什么用户界面；在这里摆弄 <span class="redmond2001">按钮</span> 之类的是很无聊而困乏的事情。
 
-所以，随着一些基于 FastAPI 和 Jinja2 的、差不多就是些脚本的后端，以及一些<del>微量用到 Bootstrap </del>（已弃用）的页面，就有了这个网站。数据就通过目录树来放到文件系统里，文章存为 Markdown 文件，元数据则存为 json 文件。
+所以，随着一些基于 <del>FastAPI</del> <ins>Starlette</ins> 和 Jinja2 的、差不多就是些脚本的后端，以及一些<del>微量用到 Bootstrap </del>（已弃用）的页面，就有了这个网站。数据就通过目录树来放到文件系统里，文章存为 Markdown 文件，元数据则存为 <del>json</del> <ins>yaml</ins> 文件。
 
 这个网站的存在，大约就是之前小组项目的一个后续，但是也有一点小小的、额外的、审美的、踏实的快乐在里面。
 
