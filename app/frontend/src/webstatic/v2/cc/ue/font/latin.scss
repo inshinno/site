@@ -1,3 +1,5 @@
+@use "sass:map";
+
 @use '@fontsource/inter/scss/mixins' as Inter;
 @use '@fontsource/crimson-text/scss/mixins' as CrimsonText;
 @use '@fontsource/eb-garamond/scss/mixins' as EBGaramond;
@@ -9,17 +11,35 @@
   $directory: '@fontsource/inter/files'
 );
 
-@include EBGaramond.faces($family: 'EB Garamond webfont',
+@include EBGaramond.generator($family: 'EB Garamond+ webfont',
   $weights: (400, 700),
   $styles: normal,
   $directory: '@fontsource/eb-garamond/files'
-);
+) using ($props) {
+  @font-face {
+    font-family: map.get($props, font-family);
+    font-style: map.get($props, font-style);
+    font-weight: map.get($props, font-weight);
+    size-adjust: 109%;
+    unicode-range: map.get($props, unicode-range);
+    src: local('EB Garamond'), map.get($props, src);
+  }
+}
 
-@include CrimsonText.faces($family: 'EB Garamond webfont',
+@include CrimsonText.generator($family: 'EB Garamond+ webfont',
   $weights: (400, 700),
   $styles: italic, // A trick to make italics look better
   $directory: '@fontsource/crimson-text/files'
-);
+) using ($props) {
+  @font-face {
+    font-family: map.get($props, font-family);
+    font-style: map.get($props, font-style);
+    font-weight: map.get($props, font-weight);
+    size-adjust: 109%;
+    unicode-range: map.get($props, unicode-range);
+    src: local('Crimson Text'), map.get($props, src);
+  }
+}
 
 @include FiraCode.faces($family: 'Fira Code webfont',
   $weights: (400, 700),
@@ -29,7 +49,7 @@
 
 * {
   --ui-font: 'Inter', 'Inter webfont', 'Segoe UI', 'Helvetica Neue', Arial, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-  --text-font: 'EB Garamond', 'EB Garamond webfont', Cambria, Cochin, Georgia, Times, serif;
+  --text-font: 'EB Garamond+ webfont', Cambria, Cochin, Georgia, Times, serif;
   --text-emphasis-font: var(--text-font);
   --monospace-font: 'Fira Code', 'Fira Code webfont', Menlo, Monaco, 'Andale Mono', Consolas, 'Liberation Mono', monospace;
 }
