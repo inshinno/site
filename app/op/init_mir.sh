@@ -14,12 +14,7 @@ install() {
   (dpkg -l $1 > /dev/null) || (apt install -y $1)
 }
 
-install npm
-
-npm config set registry https://registry.npmmirror.com
-npm install --global pnpm
-
-install python3-pip
+install python3-pip # both init_f and init_s needs this
 
 pip config set global.index-url https://pypi.tuna.tsinghua.edu.cn/simple
 pip config set global.break-system-packages true

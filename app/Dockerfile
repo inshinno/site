@@ -4,7 +4,6 @@ run mkdir /app
 workdir /app
 
 copy op/init_mir.sh ./op/
-run op/init_mir.sh
 
 copy frontend/src/webstatic/package.json ./frontend/src/webstatic/
 copy frontend/src/assets/brew ./frontend/src/assets/brew

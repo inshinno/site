@@ -36,6 +36,6 @@ $noto-sans-sc: 'Noto Sans SC', 'Noto Sans CJK SC', 'Source Han Sans SC';
   --ui-font: 'Inter', 'Inter webfont', 'Helvetica Neue',
     'Hiragino Sans GB', 'PingFang SC', 'Heiti SC', #{$noto-sans-sc},
     'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif;
-  --text-font: 'SongTi picks', 'Crimson Text', 'Crimson Text webfont', Cambria, Cochin, Georgia, Times, serif;
-  --text-emphasis-font: 'KaiTi picks', 'SongTi picks', 'Crimson Text', 'Crimson Text webfont', Cambria, Cochin, Georgia, Times, serif;
+  --text-font: 'SongTi picks', 'EB Garamond', 'EB Garamond webfont', Cambria, Cochin, Georgia, Times, serif;
+  --text-emphasis-font: 'KaiTi picks', var(--text-font);
 }

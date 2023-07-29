@@ -4,7 +4,7 @@ $noto-serif-kr: 'Noto Serif KR', 'Noto Serif CJK KR', 'Source Han Serif KR';
 *:lang(ko) {
   --ui-font: 'Inter', 'Inter webfont', 'Helvetica Neue', Helvetica,
     'Malgun Gothic', 'Apple SD Gothic Neo', #{$noto-sans-kr}, sans-serif;
-  --text-font: 'Crimson Text', 'Crimson Text webfont', Cambria, Cochin, Georgia, Times,
+  --text-font: 'EB Garamond', 'EB Garamond webfont', Cambria, Cochin, Georgia, Times,
     'Gowun Batang', 'JejuMyeongjo', 'NanumMyeongjo', 'KoPubBatang',
     'Batang', 'AppleMyeongjo', #{$noto-serif-kr}, serif;
   --text-emphasis-font: var(--text-font);

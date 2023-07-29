@@ -15,7 +15,7 @@
     "dev": "webpack --mode=development --watch --progress"
   },
   "dependencies": {
-    "@fontsource/crimson-text": "^5.0.5",
+    "@fontsource/eb-garamond": "^5.0.5",
     "@fontsource/fira-code": "^5.0.5",
     "@fontsource/inter": "^5.0.5",
     "ansi_up": "^5.2.1",

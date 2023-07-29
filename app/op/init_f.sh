@@ -2,13 +2,16 @@
 
 DIRNAME=$(dirname $(realpath ${BASH_SOURCE[0]}))
 
-install() {
-  (dpkg -l $1 > /dev/null) || (apt install -y $1)
-}
+source $DIRNAME/init_mir.sh
 
 install parallel
 install gettext
 install file
+
+install npm
+
+npm config set registry https://registry.npmmirror.com
+npm install --global pnpm
 
 (
     cd $DIRNAME/../frontend/src/webstatic
