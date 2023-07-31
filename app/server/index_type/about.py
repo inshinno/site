@@ -33,7 +33,7 @@ def handle_about(d: DispatchRecord):
         date=(
             metadata.get('date') or
             babel.dates.format_date(datetime.fromtimestamp(
-                (d.real_layer_dir / d.layer_path / 'index.md').stat().st_mtime,
+                (d.real_layer_dir / 'index.md').stat().st_mtime,
                 tz=timezone.utc
             ), format='short', locale=lang_nodash(d.lang))
         ),
