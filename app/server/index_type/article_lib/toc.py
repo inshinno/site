@@ -27,7 +27,7 @@ def toc(html: str):
         min_level = min(*min_level)
 
     for original_header in headers:
-        spaces = '&_resp;' * (int(original_header.name[1]) - min_level) * 2
+        spaces = '&emsp;' * (int(original_header.name[1]) - min_level)
 
         header = copy(original_header)
         for a in header.find_all('a'):
