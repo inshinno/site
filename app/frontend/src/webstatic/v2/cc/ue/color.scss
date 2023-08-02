@@ -1,4 +1,6 @@
 :root {
+  // the "暈藍 / Halo Blue" color scheme
+
   color-scheme: light;
 
   --paper-shading: #fbfbfb;
@@ -29,6 +31,8 @@
 }
 
 :root[data-theme=dark] {
+  // the "極星 / Pole Star" color scheme
+
   color-scheme: dark;
 
   --paper-shading: #101114;

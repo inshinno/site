@@ -116,6 +116,10 @@ def keep_inline_librejs(html: str, minified: str):
     return ''.join(minhtml_seg)
 
 
+def restore_spaces(html: str):
+    return html.replace('&_resp;', ' ')
+
+
 def template(name: str, **params):
     output = _template(name, **params)
 
@@ -123,6 +127,7 @@ def template(name: str, **params):
         output,
         minify_js=True, minify_css=True, keep_comments=True
     )
+    minified_output = restore_spaces(minified_output)
     minified_output = keep_inline_librejs(output, minified_output)
 
     return HTMLResponse(minified_output)

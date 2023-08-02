@@ -27,6 +27,8 @@ input:not(:is([type=button],
     linear-gradient(to top, var(--paint-highlight) .25rem, transparent .25rem),
     linear-gradient(to top, var(--hover) .25rem, transparent .25rem);
 
+  text-overflow: ellipsis;
+
   &:invalid {
     background-image:
       linear-gradient(to top, var(--paint-matching-1) .25rem, transparent .25rem),

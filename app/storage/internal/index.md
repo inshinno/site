@@ -29,6 +29,7 @@ articles:
     font-size: .68rem;
     word-spacing: .12rem;
     margin-bottom: 2rem;
+    margin-inline-end: max(-4rem, calc(1.6rem - var(--page-margin)));
   }
 
   .poem h6 {

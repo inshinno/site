@@ -35,20 +35,33 @@ html {
   }
 
   // content width:
-  //  256-540px  100vw-3.2rem
-  //  540-1024px linear
-  //  1024px   56rem
-  //  1024px-1440px(scaled 1280px) linear
-  //  1440px+  60rem
+  //  256-540px   100vw-3.2rem
+  //  540-769px   linear
+  //  769px       40rem
+  //  769-960px  linear
+  //  968px      47.5rem
+  //  968-1024px  linear
+  //  1024px      54rem
+  //  1024px-1440px(scaled 1280px)
+  //              linear
+  //  1440px+     60rem
 
   --page-margin: 1.6rem;
 
   @media (min-width: 540px) {
-    --page-margin: calc(4800vw / 605 - 652rem / 605);
+    --page-margin: calc(38900vw / 2290 - 37859rem / 9160);
+  }
+
+  @media (min-width: 769px) {
+    --page-margin: calc(7900vw / 398 - 4385rem / 796);
+  }
+
+  @media (min-width: 968px) {
+    --page-margin: calc(-300vw / 7 + 227rem / 7);
   }
 
   @media (min-width: 1024px) {
-    --page-margin: calc(300vw / 8 - 20rem);
+    --page-margin: calc(500vw / 16 - 15rem);
   }
 
   @media (min-width: 1440px) {

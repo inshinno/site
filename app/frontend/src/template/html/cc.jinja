@@ -46,13 +46,13 @@
 
           {%- if entry|length == 1 -%}
           {%- set label = entry[0] -%}
-          <label>{{ label }}&ensp;</label>
+          <label>{{ label }}&_resp;</label>
 
           {%- else -%}
           {%- set label = entry[0] -%}
           {%- set href = entry[1] -%}
           {# (href already encoded in getnav.py) #}
-          <a class="menu-header" href="{{ href }}">{{ label }}&ensp;</a>
+          <a class="menu-header" href="{{ href }}">{{ label }}&_resp;</a>
 
           {%- endif -%}
 
@@ -61,7 +61,7 @@
 
           {%- set label = entry[0] -%}
           {%- set href = entry[1] -%}
-          <a href="{{ href }}">{{ label }}&ensp;</a>
+          <a href="{{ href }}">{{ label }}&_resp;</a>
           {# (href already encoded in getnav.py) #}
 
           {%- endif -%}
@@ -70,7 +70,7 @@
 
           {%- else -%}
 
-          <a href="/">site home&ensp;</a>
+          <a href="/">site home&_resp;</a>
 
           {%- endif -%}
         </nav>
