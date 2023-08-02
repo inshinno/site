@@ -18,7 +18,7 @@
 
     &[target='_blank'] {
       &::after {
-        content: '\2060↗';
+        content: '\2060↗'; // \2060 = &nobreak;
         color: var(--link-shading);
         font-size: .75rem;
         position: relative;
