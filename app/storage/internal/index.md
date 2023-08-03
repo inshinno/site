@@ -4,7 +4,7 @@ index_type: articles
 lang: zh-Hans
 title: strear 的主页
 navigators:
-  - label: ["2021-2023", "."]
+  - label: ["2021–2023", "."]
   - sublayers
   - label: ["more"]
   - link: ["ascii player", "/ax/saam"]

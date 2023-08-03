@@ -12,14 +12,19 @@
       margin-block: 0;
       margin-inline: var(--page-preferred-margin);
 
+      @media (min-width: 769px) {
+        grid-area: 1 / 1 / 5 / 1;
+        margin-inline-start: calc(var(--page-preferred-margin) - 1rem);
+        margin-inline-end: calc(4rem / 2);
+      }
+
+      @media (min-width: 1024px) {
+        margin-inline-start: var(--page-preferred-margin);
+      }
+
       border: 0rem;
       border-image: linear-gradient(to right, var(--paint) 50%, transparent 50%) 30 30 stretch;
       border-bottom: .25rem solid var(--paint);
-
-      @media (min-width: 769px) {
-        grid-area: 1 / 1 / 5 / 1;
-        margin-inline: var(--page-preferred-margin) calc(4rem / 2);
-      }
 
       img {
         max-width: 100%;
@@ -43,11 +48,11 @@
         // 1024-1856px linear
         // 1856px(scaled 1484.8px) 32pt(2.667rem)
 
-        --font-size: clamp(28rem / 12, 500vw / 432 + 43rem / 27, 32rem / 12);
-        font-size: var(--font-size);
+        --heading-fontsize: clamp(28rem / 12, 500vw / 432 + 43rem / 27, 32rem / 12);
+        font-size: var(--heading-fontsize);
         line-height: 1.2;
-        margin-top: calc(2.56rem + 1.6rem - .1 * var(--font-size));
-        margin-bottom: calc(.9 * var(--font-size));
+        margin-top: calc(2.56rem + 1.6rem - .1 * var(--heading-fontsize));
+        margin-bottom: calc(.9 * var(--heading-fontsize));
         text-wrap: balance;
 
         font-weight: normal;
@@ -77,14 +82,21 @@
 
     >article {
       margin-block: 1.6rem 0;
+      margin-inline: var(--page-margin);
 
-      $margin-inline: max(var(--page-margin), var(--page-preferred-margin) - 2rem);
-      margin-inline: $margin-inline;
+      @media (min-width: 540px) {
+        margin-inline: calc(var(--page-preferred-margin) - 2rem);
+      }
 
       @media (min-width: 769px) {
         grid-area: 5 / 1 / 6 / 1;
         margin-top: 2.56rem;
-        margin-inline: $margin-inline calc(4rem / 2);
+        margin-inline-start: calc(var(--page-preferred-margin) - 2rem - 1rem);
+        margin-inline-end: calc(4rem / 2);
+      }
+
+      @media (min-width: 1024px) {
+        margin-inline-start: calc(var(--page-preferred-margin) - 2rem);
       }
     }
   }
