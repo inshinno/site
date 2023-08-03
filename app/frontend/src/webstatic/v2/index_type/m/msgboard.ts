@@ -349,6 +349,9 @@ const messageSubmit = () => {
 
     // keep the content as is, don't trim
     // setFormMessage(msgField.value.trim())
+    if (msgField.value.trim() === '') {
+        setFormMessage('')
+    }
     if (!msgField.reportValidity()) return false
 
     const form = new FormData()

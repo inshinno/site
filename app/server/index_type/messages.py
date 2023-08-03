@@ -90,6 +90,9 @@ async def handle_put_message(d: DispatchRecord):
     for n in [form, name, id_val, id_type, content]:
         if not n:
             return error(400)
+    
+    if content.strip() == '':
+        return error(400)
 
     try:
         id_type = int(str(id_type))
