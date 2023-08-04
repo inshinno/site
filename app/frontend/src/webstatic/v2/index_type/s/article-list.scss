@@ -33,7 +33,7 @@ body>main>#articles {
   }
 
   >footer {
-    @include pagination.pagination();
+    @include pagination.pagination;
 
     margin-block: (2.56rem - .3rem);
     margin-inline: calc(0rem - var(--page-margin));

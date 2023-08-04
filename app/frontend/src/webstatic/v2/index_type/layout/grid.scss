@@ -27,7 +27,7 @@ body>main {
       background: none;
 
       .menu {
-        @include widgets.vertical-menu();
+        @include widgets.vertical-menu;
 
         min-width: 100%;
         width: unset;

@@ -135,7 +135,7 @@ body {
             }
 
             &::after {
-              @include arrow.arrow();
+              @include arrow.arrow;
               margin-inline-start: -.5rem;
             }
 
@@ -229,7 +229,7 @@ body {
     }
 
     >#messages {
-      @include empty.placeholder();
+      @include empty.placeholder;
 
       >section {
         padding-block: (2.56rem - 1rem) 2.56rem;

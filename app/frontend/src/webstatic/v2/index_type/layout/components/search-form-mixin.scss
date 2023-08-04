@@ -4,7 +4,7 @@
 
 @mixin search-form($grid-row) {
   body>main>#search-form {
-    @include margins.aside-margins();
+    @include margins.aside-margins;
 
     margin-block-end: 1.6rem;
 

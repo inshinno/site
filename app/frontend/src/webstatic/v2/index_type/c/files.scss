@@ -197,7 +197,7 @@ body>main>#file-list {
     }
 
     tbody {
-      @include empty.placeholder();
+      @include empty.placeholder;
     }
   }
 }

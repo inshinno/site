@@ -1,16 +1,14 @@
-@mixin assets {
-  article.typeset .step {
-    border-image: url('data:image/svg+xml;<svg xmlns="http://www.w3.org/2000/svg" width="35" height="100" stroke="#d8ebfe" fill="none" stroke-width="3pt"><polyline points="27,2 9,11.547 9,88.453 27,98 18,82.4116"/></svg>');
-    border-image-slice: 20 0 20 32;
-  }
+article.typeset .step {
+  border-image: url('data:image/svg+xml;<svg xmlns="http://www.w3.org/2000/svg" width="35" height="100" stroke="#d8ebfe" fill="none" stroke-width="3pt"><polyline points="27,2 9,11.547 9,88.453 27,98 18,82.4116"/></svg>');
+  border-image-slice: 20 0 20 32;
+}
 
-  [data-theme=dark] article.typeset .step {
-    border-image: url('data:image/svg+xml;<svg xmlns="http://www.w3.org/2000/svg" width="35" height="100" stroke="#274c8f" fill="none" stroke-width="3pt"><polyline points="27,2 9,11.547 9,88.453 27,98 18,82.4116"/></svg>');
-    border-image-slice: 20 0 20 32;
-  }
+[data-theme=dark] article.typeset .step {
+  border-image: url('data:image/svg+xml;<svg xmlns="http://www.w3.org/2000/svg" width="35" height="100" stroke="#274c8f" fill="none" stroke-width="3pt"><polyline points="27,2 9,11.547 9,88.453 27,98 18,82.4116"/></svg>');
+  border-image-slice: 20 0 20 32;
+}
 
-  @font-face {
-    font-family: 'List Item Circle icon';
-    src: url('data:font/woff2;base64,d09GMgABAAAAAAJ0AA8AAAAABJgAAAIhAAEAQgAAAAAAAAAAAAAAAAAAAAAAAAAAHCAGYAA0EQgKdIEZATYCJAMICwYABCAFgwwHIAwIFyQYBhu0A0AuBuzG5aLEglmjRsklBInPFh3LCPnyiKBaq7J6+gAVEIZHVIRGn9APwpGxbBSQernhn9SOUXO5XybZOZmUUIcvZUrygCBbNvJJiTpApVrZJ1zc74IEQwt5/Y9VWzgfQ/V9+pv8LeuB1lZPZA2NdJ63AUOs887XVsl2RQzpk0S697EXCDTqM860LW8coEOGEoBc/IonrerTkxTgSDviAQtZAKRaORSgQ2r/T1XT+lw7jdp80nBDromPWrwGiGrTF4aYkFCgTbMAWgxBFg6WtsFv+zJMIEQJjSCBjIQpsAUgA1LbiHHzbYjSNzTdfoF+4uL2B1H6isabz9CvDX7nHTUxm5Wqdo2W8/mqarbV13IFpXxpk2q5TF2yP6/qDFVYbXWV1SnVWcg0VqGM/i1GUxSNASAQNjvTdqH1L/92dBYV+GbsE3zrMNW4rgotP3MrGiQQ5JqqAOS/daq8aRG4M8VvXE7FMSH5bwKQZEN0eqgH1LnRLHIDHiESwpikkLR6IRSOVau5S6jR5e/8WmPpM8WCRQgCglLCXBycogiejYubi58DQXG2nFIR6yRRM4TM52cXEOZjiHIJ8CMO2Fg4+QV4BTikbvXNoE6dijH4bUzAgf50LtPmzVl2bI+NQ4yXIYwy+KW4kPkmwkOIuGUz5sw5YhMWeatVyb6Z4ZyRgmamVN6CUd+Y7I2W50zE7/9mKCrlZvXH7AECAMRP8ucBAA==') format('woff2');
-  }
+@font-face {
+  font-family: 'List Item Circle icon';
+  src: url('data:font/woff2;base64,d09GMgABAAAAAAJ0AA8AAAAABJgAAAIhAAEAQgAAAAAAAAAAAAAAAAAAAAAAAAAAHCAGYAA0EQgKdIEZATYCJAMICwYABCAFgwwHIAwIFyQYBhu0A0AuBuzG5aLEglmjRsklBInPFh3LCPnyiKBaq7J6+gAVEIZHVIRGn9APwpGxbBSQernhn9SOUXO5XybZOZmUUIcvZUrygCBbNvJJiTpApVrZJ1zc74IEQwt5/Y9VWzgfQ/V9+pv8LeuB1lZPZA2NdJ63AUOs887XVsl2RQzpk0S697EXCDTqM860LW8coEOGEoBc/IonrerTkxTgSDviAQtZAKRaORSgQ2r/T1XT+lw7jdp80nBDromPWrwGiGrTF4aYkFCgTbMAWgxBFg6WtsFv+zJMIEQJjSCBjIQpsAUgA1LbiHHzbYjSNzTdfoF+4uL2B1H6isabz9CvDX7nHTUxm5Wqdo2W8/mqarbV13IFpXxpk2q5TF2yP6/qDFVYbXWV1SnVWcg0VqGM/i1GUxSNASAQNjvTdqH1L/92dBYV+GbsE3zrMNW4rgotP3MrGiQQ5JqqAOS/daq8aRG4M8VvXE7FMSH5bwKQZEN0eqgH1LnRLHIDHiESwpikkLR6IRSOVau5S6jR5e/8WmPpM8WCRQgCglLCXBycogiejYubi58DQXG2nFIR6yRRM4TM52cXEOZjiHIJ8CMO2Fg4+QV4BTikbvXNoE6dijH4bUzAgf50LtPmzVl2bI+NQ4yXIYwy+KW4kPkmwkOIuGUz5sw5YhMWeatVyb6Z4ZyRgmamVN6CUd+Y7I2W50zE7/9mKCrlZvXH7AECAMRP8ucBAA==') format('woff2');
 }

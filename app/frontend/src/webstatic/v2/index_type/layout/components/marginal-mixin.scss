@@ -2,7 +2,7 @@
 
 @mixin marginal($grid-row) {
   body>main>#marginal {
-    @include margins.aside-margins();
+    @include margins.aside-margins;
 
     @media (min-width: 769px) {
       grid-area: #{$grid-row} / 2;

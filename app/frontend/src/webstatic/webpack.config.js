@@ -28,12 +28,12 @@ const config = (_env, argv) => {
       article: [
         './v2/index_type/s/article.ts',
         './v2/index_type/s/article.scss',
-        './v2/calcture/all.scss',
+        './v2/calcture/index.scss',
       ],
       about: [
         './v2/index_type/s/article.ts',
         './v2/index_type/s/about.scss',
-        './v2/calcture/all.scss',
+        './v2/calcture/index.scss',
       ],
       album: [
         './v2/index_type/s/album.scss',

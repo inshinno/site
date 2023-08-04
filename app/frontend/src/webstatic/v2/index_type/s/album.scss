@@ -27,7 +27,7 @@ body {
     }
     
     >footer {
-      @include pagination.pagination();
+      @include pagination.pagination;
 
       margin-block: 2.56rem - .3rem;
       margin-inline: calc(0rem - var(--page-margin));
@@ -61,7 +61,7 @@ body {
       margin-block: calc(var(--margin-block) - .3rem);
     }
 
-    @include empty.placeholder();
+    @include empty.placeholder;
 
     >picture>img,
     >img {

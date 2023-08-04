@@ -4,8 +4,8 @@
 
 @mixin toc($grid-row) {
   body>main>#toc {
-    @include margins.aside-margins();
-    @include widgets.vertical-menu();
+    @include margins.aside-margins;
+    @include widgets.vertical-menu;
 
     &.placeholder {
       display: none;

@@ -8,7 +8,7 @@
 // header height: 4.56rem
 
 :where(#cc-header, body>header, body>main) {
-  @include widgets.cc-widgets();
+  @include widgets.cc-widgets;
 }
 
 // use #cc-header only for external apps
@@ -69,7 +69,7 @@ body>header {
       z-index: 990;
 
       .cci[type=button]::after {
-        @include arrow.arrow();
+        @include arrow.arrow;
       }
     }
 
@@ -78,7 +78,7 @@ body>header {
     }
 
     .menu {
-      @include widgets.vertical-menu();
+      @include widgets.vertical-menu;
       background: var(--paper-shading);
       max-height: 80vh;
     }

@@ -1,7 +1,5 @@
 @use 'assets';
 
-@include assets.assets();
-
 article.typeset {
 
   &::before {
