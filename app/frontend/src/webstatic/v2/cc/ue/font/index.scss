@@ -1,8 +1,8 @@
-@use 'font/latin';
+@use 'latin';
 
-@use 'font/ja';
-@use 'font/ko';
-@use 'font/zh-Hans';
+@use 'ja';
+@use 'ko';
+@use 'zh-Hans';
 
 // Select every single elements directly, so that
 // different variables are applied for different languages
