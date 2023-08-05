@@ -3,9 +3,8 @@
 
 @mixin menu {
   &.cco {
-    &:where(.show:not(.unmask)),
-    &:where(.unmask:not(.show)) {
-      display: unset;
+    &:not(.show) {
+      display: none;
     }
 
     &.show:not(.unmask),
