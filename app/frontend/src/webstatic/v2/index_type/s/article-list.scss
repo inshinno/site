@@ -130,8 +130,7 @@ body>main {
 
           .entry-date {
             display: inline-block;
-            margin-top: calc(var(--line-margin-E) - var(--line-margin-C) / 2 - $detail-inline-margin);
-            margin-bottom: calc(var(--line-margin-E) - var(--line-margin-C) / 2 - $detail-inline-margin);
+            margin-block: calc(var(--line-margin-E) - var(--line-margin-C) / 2 - $detail-inline-margin);
           }
 
           .entry-description {
