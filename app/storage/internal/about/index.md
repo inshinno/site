@@ -28,7 +28,7 @@ PGP 公钥：[`519D1D05EAB2F192`](https://keys.openpgp.org/search?q=4E19A12BFF8A
 <style>
   #reimu-sticker {
     margin: auto;
-    width: 13.2rem;
+    max-width: 13.2rem;
   }
 
   article.typeset blockquote p {
