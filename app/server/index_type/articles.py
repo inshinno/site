@@ -167,7 +167,7 @@ def _select_articles(
                 image_with_meta(
                     real_layer_dir / 'assets' / a / e['titleimage'],
                     layer_path / 'assets' / a / e['titleimage'],
-                    256
+                    512
                 ) if 'titleimage' in e
                 else None
             ),
@@ -229,7 +229,7 @@ def _handle_article(d: DispatchRecord):
 
     if not within_parent:
         return error(403)
-    
+
     prev_name, next_name = within_parent
 
     metadata = _metadata(d.real_layer_dir, article_file)
