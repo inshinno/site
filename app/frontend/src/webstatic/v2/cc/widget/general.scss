@@ -1,0 +1,26 @@
+@use 'mixin' as mixin;
+@use 'def/scope' as *;
+
+@include in-widget-scope {
+  :focus-visible {
+    outline-style: solid;
+    outline-color: var(--link-shading);
+    outline-offset: -.0625rem;
+    outline-width: .16rem;
+  }
+
+  a {
+    @include mixin.a;
+  }
+
+  button,
+  [type=button],
+  [type=submit],
+  .cci {
+    @include mixin.button;
+  }
+
+  .cco:not(.show) {
+    display: none;
+  }
+}

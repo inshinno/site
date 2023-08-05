@@ -1,3 +1,14 @@
+article.typeset {
+  >h1 {
+
+    &:lang(zh)::before,
+    &:lang(ja)::before,
+    &:lang(ko)::before {
+      content: counter(counter_h1, cjk-decimal) '.';
+    }
+  }
+}
+
 article.typeset,
 section#toc {
 
@@ -17,28 +28,15 @@ section#toc {
   }
 
 
-  >h1 {
-
-    &:lang(zh)::before,
-    &:lang(ja)::before,
-    &:lang(ko)::before {
-      content: counter(counter_h1, cjk-decimal) '.';
-    }
-  }
-
-
   em,
   strong {
 
     &,
     * {
-      &:lang(zh) {
-        font-style: normal;
-      }
 
+      &:lang(zh),
       &:lang(ko) {
         font-style: normal;
-        font-weight: bold;
       }
     }
   }

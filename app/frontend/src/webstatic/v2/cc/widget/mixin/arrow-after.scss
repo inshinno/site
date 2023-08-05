@@ -1,0 +1,12 @@
+@mixin arrow-after {
+  &::after {
+    content: '';
+    display: inline-block;
+    margin-inline-start: .25em;
+    vertical-align: .25em;
+    border-top: .3em solid currentColor;
+    border-bottom: 0;
+    border-inline: .3em solid transparent;
+    @content;
+  }
+}

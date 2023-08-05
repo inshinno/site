@@ -1,14 +1,17 @@
 @use '../layout/nogrid';
+
 @use '../layout/components/pagination-mixin' as pagination;
-@use '../../cc/widget/empty' as empty;
+@use '../../cc/widget/mixin/empty' as empty-widget;
+@use '../../cc/ue/def/breakpoint' as *;
+@use '../../cc/ue/def/snippet' as snippet;
 
 html {
   scroll-snap-type: y mandatory;
 }
 
 body {
-  background: var(--paper-shading);
-  
+  @include snippet.paper-shading;
+
   scroll-snap-align: start;
   overscroll-behavior-block: none;
 
@@ -16,57 +19,59 @@ body {
     margin-block: 0;
     margin-inline: var(--page-margin);
 
-    @media (min-width: 540px) {
-      margin-inline: calc(var(--page-preferred-margin) - 1.6rem);
+    @include breakpoint-x {
+      margin-inline: calc(var(--page-alignment) - var(--spacing-a));
     }
 
-    --margin-block: 1.6rem;
+    --margin-block: var(--spacing-a);
 
-    @media (min-width: 769px) {
-      --margin-block: 2.56rem;
+    @include breakpoint-y {
+      --margin-block: var(--spacing-b);
     }
-    
+
     >footer {
       @include pagination.pagination;
 
-      margin-block: 2.56rem - .3rem;
-      margin-inline: calc(0rem - var(--page-margin));
+      margin-block: calc(var(--spacing-b) - (.5lh - .5em));
+      margin-inline: calc(0pt - var(--page-margin));
 
-      @media (min-width: 540px) {
-        margin-inline: calc(0rem - (var(--page-preferred-margin) - 1.6rem));
+      @include breakpoint-x {
+        margin-inline: calc(0pt - (var(--page-alignment) - var(--spacing-a)));
       }
     }
 
     >figcaption {
       width: fit-content;
-      font-size: .875rem;
-      line-height: 1.4rem;
-      
-      margin-block: var(--margin-block);
-      padding: (1rem - .2rem) (1.6rem - .5rem);
+      font-size: var(--font-size-z);
 
-      background: var(--paper);
-      border-radius: .25rem;
+      margin-block: var(--margin-block);
+      padding-block: calc(var(--spacing) - (.5lh - .5em));
+      padding-inline: calc(var(--spacing-a) - (var(--spacing) / 2));
+
+      @include snippet.paper;
+      @include snippet.rounded-corners;
 
       >* {
         display: inline-block;
-        margin-inline: .5rem;
+        margin-inline: calc(var(--spacing) / 2);
         font-style: normal;
       }
     }
 
     >p {
       font-family: var(--text-font);
-      margin-inline: 1.6rem;
-      margin-block: calc(var(--margin-block) - .3rem);
+      margin-inline: var(--spacing-a);
+      margin-block: calc(var(--margin-block) - (.5lh - .5em));
     }
 
-    @include empty.placeholder;
+    @include empty-widget.placeholder;
 
     >picture>img,
     >img {
+      --picture-max-height: 80vh;
+
       max-width: 100%;
-      max-height: 80vh;
+      max-height: var(--picture-max-height);
       width: auto;
       height: auto;
       display: block;

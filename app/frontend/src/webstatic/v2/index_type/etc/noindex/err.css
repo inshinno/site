@@ -61,8 +61,8 @@ body>header:first-child {
 #display * {
   font-family: 'Unifont', 'Unifont subset', 'Courier New', Courier, monospace;
   font-size: .875rem;
-  border-left: .25rem solid black;
-  border-top: .25rem solid black;
+  border-left: var(--stroke-width) solid black;
+  border-top: var(--stroke-width) solid black;
   color: #b3b3b3;
   line-height: 1.5;
 }

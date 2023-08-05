@@ -1,22 +1,22 @@
-@use 'aside-margins' as margins;
-
 @use '../../../cc/widget/input';
+
+@use 'aside-margins' as *;
+@use '../../../cc/ue/def/breakpoint' as *;
+@use '../../../cc/ue/def/snippet' as snippet;
 
 @mixin search-form($grid-row) {
   body>main>#search-form {
-    @include margins.aside-margins;
+    @include aside-margins;
 
-    margin-block-end: 1.6rem;
-
-    background: var(--paint-shading);
-    border-radius: .25rem;
-
-    font-size: .875rem;
-    color: var(--ink-shading);
-
-    @media (min-width: 769px) {
+    @include breakpoint-y {
       grid-area: #{$grid-row} / 2;
     }
+
+    @include snippet.rounded-corners;
+    @include snippet.paint-shading;
+
+    color: var(--ink-shading);
+    font-size: var(--font-size-z);
 
     >form {
       display: grid;
@@ -28,8 +28,8 @@
       }
 
       input {
-        margin-block: (1.6rem - .5rem) 0;
-        margin-inline: 1.6rem - .5rem;
+        margin: calc(var(--spacing-a) - var(--button-padding));
+        margin-bottom: 0;
 
         &::-webkit-calendar-picker-indicator {
           display: none !important;
@@ -37,10 +37,10 @@
       }
 
       output {
-        font-size: .75rem;
-        line-height: 1.2rem; // .75rem * 1.6
-        margin-block: (1.6rem - .5rem - .75rem * .3) (1.6rem - .75rem * .3);
-        margin-inline: 1.6rem;
+        font-size: var(--font-size-y);
+        margin-top: calc(var(--spacing-a) - var(--button-padding) - (.5lh - .5em));
+        margin-bottom: calc(var(--spacing-a) - (.5lh - .5em));
+        margin-inline: var(--spacing-a);
       }
     }
   }

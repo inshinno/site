@@ -1,203 +1,211 @@
 @use '../layout/grid';
+
 @use '../layout/components/search-form-mixin' as search-form;
 @use '../layout/components/marginal-mixin' as marginal;
-@use '../layout/components/pagination-mixin' as pagination;
-@use '../../cc/widget/empty' as empty;
+@use '../../cc/widget/mixin/empty' as empty-widget;
+@use '../../cc/ue/def/breakpoint' as *;
+@use '../../cc/ue/def/snippet' as snippet;
 
 @include search-form.search-form(3);
 @include marginal.marginal(4);
 
-body>main>#search-form {
-  output em {
-    font-style: normal;
-    color: var(--ink);
-  }
-}
-
-body>main>#file-list {
-  margin-block: (1.6rem - .7rem) -.7rem;
-  margin-inline: 0;
-  overflow-x: auto;
-  max-height: 80vh;
-
-  @media (min-width: 769px) {
-    grid-area: 1 / 1 / 6 / 1;
-    margin-block: (2.56rem - .7rem) 0;
-    padding-bottom: (2.56rem - .7rem);
+body>main {
+  >#search-form {
+    output em {
+      font-style: normal;
+      color: var(--ink);
+    }
   }
 
-  table {
-    border-collapse: separate;
-    border-spacing: 0;
-    width: calc(100% - 2 * var(--page-margin));
-    height: min-content;
-    margin-block: 0;
-    margin-inline-start: var(--page-preferred-margin);
+  >#file-list {
+    margin-top: calc(var(--spacing-a) - .5lh);
+    margin-bottom: -.5lh;
+    margin-inline: 0;
+    overflow-x: auto;
 
-    @media (min-width: 540px) {
-      margin-inline-start: calc(var(--page-preferred-margin) - 2.4rem);
-      width: calc(100% - 2 * (var(--page-preferred-margin) - 2.4rem));
+    @include snippet.height-limited;
+
+    @include breakpoint-y {
+      grid-area: 1 / 1 / 6 / 1;
+      margin-top: calc(var(--spacing-b) - .5lh);
+      margin-bottom: 0;
+      padding-bottom: calc(var(--spacing-b) - .5lh); // spacing above horizontal scrollbar
     }
 
-    @media (min-width: 769px) {
-      padding-inline-end: calc(4rem / 2);
-      width: calc(100% - (var(--page-preferred-margin) - 2.4rem));
-    }
+    table {
+      border-collapse: separate;
+      border-spacing: 0;
+      width: calc(100% - 2 * var(--page-margin));
+      height: min-content;
+      margin-block: 0;
+      margin-inline-start: var(--page-alignment);
 
-    &,
-    a {
-      font-size: .875rem;
-      line-height: 1.4rem; // .875rem * 1.6
-    }
+      --icon-size: var(--font-size);
 
-    // .7rem = (1.4rem - .875rem) / 2 * 2 + .875rem
-    // cell height: .7rem * 2 + .875rem = 2.275rem
-    $cell-padding: calc(.7rem - (1.4rem - .875rem) / 2) 0;
-
-    thead {
-      position: relative;
-      top: -.0625rem; // let the header's background come out a little bit higher
-    }
-
-    th {
-      font-weight: normal;
-      border: 0rem;
-      border-bottom: .25rem solid var(--paint-matching-2);
-      border-image: linear-gradient(to right, var(--paint-matching-2) 50%, transparent 50%) 30 30 stretch;
-      white-space: nowrap;
-      padding: 0;
-
-      position: sticky;
-      background: var(--paper);
-      z-index: 1;
-
-      top: -.0625rem;
-      padding-top: .0625rem;
-
-      >span {
-        display: block;
-        padding: $cell-padding;
-        min-width: 100%;
-        text-align: start;
-
-        @media screen {
-          resize: horizontal;
-          overflow: auto; // for resizable
-        }
-
-        a {
-          background: none;
-          color: var(--ink-shading);
-        }
+      @include breakpoint-x {
+        margin-inline-start: calc(var(--page-alignment) - var(--icon-size) - 1lh);
+        width: calc(100% - 2 * (var(--page-alignment) - var(--icon-size) - 1lh));
       }
 
-      &.sorted a {
-        font-weight: bold;
+      @include breakpoint-y {
+        padding-inline-end: calc(var(--spacing-b) / 2);
+        width: calc(100% - (var(--page-alignment) - var(--icon-size) - 1lh));
       }
 
-      &:nth-child(1) {
-        padding-inline-start: 2.4rem;
+      &,
+      a {
+        font-size: var(--font-size-z);
       }
 
-      &:nth-child(4) {
-        border-image: linear-gradient(to right, transparent 50%, var(--paint-matching-2) 50%) 30 30 stretch;
-      }
-    }
+      // actual cell padding = .5lh
+      $cell-padding: calc(.5lh - (.5lh - .5em)) 0;
 
-    th:nth-child(4)>span,
-    td:nth-child(4) {
-      text-align: end;
-    }
+      // let the header's background come out a little bit higher
+      $top-mend: .0625rem;
 
-    th,
-    td {
-
-      &:nth-child(3) {
-        display: none;
-
-        @media (min-width: 540px) {
-          display: revert;
-        }
+      thead {
+        position: relative;
+        top: #{0 - $top-mend};
       }
 
-      &:nth-child(4) {
-        display: none;
-
-        @media (min-width: 769px) {
-          display: revert;
-        }
-      }
-    }
-
-    td {
-      padding: $cell-padding;
-      text-align: start;
-      vertical-align: top;
-
-      &:nth-child(1) {
-        min-width: 11rem;
+      th {
+        font-weight: normal;
+        border: 0rem;
+        border-bottom: var(--stroke-width) solid var(--paint-matching-2);
+        border-image: linear-gradient(var(--inline-angle), var(--paint-matching-2) 50%, transparent 50%) 30 30 stretch;
+        white-space: nowrap;
         padding: 0;
 
-        a {
+        position: sticky;
+        top: #{0 - $top-mend};
+        padding-top: $top-mend;
+        z-index: 1;
+
+        @include snippet.paper;
+
+        >span {
           display: block;
-          position: relative;
-          width: 100%;
-          cursor: grab;
-          color: var(--ink);
-          text-align: start;
-          word-break: break-word;
-
           padding: $cell-padding;
-          padding-inline-start: (1rem + 2 * .7rem);
+          min-width: 100%;
+          text-align: start;
 
-          &::before {
-            content: '';
-            width: 1rem;
-            height: 1rem;
-            display: inline-block;
-            position: absolute;
-            margin-inline: (0 - (1rem + .7rem)) .7rem;
-            margin-block: calc((1.4rem - 1rem) / 2);
+          @media screen {
+            resize: horizontal;
+            overflow: auto; // for resizable
+          }
+
+          a {
+            background: none;
+            color: var(--ink-shading);
+          }
+        }
+
+        &.sorted a {
+          font-weight: bold;
+        }
+
+        &:nth-child(1) {
+          padding-inline-start: calc(var(--icon-size) + 1lh);
+        }
+
+        &:nth-child(4) {
+          border-image: linear-gradient(var(--inline-angle), transparent 50%, var(--paint-matching-2) 50%) 30 30 stretch;
+        }
+      }
+
+      th:nth-child(4)>span,
+      td:nth-child(4) {
+        text-align: end;
+      }
+
+      th,
+      td {
+
+        &:nth-child(3) {
+          display: none;
+
+          @include breakpoint-x {
+            display: revert;
+          }
+        }
+
+        &:nth-child(4) {
+          display: none;
+
+          @include breakpoint-y {
+            display: revert;
           }
         }
       }
 
-      &:nth-child(2) {
-        width: 5rem;
-        min-width: 5rem;
-      }
+      td {
+        padding: $cell-padding;
+        padding-inline-end: .5lh;
+        text-align: start;
+        vertical-align: top;
 
-      &:nth-child(3) {
-        width: 9rem;
-        min-width: 9rem;
+        &:nth-child(1) {
+          min-width: 11rem;
+          padding: 0;
 
-        &:not([title]) {
-          color: var(--ink-shading);
+          a {
+            display: block;
+            position: relative;
+            width: 100%;
+            cursor: grab;
+            color: var(--ink);
+            text-align: start;
+            word-break: break-word;
+
+            padding: $cell-padding;
+            padding-inline-start: calc(var(--icon-size) + 1lh);
+
+            &::before {
+              content: '';
+              width: var(--icon-size);
+              height: var(--icon-size);
+              display: inline-block;
+              position: absolute;
+              margin-inline: calc(0pt - (var(--icon-size) + .5lh)) .5lh;
+              margin-block: calc((1lh - var(--icon-size)) / 2);
+            }
+          }
+        }
+
+        &:nth-child(2) {
+          width: 5rem;
+          min-width: 5rem;
+        }
+
+        &:nth-child(3) {
+          width: 9rem;
+          min-width: 9rem;
+
+          &:not([title]) {
+            color: var(--ink-shading);
+          }
+        }
+
+        &:nth-child(4) {
+          width: 9.5rem;
+          min-width: 9.5rem;
+          padding-inline-end: 0;
         }
       }
 
-      &:not(:last-child) {
-        padding-inline-end: .7rem;
+      tr.folder-item td:nth-child(1) a::before {
+        background: no-repeat center url('./folder.svg');
+        background-size: contain;
       }
 
-      &:nth-child(4) {
-        width: 9.5rem;
-        min-width: 9.5rem;
+      tr.file-item td:nth-child(1) a::before {
+        background: no-repeat center url('./file.svg');
+        background-size: contain;
       }
-    }
 
-    tr.folder-item td:nth-child(1) a::before {
-      background: no-repeat center url('./folder.svg');
-      background-size: contain;
-    }
-
-    tr.file-item td:nth-child(1) a::before {
-      background: no-repeat center url('./file.svg');
-      background-size: contain;
-    }
-
-    tbody {
-      @include empty.placeholder;
+      tbody {
+        @include empty-widget.placeholder;
+      }
     }
   }
 }

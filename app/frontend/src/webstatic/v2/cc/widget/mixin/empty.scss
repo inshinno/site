@@ -1,7 +1,11 @@
 @mixin placeholder {
   &:empty {
-    height: max(8rem, min(36vh, 50vw, 24rem));
+    --placeholder-size: max(8rem, min(36vh, 50vw, 24rem));
+
+    height: var(--placeholder-size);
     position: relative;
+
+    @content;
 
     &::after {
       content: '';

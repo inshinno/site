@@ -1,0 +1,33 @@
+@mixin a {
+  text-decoration: none;
+  color: var(--link);
+  background: linear-gradient(to top, var(--paint) var(--stroke-width), transparent var(--stroke-width));
+
+  &:hover {
+    color: var(--link-highlight);
+    background: linear-gradient(to top, var(--paint-highlight) var(--stroke-width), transparent var(--stroke-width));
+  }
+
+  &[target='_blank'] {
+    &::after {
+      content: '\2060↗'; // \2060 = &nobreak;
+      color: var(--link-shading);
+      font-size: var(--font-size-y);
+
+      position: relative;
+      top: 0;
+      inset-inline-start: 0;
+      vertical-align: super;
+
+      transition: inset var(--long-duration) var(--motion-transition);
+    }
+
+    &:hover::after {
+      color: var(--link);
+
+      $outreach: .125rem;
+      top: (0 - $outreach);
+      inset-inline-start: $outreach;
+    }
+  }
+}

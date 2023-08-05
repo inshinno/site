@@ -1,0 +1,48 @@
+@mixin rounded-corners {
+  border-radius: var(--stroke-width);
+}
+
+@mixin hover-highlight {
+  color: var(--ink-shading);
+
+  &:not(:disabled) {
+    color: var(--ink);
+
+    cursor: pointer;
+    transition: background var(--short-duration) var(--hover-transition);
+
+    &:hover {
+      background: var(--hover);
+    }
+
+    &:active {
+      background: var(--press);
+    }
+
+    @content;
+  }
+}
+
+@mixin paint-shading {
+  background: var(--paint-shading);
+}
+
+@mixin paper-shading {
+  background: var(--paper-shading);
+}
+
+@mixin paper {
+  background: var(--paper);
+}
+
+@mixin overlay-shadow {
+  box-shadow: var(--overlay-shadow);
+}
+
+@mixin box-shadow {
+  box-shadow: var(--box-shadow);
+}
+
+@mixin height-limited {
+  max-height: max(80vh, 100vh - 2 * var(--spacing-b));
+}

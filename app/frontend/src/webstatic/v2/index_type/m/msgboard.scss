@@ -1,67 +1,65 @@
 @use '../layout/grid';
 @use '../../cc/widget/input';
 @use '../../cc/widget/select';
-@use '../../cc/widget/arrow-mixin' as arrow;
+
+@use '../../cc/widget/mixin/arrow-after' as arrow-widget;
+@use '../../cc/widget/mixin/empty' as empty-widget;
+@use '../../cc/ue/def/breakpoint' as *;
+@use '../../cc/ue/def/snippet' as snippet;
 @use '../layout/components/marginal-mixin' as marginal;
-@use '../../cc/widget/empty' as empty;
 
 @include marginal.marginal(3);
 
 body {
-  background: var(--paper-shading);
+  @include snippet.paper-shading;
 
   >main {
+    --avatar-size: 3rem;
 
     >#form,
     >#messages {
       margin-inline: var(--page-margin);
-      margin-block: 1.6rem 0;
+      margin-block: var(--spacing-a);
 
-      @media (min-width: 540px) {
-        margin-inline: calc(var(--page-margin) + 4.5rem - 4rem - 1.6rem);
+      @include breakpoint-x {
+        margin-inline: calc(var(--page-inner-margin) - var(--avatar-size) - var(--spacing-a));
       }
 
-      @media (min-width: 769px) {
-        margin-inline-end: calc(4rem / 2);
-        margin-block: 2.56rem 0;
+      @include breakpoint-y {
+        margin-inline-end: calc(var(--spacing-c) / 2);
+        margin-block: var(--spacing-b) 0;
       }
     }
 
     >#form {
-      @media (min-width: 769px) {
+      @include breakpoint-y {
         grid-area: 1 / 1;
       }
     }
 
     >#messages {
-      @media (min-width: 769px) {
+      @include breakpoint-y {
         grid-area: 2 / 1 / 6 / 1;
       }
     }
 
-    >#marginal>article {
-      padding-bottom: 0;
-
-      @media (min-width: 769px) {
-        padding-bottom: 1.6rem;
-      }
-    }
+    $avatar-gap: calc(var(--page-alignment) - var(--page-inner-margin));
 
     >#form>form,
     >#messages>section {
-      background: var(--paper);
-      border-radius: .25rem;
+      @include snippet.paper;
+      @include snippet.rounded-corners;
 
-      padding: 1.6rem;
+      padding: var(--spacing-a);
 
       >header {
         align-items: center;
 
         img {
-          width: 3rem;
-          height: 3rem;
+          width: var(--avatar-size);
+          height: var(--avatar-size);
           border-radius: 50%;
-          margin-inline-end: 1rem;
+          margin-inline-end: calc(#{$avatar-gap});
 
           &:not([src]) {
             content: url('avatar.svg');
@@ -82,22 +80,22 @@ body {
           '.      id   id';
         grid-template-columns: min-content auto auto;
 
-        font-size: .875rem;
+        font-size: var(--font-size-z);
         color: var(--ink-shading);
 
-        @media (min-width: 540px) {
+        @include breakpoint-x {
           grid-template: 'avatar name id save-checkbox';
-          grid-template-columns: min-content minmax(20%, 8rem) minmax(40%, 16rem) minmax(20%, auto);
+          grid-template-columns: min-content minmax(20%, 9em) minmax(40%, 18em) minmax(20%, auto);
         }
 
         >img {
-          grid-area: avatar;
+          grid-area: 'avatar';
         }
 
         >div:nth-child(2) {
-          grid-area: name;
+          grid-area: 'name';
 
-          margin-inline-start: -.5rem;
+          margin-inline-start: calc(0pt - var(--button-padding));
 
           input {
             min-width: 0;
@@ -106,18 +104,20 @@ body {
         }
 
         >div:nth-child(3) {
-          grid-area: id;
+          grid-area: 'id';
 
           display: flex;
           align-items: center;
 
-          margin-inline-start: -.5rem;
+          --select-padding: calc(var(--button-padding) / 2);
+
+          margin-inline-start: calc(0pt - 2 * var(--select-padding));
 
           &::before,
           &::after {
-            font-size: 1rem;
+            font-size: var(--font-size);
             display: inline-block;
-            width: .25rem;
+            width: var(--select-padding);
             text-align: center;
           }
 
@@ -131,12 +131,11 @@ body {
 
           >div:nth-child(1) {
             select {
-              padding-inline: .25rem .75rem;
+              padding-inline: var(--select-padding) calc(var(--select-padding) + .5em);
             }
 
-            &::after {
-              @include arrow.arrow;
-              margin-inline-start: -.5rem;
+            @include arrow-widget.arrow-after {
+              margin-inline-start: -.5em;
             }
 
             display: flex;
@@ -150,7 +149,7 @@ body {
         }
 
         >div:nth-child(4) {
-          grid-area: save-checkbox;
+          grid-area: 'save-checkbox';
 
           display: flex;
           align-items: center;
@@ -160,23 +159,27 @@ body {
       }
 
       >div:nth-child(2) {
-        margin-top: (1.6rem - .25rem);
+        margin-top: calc(var(--spacing-a) - var(--stroke-width));
 
-        border-radius: .25rem;
-        border: .25rem solid;
+        @include snippet.rounded-corners;
+
+        border: var(--stroke-width) solid;
         color: var(--paint-shading);
-        transition: border-color .2s var(--hover-transition);
+        transition: border-color var(--long-duration) var(--hover-transition);
 
-        font-size: 1rem;
+        font-size: var(--font-size);
 
         resize: vertical;
         overflow: hidden;
-        min-height: 8rem;
+        min-height: 8em;
+
         position: relative;
 
-        @media (min-width: 540px) {
-          margin-inline-start: (4rem - .5rem);
-          margin-top: calc(1.6rem - .25rem - ((3rem - .875rem) / 2 - .5rem));
+        @include breakpoint-x {
+          margin-inline-start: calc(var(--avatar-size) + #{$avatar-gap} - var(--button-padding));
+
+          $above-row-space: calc(var(--avatar-size) - var(--font-size-z)) / 2 - var(--button-padding);
+          margin-top: calc(var(--spacing-a) - var(--stroke-width) - #{$above-row-space});
         }
 
         &:focus-within {
@@ -191,11 +194,13 @@ body {
           border: none;
           outline: none;
           background-color: transparent;
+
           color: var(--ink);
           overflow: auto;
-          padding: (.25rem - .2rem) .25rem;
           font-size: .875rem;
-          line-height: 1.4rem;
+
+          $padding: calc(var(--button-padding) - var(--stroke-width));
+          padding: calc(#{$padding} - (.5lh - .5em)) #{$padding};
         }
 
         >div:nth-child(2) {
@@ -204,24 +209,24 @@ body {
           bottom: 0;
           display: flex;
           align-items: baseline;
-          margin: .5rem 1rem;
+          margin: var(--button-padding) var(--spacing);
 
-          background: var(--paper-shading);
-          border-radius: .25rem;
+          @include snippet.paper-shading;
+          @include snippet.rounded-corners;
 
           output {
             color: var(--ink-shading);
-            padding-inline: 1rem .5rem;
-            font-size: .75rem;
+            padding-inline: var(--spacing) var(--button-padding);
+            font-size: var(--font-size-y);
           }
 
           button {
             color: var(--link);
-            padding-inline: .5rem 1rem;
-            font-size: .75rem;
+            padding-inline: var(--button-padding) var(--spacing);
+            font-size: var(--font-size-y);
 
             &:only-child {
-              padding-inline: 1rem;
+              padding-inline: var(--spacing);
             }
           }
         }
@@ -229,65 +234,71 @@ body {
     }
 
     >#messages {
-      @include empty.placeholder;
+      @include empty-widget.placeholder;
+
+      font-size: var(--font-size);
+      line-height: var(--line-height);
 
       >section {
-        padding-block: (2.56rem - 1rem) 2.56rem;
+        padding-top: calc(var(--spacing-b) - (var(--avatar-size) - 1lh) / 2);
+        padding-bottom: var(--spacing-b);
 
-        box-shadow: var(--box-shadow);
+        @include snippet.box-shadow;
 
         >header {
           display: flex;
+          word-wrap: break-word;
 
-          @media (min-width: 540px) {
-            margin-bottom: (-1rem + .6rem);
+          @include breakpoint-x {
+            margin-bottom: calc(var(--spacing-a) - var(--spacing) - (var(--avatar-size) - 1lh) / 2);
           }
 
           time {
-            font-size: .75rem;
+            font-size: var(--font-size-y);
             color: var(--ink-shading);
           }
         }
 
         pre {
-          font-size: 1rem;
-          line-height: 1.6rem;
-          margin-block: (1rem - .3rem) -.3rem;
+          margin-block: calc(var(--spacing) - (.5lh - .5em)) calc(.5em - .5lh);
           white-space: pre-wrap;
 
           &,
           * {
             font-family: var(--ui-font);
-            font-size: 1rem;
+            font-size: inherit;
           }
 
-          @media (min-width: 540px) {
-            margin-inline-start: 4rem;
+          @include breakpoint-x {
+            margin-inline-start: calc(var(--avatar-size) + #{$avatar-gap});
           }
         }
 
         output {
-          line-height: .6rem + .42rem;
 
           &,
           * {
             font-family: var(--monospace-font);
-            font-size: .667rem;
+            font-size: (100% / 1.5);
+
+            // Trick: When a "lh" is within the "line-height" itself,
+            // it indicates the inherited line height.
+            line-height: calc(1lh - 1.5em + 1em);
           }
         }
       }
 
       >footer {
         color: var(--ink-shading);
-        margin-block: (1.6rem - .3rem);
-        margin-inline: 1.6rem 0;
+        margin-block: calc(var(--spacing-a) - (.5lh - .5em));
+        margin-inline: var(--spacing-a);
 
-        @media (min-width: 540px) {
-          margin-inline-start: (1.6rem + 4rem);
+        @include breakpoint-x {
+          margin-inline-start: calc(var(--spacing-a) + var(--avatar-size) + #{$avatar-gap});
         }
 
-        @media (min-width: 769px) {
-          margin-block: (2.56rem - .3rem);
+        @include breakpoint-y {
+          margin-block: calc(var(--spacing-b) - (.5lh - .5em));
         }
       }
     }

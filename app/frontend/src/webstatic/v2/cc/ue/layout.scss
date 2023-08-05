@@ -1,12 +1,9 @@
+@use 'def/breakpoint' as *;
+
 *,
 :before,
 :after {
   box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
-  -webkit-tap-highlight-color: transparent;
 }
 
 :root {
@@ -15,30 +12,30 @@ html {
   //  18px (1440px) ->
   //  20px (1856px)
 
-  font-size: 12pt;
+  $font-size-breakpoint: 16px;
+  $font-size-breakpoint-b: 20px;
 
-  // @media (min-width: 1024px) {
-  //   font-size: calc(100vw / 234 + 1020pt / 117);
-  // }
+  $px-to-pt: calc(12pt / 16px);
 
-  // A performance improved declaration
+  font-size: ($font-size-breakpoint * $px-to-pt);
+
+  // A higher-performance declaration
   $stairs: 16;
-  @for $i from 0 to $stairs {
-    $viewport_width: calc(1024px + $i * (1856px - 1024px) / $stairs);
+
+  @for $i from 0 through $stairs {
+    $viewport_width: calc($breakpoint + ($breakpoint-b - $breakpoint) * $i / $stairs);
+
     @media (min-width: $viewport_width) {
-      font-size: calc(($viewport_width + 2304px) / 208);
+      $d: calc(($font-size-breakpoint-b - $font-size-breakpoint) * $i / $stairs);
+      font-size: (($font-size-breakpoint + $d) * $px-to-pt);
     }
   }
 
-  @media (min-width: 1856px) {
-    font-size: 15pt;
-  }
-
   // content width:
-  //  256-540px   100vw-3.2rem
+  //  256-540px   100vw - 3.2rem
   //  540-769px   linear
   //  769px       40rem
-  //  769-960px   linear
+  //  769-968px   linear
   //  968px       47.5rem
   //  968-1024px  linear
   //  1024px      54rem
@@ -46,54 +43,50 @@ html {
   //              linear
   //  1440px+     60rem
 
-  --page-margin: 1.6rem;
+  --page-margin: 1.6rem; // --spacing-a
 
-  @media (min-width: 540px) {
-    --page-margin: calc(38900vw / 2290 - 37859rem / 9160);
+  @mixin margin-function($p, $q, $r_rem, $s, $t, $u_rem) {
+    // px+qy=r; sx+ty=u
+
+    $r: calc(($p - $r_rem * $q / 1rem) / 2);
+    $u: calc(($s - $u_rem * $t / 1rem) / 2);
+
+    $x: 100vw * calc(($r * $t - $u * $q) / ($p * $t - $s * $q));
+    $y: 1rem * calc(($p * $u - $r * $s) / ($p * $t - $s * $q));
+
+    @media (min-width: $p) {
+      --page-margin: calc(#{$x} + #{$y});
+    }
   }
 
-  @media (min-width: 769px) {
-    --page-margin: calc(7900vw / 398 - 4385rem / 796);
-  }
+  @include margin-function($breakpoint-x, 16px, 30.55rem, $breakpoint-y, 16px, 40rem);
+  @include margin-function($breakpoint-y, 16px, 40rem, $breakpoint-z, 16px, 47.5rem);
+  @include margin-function($breakpoint-z, 16px, 47.5rem, $breakpoint, 16px, 54rem);
+  @include margin-function($breakpoint, 16px, 54rem, $breakpoint-a, 18px, 60rem);
+  @include margin-function($breakpoint-a, 18px, 60rem, $breakpoint-b, 20px, 60rem);
 
-  @media (min-width: 968px) {
-    --page-margin: calc(-300vw / 7 + 227rem / 7);
-  }
-
-  @media (min-width: 1024px) {
-    --page-margin: calc(500vw / 16 - 15rem);
-  }
-
-  @media (min-width: 1440px) {
-    --page-margin: calc(50vw - 30rem);
-  }
-
-  // weak margin: 3.25rem + .25rem + 1rem
+  // weak margin: 3.25rem + --stroke-width + --spacing
+  --page-inner-margin-gap: calc(3.25rem + var(--stroke-width));
 
   // preferred margin: 
-  //  256-540px page margin
-  //  >540px  page margin + weak margin
-  --page-preferred-margin: var(--page-margin);
+  //  256-540px  page margin
+  //  >540px     page margin + weak margin
+  --page-inner-margin: var(--page-margin);
 
-  @media (min-width: 540px) {
-    --page-preferred-margin: calc(var(--page-margin) + 4.5rem);
+  @include breakpoint-x {
+    --page-inner-margin: calc(var(--page-margin) + var(--page-inner-margin-gap));
   }
+
+  --page-alignment: calc(var(--page-inner-margin) + var(--spacing));
 }
 
 body {
-  color: var(--ink);
-  background: var(--paper);
-  text-align: start;
+  $min-width: 16rem;
 
   margin: 0;
   width: 100%;
-  min-width: 16rem;
+  min-width: $min-width;
   position: relative;
 
-  line-height: 1.6;
-  text-size-adjust: 100%;
-
-  font-weight: 400;
-  direction: ltr;
-  text-rendering: optimizeLegibility;
+  line-height: var(--line-height);
 }

@@ -1,0 +1,5 @@
+@mixin in-widget-scope {
+  :where(#cc-header, body>header, body>main) {
+    @content;
+  }
+}

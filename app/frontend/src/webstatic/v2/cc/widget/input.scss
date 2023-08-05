@@ -1,50 +1,20 @@
-// https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#input_types
+@use 'mixin/input' as mixin;
+@use 'def/scope' as *;
 
-input:not(:is([type=button],
-    [type=checkbox],
-    [type=color],
-    [type=file],
-    [type=hidden],
-    [type=image],
-    [type=radio],
-    [type=range],
-    [type=reset],
-    [type=submit])) {
-  font-size: .875rem;
-  line-height: 1.4rem; // .875 * 1.6
-  padding: calc(.5rem - .875rem * .3) .5rem;
+@include in-widget-scope {
 
-  min-width: 5rem;
+  // https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#input_types
 
-  border: none;
-  background-color: unset;
-  color: var(--ink);
-
-  background: no-repeat bottom, 50% 100%;
-  background-size: 0 100%, 100% 100%;
-  transition: background 0s ease-out;
-  background-image:
-    linear-gradient(to top, var(--paint-highlight) .25rem, transparent .25rem),
-    linear-gradient(to top, var(--hover) .25rem, transparent .25rem);
-
-  text-overflow: ellipsis;
-
-  &:invalid {
-    background-image:
-      linear-gradient(to top, var(--paint-matching-1) .25rem, transparent .25rem),
-      linear-gradient(to top, var(--hover) .25rem, transparent .25rem);
-  }
-
-  &:focus {
-    background-size: 100% 100%, 100% 100%;
-    transition-duration: .3s;
-  }
-
-  &:focus-visible {
-    outline: none;
-  }
-
-  &::placeholder {
-    color: var(--ink-shading);
+  input:not(:is([type=button],
+      [type=checkbox],
+      [type=color],
+      [type=file],
+      [type=hidden],
+      [type=image],
+      [type=radio],
+      [type=range],
+      [type=reset],
+      [type=submit])) {
+    @include mixin.input;
   }
 }

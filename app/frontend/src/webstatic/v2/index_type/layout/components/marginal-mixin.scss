@@ -1,22 +1,22 @@
-@use 'aside-margins' as margins;
+@use 'aside-margins' as *;
+@use '../../../cc/ue/def/breakpoint' as *;
 
 @mixin marginal($grid-row) {
   body>main>#marginal {
-    @include margins.aside-margins;
+    @include aside-margins;
 
-    @media (min-width: 769px) {
+    @include breakpoint-y {
       grid-area: #{$grid-row} / 2;
+      margin-bottom: var(--spacing-b);
     }
 
     >article {
       color: var(--ink-shading);
+      font-size: var(--font-size-y);
 
-      font-size: .75rem;
-      // line-height: 1.2rem; .75rem * 1.6
-
-      padding-inline: 1.6rem 0;
-      padding-block: 0 1.6rem;
-      margin-block: (0rem - .75rem * .3);
+      padding-inline-start: var(--spacing-a);
+      // padding-inline-end: 0;
+      margin-block: calc(.5lh - .5em);
 
       &,
       * {

@@ -1,11 +1,11 @@
-article.typeset .step {
-  border-image: url('data:image/svg+xml;<svg xmlns="http://www.w3.org/2000/svg" width="35" height="100" stroke="#d8ebfe" fill="none" stroke-width="3pt"><polyline points="27,2 9,11.547 9,88.453 27,98 18,82.4116"/></svg>');
-  border-image-slice: 20 0 20 32;
+:root {
+  --step-frame-image: url('data:image/svg+xml;<svg xmlns="http://www.w3.org/2000/svg" width="35" height="100" stroke="#d8ebfe" fill="none" stroke-width="3pt"><polyline points="27,2 9,11.547 9,88.453 27,98 18,82.4116"/></svg>');
+  --step-frame-image-slice: 20 0 20 32;
 }
 
-[data-theme=dark] article.typeset .step {
-  border-image: url('data:image/svg+xml;<svg xmlns="http://www.w3.org/2000/svg" width="35" height="100" stroke="#274c8f" fill="none" stroke-width="3pt"><polyline points="27,2 9,11.547 9,88.453 27,98 18,82.4116"/></svg>');
-  border-image-slice: 20 0 20 32;
+:root[data-theme=dark] {
+  --step-frame-image: url('data:image/svg+xml;<svg xmlns="http://www.w3.org/2000/svg" width="35" height="100" stroke="#274c8f" fill="none" stroke-width="3pt"><polyline points="27,2 9,11.547 9,88.453 27,98 18,82.4116"/></svg>');
+  --step-frame-image-slice: 20 0 20 32;
 }
 
 @font-face {

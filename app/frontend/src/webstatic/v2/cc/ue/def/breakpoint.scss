@@ -1,0 +1,30 @@
+$breakpoint: 1024px;
+$breakpoint-x: 540px;
+$breakpoint-y: 769px;
+$breakpoint-z: 968px;
+$breakpoint-a: 1440px;
+$breakpoint-b: 1856px;
+
+@mixin breakpoint {
+  @media (min-width: $breakpoint) {
+    @content;
+  }
+}
+
+@mixin breakpoint-x {
+  @media (min-width: $breakpoint-x) {
+    @content;
+  }
+}
+
+@mixin breakpoint-y {
+  @media (min-width: $breakpoint-y) {
+    @content;
+  }
+}
+
+@mixin breakpoint-z {
+  @media (min-width: $breakpoint-z) {
+    @content;
+  }
+}

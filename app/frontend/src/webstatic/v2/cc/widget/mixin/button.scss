@@ -1,0 +1,22 @@
+@use '../../ue/def/snippet' as snippet;
+
+@mixin button {
+  appearance: none;
+  display: inline-block;
+  margin: 0;
+
+  font-size: inherit;
+  color: inherit;
+  line-height: var(--line-height);
+  padding-block: calc(var(--button-padding) - (.5lh - .5em));
+  padding-inline: var(--button-padding);
+
+  text-align: center;
+  user-select: none;
+  background: transparent;
+  border: none;
+
+  @include snippet.rounded-corners;
+
+  @include snippet.hover-highlight;
+}

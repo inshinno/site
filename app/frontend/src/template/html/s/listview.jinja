@@ -4,6 +4,31 @@
 <%= htmlWebpackPlugin.tags.headTags %>
 {%- endblock -%}
 
+{%- block title -%}
+{%- if query.get('tag') and query.get('q') -%}
+{{-
+  dgettext('a', 'Search results for {query} with the {tag} tag').format(
+    query=query['q'],
+    tag=query['tag']
+  )
+-}}
+{%- elif query.get('tag') -%}
+{{-
+  dgettext('a', 'Pages tagged with {tag}').format(
+    tag=query['tag']
+  )
+-}}
+{%- elif query.get('q') -%}
+{{- 
+  dgettext('a', 'Search results for {query}').format(
+    query=query['q']
+  )
+-}}
+{%- else -%}
+{{- title -}}
+{%- endif -%}
+{%- endblock -%}
+
 {%- block layer_body -%}
 <section id="articles">
   {%- if query.get('tag') and query.get('q') -%}
@@ -35,13 +60,13 @@
   {%- endif -%}
 
   {%- if not article_entries -%}
-  <header>
+  <output>
     {%- if query.get('tag') or query.get('q') -%}
     {{- dgettext('a', 'The conditions did not match any results.') -}}
     {%- else -%}
     {{- dgettext('a', 'There are no pages here yet.') -}}
     {%- endif -%}
-  </header>
+  </output>
   {%- else -%}
   <ol>
     {%- for entry in article_entries -%}

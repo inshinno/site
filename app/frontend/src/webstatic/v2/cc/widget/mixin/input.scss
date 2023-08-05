@@ -1,0 +1,40 @@
+@mixin input {
+  color: var(--ink);
+  font-size: var(--font-size-z);
+
+  &:disabled,
+  &::placeholder {
+    color: var(--ink-shading);
+  }
+
+  padding-block: calc(var(--button-padding) - (.5lh - .5em));
+  padding-inline: var(--button-padding);
+
+  min-width: 6em;
+  text-overflow: ellipsis;
+
+  border: unset;
+  background-color: unset;
+
+  &:focus-visible {
+    outline: unset;
+  }
+
+  background: no-repeat bottom, 50% 100%;
+  background-size: 0 100%, 100% 100%;
+  transition: background 0s ease-out;
+  background-image:
+    linear-gradient(to top, var(--paint-highlight) var(--stroke-width), transparent var(--stroke-width)),
+    linear-gradient(to top, var(--hover) var(--stroke-width), transparent var(--stroke-width));
+
+  &:invalid {
+    background-image:
+      linear-gradient(to top, var(--paint-matching-1) var(--stroke-width), transparent var(--stroke-width)),
+      linear-gradient(to top, var(--hover) var(--stroke-width), transparent var(--stroke-width));
+  }
+
+  &:focus {
+    background-size: 100% 100%, 100% 100%;
+    transition-duration: var(--long-duration);
+  }
+}

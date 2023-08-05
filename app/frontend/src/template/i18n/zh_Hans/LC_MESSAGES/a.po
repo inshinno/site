@@ -29,6 +29,9 @@ msgstr "带有 {tag} 标签的 {query} 搜索结果"
 msgid "Search results for {query}"
 msgstr "{query} 的搜索结果"
 
+msgid "Pages tagged with {tag}"
+msgstr "带有 {tag} 标签的页面"
+
 msgid "Pages tagged with {tag} (click {here} to search within content instead)"
 msgstr "带有 {tag} 标签的页面（点击{here}改在内容中搜索）"
 

@@ -1,5 +1,24 @@
 @use 'assets';
 
+$margin-bleeder: var(--spacing-a);
+
+:root {
+  --text-indent: 2rem;
+}
+
+:root {
+  --pre-selection: rgba(0, 0, 0, .15);
+  --emphasis-paint: var(--press);
+  --invert-filter: none;
+}
+
+:root[data-theme=dark] {
+  --pre-selection: rgba(128, 255, 255, .3);
+  --emphasis-paint: var(--paint);
+  --invert-filter: invert(1) hue-rotate(180deg);;
+}
+
+
 article.typeset {
 
   &::before {
@@ -12,9 +31,9 @@ article.typeset {
     content: '';
     display: block;
     background: var(--paint-highlight);
-    height: .25rem;
+    height: var(--stroke-width);
     margin-top: 2.56rem;
-    margin-inline: -1.6rem;
+    margin-inline: calc(0pt - $margin-bleeder);
   }
 
   &,
@@ -28,8 +47,8 @@ article.typeset {
 
   // ----------------------------------------------------------------
 
-  $h1234: "h1, h2, h3, h4";
-  $blocks: "blockquote, .object-frame, .callout, .io, pre, table, figure, .math.block, dl, ol, ul";
+  $h1234: 'h1, h2, h3, h4';
+  $blocks: 'blockquote, .object-frame, .callout, .io, pre, table, figure, .math.block, dl, ol, ul';
 
   line-height: 1.8;
 
@@ -43,7 +62,7 @@ article.typeset {
   >.math.block {
     overflow-x: auto;
     width: max-content;
-    max-width: calc(100% + 1.6rem);
+    max-width: calc(100% + $margin-bleeder);
   }
 
   >pre,
@@ -111,6 +130,9 @@ article.typeset {
     border-block: .9375rem solid;
     margin-block: (-.9375rem - 1.4rem);
     margin-inline-start: -1.6rem;
+
+    border-image: var(--step-frame-image);
+    border-image-slice: var(--step-frame-image-slice);
   }
 
   // ----------------------------------------------------------------
@@ -144,13 +166,14 @@ article.typeset {
   }
 
   >:is(#{$h1234}) {
-    padding-inline-start: 2rem;
+    padding-inline-start: var(--text-indent);
 
     &::before {
       display: inline-block;
-      min-width: 1.5rem;
+      min-width: max(0pt, var(--text-indent) - .5rem);
       text-align: end;
-      margin-inline: -2rem .5rem;
+      margin-inline-start: min(0pt, 0pt - var(--text-indent));
+      margin-inline-end: .5rem;
       font-weight: normal;
     }
   }
@@ -217,7 +240,7 @@ article.typeset {
 
   hr {
     border: 0;
-    border-top: .25rem solid var(--paint-highlight);
+    border-top: var(--stroke-width) solid var(--paint-highlight);
     border-image: linear-gradient(to right, transparent 30%, var(--paint-highlight) 30% 70%, transparent 70%) 30 30 stretch;
   }
 
@@ -236,7 +259,7 @@ article.typeset {
   }
 
   p {
-    text-indent: 2rem;
+    text-indent: var(--text-indent);
   }
 
   .center,
@@ -254,12 +277,12 @@ article.typeset {
 
   p>img,
   p>svg {
-    max-width: calc(100% - 4rem);
+    max-width: calc(100% - 2 * var(--text-indent));
   }
 
   ol,
   ul {
-    padding-inline-start: 1rem;
+    padding-inline-start: max(0pt, var(--text-indent) - 1rem);
   }
 
   ul {
@@ -334,21 +357,21 @@ article.typeset {
   blockquote {
     margin-inline: 0;
     border: none;
-    border-inline-start: .25rem solid var(--paint-highlight);
+    border-inline-start: var(--stroke-width) solid var(--paint-highlight);
   }
 
   .object-frame {
-    border: .25rem solid var(--paper-shading);
-    border-top: .25rem solid var(--paint-matching-1);
+    border: var(--stroke-width) solid var(--paper-shading);
+    border-top: var(--stroke-width) solid var(--paint-matching-1);
   }
 
   .callout {
-    border-inline-start: .25rem solid var(--paint-matching-3);
+    border-inline-start: var(--stroke-width) solid var(--paint-matching-3);
     background: var(--paper-shading);
   }
 
   .io {
-    border-inline-start: .25rem solid var(--paint-matching-2);
+    border-inline-start: var(--stroke-width) solid var(--paint-matching-2);
     background: var(--paper-shading);
   }
 
@@ -357,8 +380,8 @@ article.typeset {
   .callout,
   .io {
     padding-block: .0625rem;
-    padding-inline-start: 2rem - .25rem;
-    padding-inline-end: 2rem;
+    padding-inline-start: calc(var(--text-indent) - var(--stroke-width));
+    padding-inline-end: var(--text-indent);
 
     blockquote,
     .object-frame,
@@ -384,7 +407,7 @@ article.typeset {
       margin-bottom: -.5rem;
 
       [type=button] {
-        margin-inline-start: -.5rem;
+        margin-inline-start: calc(0pt - var(--button-padding));
         color: var(--link);
         user-select: text;
         font-size: 1rem;
@@ -427,8 +450,7 @@ article.typeset {
     padding-inline: 2rem;
     border-inline: none;
     width: 70%;
-    border-top: .25rem solid var(--paint-highlight);
-    border-bottom: .25rem solid var(--paint-highlight);
+    border-block: var(--stroke-width) solid var(--paint-highlight);
     color: var(--ink-highlight);
 
     &,
@@ -498,7 +520,7 @@ article.typeset {
   }
 
   mark {
-    outline: .25rem solid var(--press);
+    outline: var(--stroke-width) solid var(--press);
     background: var(--press);
     color: inherit;
   }
@@ -506,7 +528,7 @@ article.typeset {
   em,
   strong {
     font-weight: normal;
-    background: linear-gradient(to top, var(--press) .25rem, transparent .25rem);
+    background: linear-gradient(to top, var(--emphasis-paint) var(--stroke-width), transparent var(--stroke-width));
 
     &,
     * {
@@ -542,12 +564,12 @@ article.typeset {
     samp,
     code {
       display: block;
-      border-width: .25rem;
-      border-radius: .25rem;
+      border-width: var(--stroke-width);
+      border-radius: var(--stroke-width);
       margin: 0;
       width: 100%;
       line-height: 1.5;
-      padding: calc(1rem - .25rem - .25rem) calc(1rem - .25rem);
+      padding: calc(1rem - var(--stroke-width) - (.5lh - .5em)) calc(1rem - var(--stroke-width));
     }
 
     samp {
@@ -573,7 +595,7 @@ article.typeset {
     }
 
     ::selection {
-      background: rgba(0, 0, 0, .15) !important;
+      background: var(--pre-selection) !important;
     }
 
     &[data-line] code {
@@ -592,12 +614,12 @@ article.typeset {
     }
 
     th {
-      border-bottom: .25rem solid var(--paint);
+      border-bottom: var(--stroke-width) solid var(--paint);
     }
 
     tr:nth-child(odd) td {
       background: no-repeat center linear-gradient(var(--paint-washy) 0 100%);
-      background-size: calc(100% - .25rem);
+      background-size: calc(100% - var(--stroke-width));
     }
   }
 
@@ -609,10 +631,14 @@ article.typeset {
   img {
     max-width: 100%;
     max-height: 60vh;
+
+    &.invertable {
+      filter: var(--invert-filter);
+    }
   }
 
   figure {
-    margin-inline: 2rem;
+    margin-inline: var(--text-indent);
     font-size: .875rem;
 
     >img {
@@ -622,21 +648,5 @@ article.typeset {
     >figcaption {
       margin-top: 1.2rem;
     }
-  }
-}
-
-
-[data-theme=dark] article.typeset {
-  pre ::selection {
-    background: rgba(128, 255, 255, .3) !important;
-  }
-
-  em,
-  strong {
-    background: linear-gradient(to top, var(--paint) .25rem, transparent .25rem);
-  }
-
-  img.invertable {
-    filter: invert(1) hue-rotate(180deg);
   }
 }

@@ -1,0 +1,118 @@
+@use 'button' as *;
+@use '../../ue/def/snippet' as snippet;
+
+@mixin menu {
+  &.cco {
+    &:where(.show:not(.unmask)),
+    &:where(.unmask:not(.show)) {
+      display: unset;
+    }
+
+    &.show:not(.unmask),
+    &.unmask:not(.show) {
+      opacity: 0;
+      transform: scale(0);
+    }
+
+    transform-origin: var(--inline-end-pos) 0;
+
+    transition: transform var(--long-duration) var(--hover-transition),
+    opacity var(--short-duration) var(--hover-transition);
+
+    position: absolute;
+    z-index: 1000;
+
+    top: 100%;
+    inset-inline-end: 0;
+
+    width: max-content;
+
+    @include snippet.overlay-shadow;
+  }
+
+  @include snippet.paint-shading;
+  @include snippet.rounded-corners;
+
+  &,
+  &.show:not(.unmask),
+  &.unmask:not(.show) {
+    display: flex;
+  }
+
+  align-items: baseline;
+  padding-inline: calc(var(--spacing-a) - var(--button-padding));
+  overflow-x: auto;
+  overflow-y: unset;
+
+  a {
+    @include button;
+  }
+
+  a,
+  label {
+    display: inline-block;
+    text-align: center;
+    user-select: none;
+    font-size: var(--font-size-z);
+    color: var(--ink);
+    padding-inline: var(--button-padding);
+
+    padding-top: calc(var(--spacing-a) - (.5lh - .5em) + (var(--font-size) - 1em));
+    padding-bottom: calc(var(--spacing-a) - (.5lh - .5em));
+
+    small {
+      color: var(--link-shading);
+    }
+
+    &.active {
+      color: var(--ink-highlight);
+    }
+  }
+
+  a:hover small {
+    color: var(--link);
+  }
+
+  a.menu-header,
+  label {
+    font-size: var(--font-size);
+    color: var(--ink-shading);
+    padding-block: calc(var(--spacing-a) - (.5lh - .5em));
+  }
+}
+
+@mixin vertical-menu {
+  @include menu;
+
+  padding-inline: 0;
+  padding-block: calc(var(--spacing-a) - var(--button-padding));
+  flex-direction: column;
+  overflow-x: unset;
+  overflow-y: auto;
+
+  a,
+  a.menu-header,
+  label {
+    padding-inline: var(--spacing-a);
+    padding-block: calc(var(--button-padding) - (.5lh - .5em));
+    width: 100%;
+    text-align: start;
+  }
+
+  $group-gap: calc(var(--spacing-a) - (.5lh - .5em) - var(--button-padding));
+
+  a:not(.menu-header) {
+
+    &:has(+a.menu-header),
+    &:has(+label) {
+      padding-bottom: $group-gap;
+    }
+  }
+
+  a.menu-header,
+  label {
+    &+a:not(.menu-header) {
+      padding-top: $group-gap;
+    }
+  }
+}

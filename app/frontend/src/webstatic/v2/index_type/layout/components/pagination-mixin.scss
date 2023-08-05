@@ -1,9 +1,11 @@
+@use '../../../cc/ue/def/breakpoint' as *;
+
 @mixin pagination() {
   color: var(--ink-shading);
 
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: var(--spacing);
 
   &::before {
     content: '';
@@ -11,13 +13,12 @@
     flex-shrink: 0;
     background: var(--paint);
 
-    height: .25rem;
-    width: var(--page-margin);
-    margin-inline-end: 1.6rem - 1rem;
+    height: var(--stroke-width);
+    width: var(--page-inner-margin);
+    margin-inline-end: calc(var(--spacing-a) - var(--spacing));
 
-    @media (min-width: 540px) {
-      width: calc(var(--page-margin) + 3.5rem);
-      margin-inline-end: 1rem - 1rem;
+    @include breakpoint-x {
+      margin-inline-end: (var(--spacing) - var(--spacing));
     }
   }
 }

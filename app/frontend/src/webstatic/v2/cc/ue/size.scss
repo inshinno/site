@@ -1,0 +1,18 @@
+:root {
+  --stroke-width: .25rem;
+
+  --line-height: 1.6;
+
+  --font-size: 1rem;
+  --font-size-y: .75rem;
+  --font-size-z: .875rem;
+  --font-size-a: 1.08rem;
+  --font-size-b: 1.166rem;
+
+  --spacing: 1rem;
+  --spacing-a: 1.6rem;
+  --spacing-b: 2.56rem;
+  --spacing-c: 4rem;
+  
+  --button-padding: calc(var(--spacing) / 2);
+}

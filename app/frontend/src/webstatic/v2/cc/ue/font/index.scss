@@ -4,8 +4,12 @@
 @use 'ko';
 @use 'zh-Hans';
 
-// Select every single elements directly, so that
-// different variables are applied for different languages
-* {
-  font-family: var(--ui-font);
+body {
+  font-weight: normal;
+
+  // Select every single elements directly, so that
+  // different variables are applied for different languages
+  &, * {
+    font-family: var(--ui-font);
+  }
 }

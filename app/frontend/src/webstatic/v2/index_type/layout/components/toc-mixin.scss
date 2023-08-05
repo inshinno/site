@@ -1,33 +1,35 @@
-@use 'aside-margins' as margins;
-
-@use '../../../cc/widget/widget' as widgets;
+@use 'aside-margins' as *;
+@use '../../../cc/widget/mixin/menu' as menu-widget;
+@use '../../../cc/ue/def/breakpoint' as *;
+@use '../../../cc/ue/def/snippet' as snippet;
 
 @mixin toc($grid-row) {
   body>main>#toc {
-    @include margins.aside-margins;
-    @include widgets.vertical-menu;
+    @include aside-margins;
+    @include menu-widget.vertical-menu;
 
-    &.placeholder {
+    &.no-headings {
       display: none;
     }
 
-    @media (min-width: 769px) {
+    @include breakpoint-y {
       grid-area: #{$grid-row} / 2;
 
       margin-block: 0;
 
       position: sticky;
-      top: 2.56rem;
+      top: var(--spacing-b);
 
-      min-width: 6.55rem;
+      min-width: 6em;
       width: fit-content;
       justify-self: end;
 
       height: fit-content;
-      max-height: calc(100vh - 2 * 2.56rem);
 
-      &.placeholder {
-        display: flex; // from widget.scss
+      @include snippet.height-limited;
+
+      &.no-headings {
+        display: flex; // show as a menu (from menu.scss)
       }
     }
 

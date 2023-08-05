@@ -1,40 +1,49 @@
+@use '../../cc/ue/def/breakpoint' as *;
+@use '../../cc/ue/def/snippet' as snippet;
+
+$text-indent: var(--text-indent, 2rem); // from calcture.scss
+
 @mixin article {
   body>main {
     >#search-form {
-      margin-bottom: 1.6rem;
-
-      @media (min-width: 769px) {
-        margin-bottom: 2.56rem;
+      @include breakpoint-y {
+        margin-bottom: var(--spacing-b);
       }
     }
 
     >header {
       margin-block: 0;
-      margin-inline: var(--page-preferred-margin);
+      margin-inline: var(--page-inner-margin);
 
-      @media (min-width: 769px) {
+      @include breakpoint-y {
         grid-area: 1 / 1 / 5 / 1;
-        margin-inline-start: calc(var(--page-preferred-margin) - 1rem);
-        margin-inline-end: calc(4rem / 2);
+        margin-inline-start: var(--page-inner-margin);
+        margin-inline-end: calc(var(--spacing-c) / 2); // from aside-margins.scss
       }
 
-      @media (min-width: 1024px) {
-        margin-inline-start: var(--page-preferred-margin);
+      @include breakpoint {
+        margin-inline-start: var(--page-alignment);
       }
 
-      border: 0rem;
-      border-image: linear-gradient(to right, var(--paint) 50%, transparent 50%) 30 30 stretch;
-      border-bottom: .25rem solid var(--paint);
+      border: 0;
+      border-image: linear-gradient(var(--inline-angle), var(--paint) 50%, transparent 50%) 30 30 stretch;
+      border-bottom: var(--stroke-width) solid var(--paint);
 
       img {
+        --uncover-height: 8rem;
+        --uncover-percentage: .375;
+
+        $height: calc(var(--uncover-height) / (1 - var(--uncover-percentage)));
+
         max-width: 100%;
-        max-height: calc(8rem / .625);
+        max-height: calc(#{$height});
         width: auto;
         height: auto;
-        margin-top: max((8rem / .625 * -.35), -35%);
-        border-radius: .25rem;
+        margin-top: max(#{$height} * (0 - var(--uncover-percentage)), -100% * var(--uncover-percentage));
         opacity: .25;
-        transition: all .3s var(--motion-transition);
+        transition: all var(--long-duration) var(--motion-transition);
+
+        @include snippet.rounded-corners;
 
         &:hover {
           border-radius: 0;
@@ -44,15 +53,17 @@
       }
 
       >h1 {
-        // <1024px   28pt(2.333rem)
-        // 1024-1856px linear
-        // 1856px(scaled 1484.8px) 32pt(2.667rem)
+        // <1024px      28pt(2.333rem)
+        // 1024-1856px  linear
+        // 1856px(scaled 1484.8px)
+        //              32pt(2.667rem)
 
         --heading-fontsize: clamp(28rem / 12, 500vw / 432 + 43rem / 27, 32rem / 12);
+
         font-size: var(--heading-fontsize);
         line-height: 1.2;
-        margin-top: calc(2.56rem + 1.6rem - .1 * var(--heading-fontsize));
-        margin-bottom: calc(.9 * var(--heading-fontsize));
+        margin-top: calc(var(--spacing-b) + var(--spacing-a) - (.5lh - .5em));
+        margin-bottom: calc(1em - (.5lh - .5em));
         text-wrap: balance;
 
         font-weight: normal;
@@ -60,14 +71,14 @@
       }
 
       >p {
-        margin-block: -.3rem;
+        margin-block: calc(.5em - .5lh);
       }
 
       >small {
         display: block;
-        margin-block: (2.56rem - .1rem) (.75rem - .1rem);
-        font-size: .75rem;
-        line-height: 1.2rem;
+        font-size: var(--font-size-y);
+        margin-top: calc(var(--spacing-b) - (.5lh - .5em));
+        margin-bottom: calc(1em - (.5lh - .5em));
 
         time,
         a {
@@ -81,22 +92,25 @@
     }
 
     >article {
-      margin-block: 1.6rem 0;
+      // consistent with definitions above
+
+      margin-top: var(--spacing-a);
+      margin-bottom: 0;
       margin-inline: var(--page-margin);
 
-      @media (min-width: 540px) {
-        margin-inline: calc(var(--page-preferred-margin) - 2rem);
+      @include breakpoint-x {
+        margin-inline: calc(var(--page-alignment) - $text-indent);
       }
 
-      @media (min-width: 769px) {
+      @include breakpoint-y {
         grid-area: 5 / 1 / 6 / 1;
-        margin-top: 2.56rem;
-        margin-inline-start: calc(var(--page-preferred-margin) - 2rem - 1rem);
-        margin-inline-end: calc(4rem / 2);
+        margin-top: var(--spacing-b);
+        margin-inline-start: calc(var(--page-inner-margin) - $text-indent);
+        margin-inline-end: calc(var(--spacing-c) / 2);
       }
 
-      @media (min-width: 1024px) {
-        margin-inline-start: calc(var(--page-preferred-margin) - 2rem);
+      @include breakpoint {
+        margin-inline-start: calc(var(--page-alignment) - $text-indent);
       }
     }
   }

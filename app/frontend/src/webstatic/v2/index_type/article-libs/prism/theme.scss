@@ -1,11 +1,35 @@
 @use 'sass:meta';
+// @use 'sass:string';
+
+// @function repeat-string($str, $n) {
+//   $result: '';
+//   @for $i from 1 through $n {
+//     $result: $result + $str;
+//   }
+//   @return $result;
+// }
+
+// @function nobrain-selectors($n) {
+//   $result: '';
+//   @for $i from 1 through $n {
+//     $result: $result + repeat-string('[data-theme] ', $i) + '&,';
+//   }
+//   $result: '&,' + $result;
+//   @return string.slice($result, 1, -2);
+// }
+
+// @mixin use-nobrain-selectors($max: 8) {
+//   #{nobrain-selectors($max)} {
+//     @content;
+//   }
+// }
 
 :where(article.typeset) {
   @include meta.load-css('../../../../node_modules/prism-themes/themes/prism-one-light.css');
 }
 
-:where([data-theme='dark']) :where(article.typeset) {
-  // Expect the minimizer to combine the includes and remove duplications
+:where(:root[data-theme=dark] article.typeset) {
+  // Expect the minimizer to merge inclusions and remove duplicates
   @include meta.load-css('../../../../node_modules/prism-themes/themes/prism-one-dark.css');
   @include meta.load-css('../../../../node_modules/prism-themes/themes/prism-nord.css');
 }
