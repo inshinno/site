@@ -4,10 +4,10 @@
 @mixin marginal($grid-row) {
   body>main>#marginal {
     @include aside-margins;
+    margin-bottom: var(--spacing-b);
 
     @include breakpoint-y {
       grid-area: #{$grid-row} / 2;
-      margin-bottom: var(--spacing-b);
     }
 
     >article {

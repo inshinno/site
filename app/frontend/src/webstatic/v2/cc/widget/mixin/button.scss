@@ -11,6 +11,7 @@
   padding-block: calc(var(--button-padding) - (.5lh - .5em));
   padding-inline: var(--button-padding);
 
+  word-wrap: break-word;
   text-align: center;
   user-select: none;
   background: transparent;

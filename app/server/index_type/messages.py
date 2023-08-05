@@ -13,7 +13,7 @@ from handler.template import dngettext, json, template
 from starlette.requests import Request
 
 from .article_lib.layernav import general_layer_nav
-
+from .articles import article_all
 
 general_message_dir = 'messages'
 
@@ -171,6 +171,8 @@ def handle_get_message(d: DispatchRecord, as_json: bool):
             'title': title
         })
 
+    marginal = article_all.get((d.real_layer_dir, d.layer_path, 'index.md'))
+
     return template(
         'm/msgboard.jinja',
 
@@ -179,6 +181,7 @@ def handle_get_message(d: DispatchRecord, as_json: bool):
         end=end,
         show_form=show_form,
         query=d.query,
+        marginal=marginal,
 
         title=title,
         branch=d.branch,

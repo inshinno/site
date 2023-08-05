@@ -59,7 +59,7 @@ body {
           width: var(--avatar-size);
           height: var(--avatar-size);
           border-radius: 50%;
-          margin-inline-end: calc(#{$avatar-gap});
+          margin-inline-end: max(var(--spacing), $avatar-gap);
 
           &:not([src]) {
             content: url('avatar.svg');
@@ -89,11 +89,11 @@ body {
         }
 
         >img {
-          grid-area: 'avatar';
+          grid-area: avatar;
         }
 
         >div:nth-child(2) {
-          grid-area: 'name';
+          grid-area: name;
 
           margin-inline-start: calc(0pt - var(--button-padding));
 
@@ -104,7 +104,7 @@ body {
         }
 
         >div:nth-child(3) {
-          grid-area: 'id';
+          grid-area: id;
 
           display: flex;
           align-items: center;
@@ -149,7 +149,7 @@ body {
         }
 
         >div:nth-child(4) {
-          grid-area: 'save-checkbox';
+          grid-area: save-checkbox;
 
           display: flex;
           align-items: center;
@@ -176,10 +176,10 @@ body {
         position: relative;
 
         @include breakpoint-x {
-          margin-inline-start: calc(var(--avatar-size) + #{$avatar-gap} - var(--button-padding));
+          margin-inline-start: calc(var(--avatar-size) + $avatar-gap - var(--button-padding));
 
-          $above-row-space: calc(var(--avatar-size) - var(--font-size-z)) / 2 - var(--button-padding);
-          margin-top: calc(var(--spacing-a) - var(--stroke-width) - #{$above-row-space});
+          $above-row-space: calc((var(--avatar-size) - var(--font-size-z)) / 2 - var(--button-padding));
+          margin-top: calc(var(--spacing-a) - var(--stroke-width) - $above-row-space);
         }
 
         &:focus-within {
@@ -200,7 +200,7 @@ body {
           font-size: .875rem;
 
           $padding: calc(var(--button-padding) - var(--stroke-width));
-          padding: calc(#{$padding} - (.5lh - .5em)) #{$padding};
+          padding: calc($padding - (.5lh - .5em)) $padding;
         }
 
         >div:nth-child(2) {
@@ -270,7 +270,7 @@ body {
           }
 
           @include breakpoint-x {
-            margin-inline-start: calc(var(--avatar-size) + #{$avatar-gap});
+            margin-inline-start: calc(var(--avatar-size) + $avatar-gap);
           }
         }
 
@@ -294,7 +294,7 @@ body {
         margin-inline: var(--spacing-a);
 
         @include breakpoint-x {
-          margin-inline-start: calc(var(--spacing-a) + var(--avatar-size) + #{$avatar-gap});
+          margin-inline-start: calc(var(--spacing-a) + var(--avatar-size) + $avatar-gap);
         }
 
         @include breakpoint-y {

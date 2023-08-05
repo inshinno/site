@@ -9,153 +9,159 @@
 @include search-form.search-form(3);
 @include marginal.marginal(4);
 
-body>main>#articles {
-  margin-block: var(--spacing-b) 0;
-  margin-inline: var(--page-margin);
-
-  @include breakpoint-y {
-    grid-area: 1 / 1 / 6 / 1;
-    margin-inline: var(--page-margin) calc(var(--spacing-c) / 2);
+body>main {
+  >#marginal {
+    margin-block: var(--spacing-b);
   }
 
-  >header,
-  >output {
-    color: var(--ink-shading);
-
-    margin-block: calc(.5em - .5lh) calc(var(--spacing-b) - (.5lh - .5em));
-    margin-inline: 0;
-
-    @include breakpoint-x {
-      margin-inline-start: calc(var(--page-alignment) - var(--page-margin));
-    }
-
-    em {
-      font-style: normal;
-      color: var(--ink);
-      display: inline-block;
-    }
-  }
-
-  >footer {
-    @include pagination.pagination;
-
-    margin-block: calc(var(--spacing-b) - (.5lh - .5em));
-    margin-inline: calc(0pt - var(--page-margin));
-  }
-
-  >ol {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-
-    display: grid;
-    gap: var(--spacing-b);
-
-    grid-template-columns: auto;
-
-    @include breakpoint-x {
-      grid-template-columns: auto auto;
-    }
+  >#articles {
+    margin-block: var(--spacing-b) 0;
+    margin-inline: var(--page-margin);
 
     @include breakpoint-y {
-      grid-template-columns: auto;
+      grid-area: 1 / 1 / 6 / 1;
+      margin-inline: var(--page-margin) calc(var(--spacing-c) / 2);
     }
 
-    @include breakpoint-z {
-      grid-template-columns: auto auto;
+    >header,
+    >output {
+      color: var(--ink-shading);
+
+      margin-block: calc(.5em - .5lh) calc(var(--spacing-b) - (.5lh - .5em));
+      margin-inline: 0;
+
+      @include breakpoint-x {
+        margin-inline-start: calc(var(--page-alignment) - var(--page-margin));
+      }
+
+      em {
+        font-style: normal;
+        color: var(--ink);
+        display: inline-block;
+      }
     }
 
-    li a {
-      @include snippet.box-shadow;
+    >footer {
+      @include pagination.pagination;
 
+      margin-block: calc(var(--spacing-b) - (.5lh - .5em));
+      margin-inline: calc(0pt - var(--page-margin));
+    }
+
+    >ol {
+      list-style: none;
+      margin: 0;
       padding: 0;
+
       display: grid;
-      grid-template-columns: calc(var(--page-inner-margin-gap) - var(--stroke-width)) auto;
-      gap: var(--stroke-width);
-      overflow: hidden;
+      gap: var(--spacing-b);
 
-      >aside:nth-child(1) {
-        position: relative;
+      grid-template-columns: auto;
+
+      @include breakpoint-x {
+        grid-template-columns: auto auto;
+      }
+
+      @include breakpoint-y {
+        grid-template-columns: auto;
+      }
+
+      @include breakpoint-z {
+        grid-template-columns: auto auto;
+      }
+
+      li a {
+        @include snippet.box-shadow;
+
+        padding: 0;
+        display: grid;
+        grid-template-columns: calc(var(--page-inner-margin-gap) - var(--stroke-width)) auto;
+        gap: var(--stroke-width);
         overflow: hidden;
-        z-index: -1;
 
-        &:empty {
-          @include snippet.paint-shading;
+        >aside:nth-child(1) {
+          position: relative;
+          overflow: hidden;
+          z-index: -1;
+
+          &:empty {
+            @include snippet.paint-shading;
+          }
+
+          img {
+            position: absolute;
+            height: 100%;
+            width: auto;
+            top: 0;
+            inset-inline-end: -60%;
+            transition: inset var(--long-duration) var(--motion-transition);
+            opacity: .25;
+          }
         }
 
-        img {
-          position: absolute;
-          height: 100%;
-          width: auto;
-          top: 0;
-          inset-inline-end: -60%;
-          transition: inset var(--long-duration) var(--motion-transition);
-          opacity: .25;
-        }
-      }
+        >aside:nth-child(2) {
+          text-align: start;
+          line-height: var(--line-height);
+          padding-inline: var(--spacing) var(--spacing-a);
 
-      >aside:nth-child(2) {
-        text-align: start;
-        line-height: var(--line-height);
-        padding-inline: var(--spacing) var(--spacing-a);
+          --title-font-size: var(--font-size-a);
+          --detail-font-size: var(--font-size-y);
+          --line-margin-C: 1rem;
+          --line-margin-E: .825rem;
 
-        --title-font-size: var(--font-size-a);
-        --detail-font-size: var(--font-size-y);
-        --line-margin-C: 1rem;
-        --line-margin-E: .825rem;
+          $inline-margin: calc((var(--line-height) - 1) / 2);
+          $title-inline-margin: calc(var(--title-font-size) * $inline-margin);
+          $detail-inline-margin: calc(var(--detail-font-size) * $inline-margin);
 
-        $inline-margin: calc((var(--line-height) - 1) / 2);
-        $title-inline-margin: calc(var(--title-font-size) * #{$inline-margin});
-        $detail-inline-margin: calc(var(--detail-font-size) * #{$inline-margin});
+          padding-top: calc(var(--spacing-a) - $title-inline-margin);
+          padding-bottom: calc(var(--spacing-a) - $detail-inline-margin);
 
-        padding-top: calc(var(--spacing-a) - #{$title-inline-margin});
-        padding-bottom: calc(var(--spacing-a) - #{$detail-inline-margin});
+          color: var(--ink-shading);
+          font-size: var(--detail-font-size);
 
-        color: var(--ink-shading);
-        font-size: var(--detail-font-size);
+          .entry-title {
+            color: var(--ink);
+            font-size: var(--title-font-size);
+            text-wrap: balance;
 
-        .entry-title {
-          color: var(--ink);
-          font-size: var(--title-font-size);
-          text-wrap: balance;
+            display: inline-block;
+            margin-bottom: calc(var(--line-margin-C) / 2 - $title-inline-margin);
+          }
 
-          display: inline-block;
-          margin-bottom: calc(var(--line-margin-C) / 2 - #{$title-inline-margin});
-        }
+          .entry-date {
+            display: inline-block;
+            margin-top: calc(var(--line-margin-E) - var(--line-margin-C) / 2 - $detail-inline-margin);
+            margin-bottom: calc(var(--line-margin-E) - var(--line-margin-C) / 2 - $detail-inline-margin);
+          }
 
-        .entry-date {
-          display: inline-block;
-          margin-top: calc(var(--line-margin-E) - var(--line-margin-C) / 2 - #{$detail-inline-margin});
-          margin-bottom: calc(var(--line-margin-E) - var(--line-margin-C) / 2 - #{$detail-inline-margin});
+          .entry-description {
+            margin-top: calc(var(--line-margin-C) / 2 - $detail-inline-margin);
+            display: block;
+          }
         }
 
-        .entry-description {
-          margin-top: calc(var(--line-margin-C) / 2 - #{$detail-inline-margin});
-          display: block;
-        }
-      }
-
-      transition: unset;
-      background: transparent;
-
-      >aside {
-        transition: background var(--short-duration) var(--hover-transition);
-        @include snippet.paper-shading;
-      }
-
-      &:hover {
-        >aside:nth-child(1) img {
-          inset-inline-end: -70%;
-        }
+        transition: unset;
+        background: transparent;
 
         >aside {
-          background: var(--hover);
+          transition: background var(--short-duration) var(--hover-transition);
+          @include snippet.paper-shading;
         }
-      }
 
-      &:active {
-        >aside {
-          background: var(--press);
+        &:hover {
+          >aside:nth-child(1) img {
+            inset-inline-end: -70%;
+          }
+
+          >aside {
+            background: var(--hover);
+          }
+        }
+
+        &:active {
+          >aside {
+            background: var(--press);
+          }
         }
       }
     }

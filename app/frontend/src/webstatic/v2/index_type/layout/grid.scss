@@ -24,7 +24,7 @@ body>main {
     $left-column: calc(100% * (1 - #{$sp}) + (2 * #{$sp} - 1) * var(--page-margin));
     $right-column: calc(100% * #{$sp} + (1 - #{$sp} * 2) * var(--page-margin));
 
-    grid-template-columns: #{$left-column} #{$right-column};
+    grid-template-columns: $left-column $right-column;
     grid-template-rows: repeat(5, minmax(0, auto));
 
     >#layer-nav {

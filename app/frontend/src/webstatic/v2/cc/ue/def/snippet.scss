@@ -3,11 +3,12 @@
 }
 
 @mixin hover-highlight {
-  color: var(--ink-shading);
+  &:disabled {
+    cursor: not-allowed;
+    color: var(--ink-shading);
+  }
 
   &:not(:disabled) {
-    color: var(--ink);
-
     cursor: pointer;
     transition: background var(--short-duration) var(--hover-transition);
 

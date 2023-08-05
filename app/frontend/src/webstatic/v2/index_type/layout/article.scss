@@ -36,10 +36,10 @@ $text-indent: var(--text-indent, 2rem); // from calcture.scss
         $height: calc(var(--uncover-height) / (1 - var(--uncover-percentage)));
 
         max-width: 100%;
-        max-height: calc(#{$height});
+        max-height: $height;
         width: auto;
         height: auto;
-        margin-top: max(#{$height} * (0 - var(--uncover-percentage)), -100% * var(--uncover-percentage));
+        margin-top: max($height * (0 - var(--uncover-percentage)), -100% * var(--uncover-percentage));
         opacity: .25;
         transition: all var(--long-duration) var(--motion-transition);
 

@@ -72,12 +72,12 @@
   //  256-540px  page margin
   //  >540px     page margin + weak margin
   --page-inner-margin: var(--page-margin);
+  --page-alignment: var(--page-margin);
 
   @include breakpoint-x {
     --page-inner-margin: calc(var(--page-margin) + var(--page-inner-margin-gap));
+    --page-alignment: calc(var(--page-inner-margin) + var(--spacing)); 
   }
-
-  --page-alignment: calc(var(--page-inner-margin) + var(--spacing));
 }
 
 body {
