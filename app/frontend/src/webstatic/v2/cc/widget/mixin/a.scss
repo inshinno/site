@@ -10,7 +10,7 @@
 
   &[target='_blank'] {
     &::after {
-      content: '\2060↗'; // \2060 = &nobreak;
+      content: '\2060' var(--inline-arrow); // \2060 = &nobreak;
       color: var(--link-shading);
       font-size: var(--font-size-y);
 

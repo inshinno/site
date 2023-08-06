@@ -2,18 +2,21 @@
   direction: inherit; // [dir=auto]
   --inline-angle: 90deg;
   --inline-end-pos: 100%;
+  --inline-arrow: '↗';
 }
 
 [dir=ltr], .translated-ltr, :is(:dir(rtl)) {
   direction: ltr;
   --inline-angle: 90deg;
   --inline-end-pos: 100%;
+  --inline-arrow: '↗';
 }
 
 [dir=rtl], .translated-rtl, :is(:dir(rtl)) {
   direction: rtl;
   --inline-angle: 270deg;
   --inline-end-pos: 0%;
+  --inline-arrow: '↖';
 }
 
 body {
