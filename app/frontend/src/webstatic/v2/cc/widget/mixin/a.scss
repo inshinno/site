@@ -13,8 +13,10 @@
       content: '\2060' var(--inline-arrow); // \2060 = &nobreak;
       color: var(--link-shading);
       font-size: var(--font-size-y);
-      display: inline-block;
       vertical-align: super;
+
+      display: inline-block;
+      text-indent: 0;
 
       transition: transform var(--long-duration) var(--motion-transition);
     }
