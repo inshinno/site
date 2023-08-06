@@ -72,7 +72,7 @@ body>main {
         font-weight: normal;
         border: 0rem;
         border-bottom: var(--stroke-width) solid var(--paint-matching-2);
-        border-image: linear-gradient(var(--inline-angle), var(--paint-matching-2) 50%, transparent 50%) 30 30 stretch;
+        border-image: linear-gradient(asin(var(--inline-advance)), var(--paint-matching-2) 50%, transparent 50%) 30 30 stretch;
         white-space: nowrap;
         padding: 0;
 
@@ -109,7 +109,7 @@ body>main {
         }
 
         &:nth-child(4) {
-          border-image: linear-gradient(var(--inline-angle), transparent 50%, var(--paint-matching-2) 50%) 30 30 stretch;
+          border-image: linear-gradient(asin(var(--inline-advance)), transparent 50%, var(--paint-matching-2) 50%) 30 30 stretch;
         }
       }
 

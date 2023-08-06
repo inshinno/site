@@ -1,20 +1,17 @@
 :root {
   direction: inherit; // [dir=auto]
-  --inline-angle: 90deg;
   --inline-advance: 1;
   --inline-arrow: '↗';
 }
 
 [dir=ltr], .translated-ltr, :is(:dir(ltr)) {
   direction: ltr;
-  --inline-angle: 90deg;
   --inline-advance: 1;
   --inline-arrow: '↗';
 }
 
 [dir=rtl], .translated-rtl, :is(:dir(rtl)) {
   direction: rtl;
-  --inline-angle: 270deg;
   --inline-advance: -1;
   --inline-arrow: '↖';
 }
