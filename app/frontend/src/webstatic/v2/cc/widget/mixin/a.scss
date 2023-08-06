@@ -13,21 +13,17 @@
       content: '\2060' var(--inline-arrow); // \2060 = &nobreak;
       color: var(--link-shading);
       font-size: var(--font-size-y);
-
-      position: relative;
-      top: 0;
-      inset-inline-start: 0;
+      display: inline-block;
       vertical-align: super;
 
-      transition: inset var(--long-duration) var(--motion-transition);
+      transition: transform var(--long-duration) var(--motion-transition);
     }
 
     &:hover::after {
       color: var(--link);
 
       $outreach: .125rem;
-      top: (0 - $outreach);
-      inset-inline-start: $outreach;
+      transform: translate(calc(var(--inline-advance) * $outreach), (0 - $outreach));
     }
   }
 }

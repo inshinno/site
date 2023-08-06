@@ -13,7 +13,7 @@
       transform: scale(0);
     }
 
-    transform-origin: var(--inline-end-pos) 0;
+    transform-origin: calc(50% + var(--inline-advance) * 50%) 0;
 
     transition: transform var(--long-duration) var(--hover-transition),
     opacity var(--short-duration) var(--hover-transition);
