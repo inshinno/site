@@ -93,7 +93,7 @@ body>main {
             height: 100%;
             width: auto;
             top: 0;
-            right: calc(-65% + 5% * var(--inline-advance));
+            right: calc(-105% + 5% * var(--inline-advance));
             transition: inset var(--long-duration) var(--motion-transition);
             opacity: .25;
           }
@@ -149,7 +149,7 @@ body>main {
 
         &:hover {
           >aside:nth-child(1) img {
-            right: calc(-65% - 5% * var(--inline-advance));
+            right: calc(-105% - 5% * var(--inline-advance));
           }
 
           >aside {
