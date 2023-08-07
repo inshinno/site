@@ -12,8 +12,11 @@ article.typeset {
 article.typeset,
 section#toc {
 
-  &,
-  * {
+  &, :where(& [lang]) {
+    font-variant-east-asian: initial;
+    font-synthesis: initial;
+    word-break: normal;
+
     &:lang(ja) {
       font-variant-east-asian: proportional-width;
     }
@@ -22,7 +25,7 @@ section#toc {
       font-synthesis: none;
     }
 
-    :where(&:lang(ko)) {
+    &:lang(ko) {
       word-break: keep-all;
     }
   }
@@ -33,6 +36,8 @@ section#toc {
 
     &,
     * {
+      font-family: var(--text-emphasis-font);
+      font-style: italic;
 
       &:lang(zh),
       &:lang(ko) {

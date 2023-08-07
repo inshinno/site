@@ -6,19 +6,6 @@ $margin-bleeder: var(--spacing-a);
   --text-indent: 2rem;
 }
 
-:root {
-  --pre-selection: rgba(0, 0, 0, .15);
-  --emphasis-paint: var(--press);
-  --invert-filter: none;
-}
-
-:root[data-theme=dark] {
-  --pre-selection: rgba(128, 255, 255, .3);
-  --emphasis-paint: var(--paint);
-  --invert-filter: invert(1) hue-rotate(180deg);;
-}
-
-
 article.typeset {
 
   &::before {
@@ -528,13 +515,7 @@ article.typeset {
   em,
   strong {
     font-weight: normal;
-    background: linear-gradient(to top, var(--emphasis-paint) var(--stroke-width), transparent var(--stroke-width));
-
-    &,
-    * {
-      font-family: var(--text-emphasis-font);
-      font-style: italic;
-    }
+    background: linear-gradient(to top, var(--press) var(--stroke-width), transparent var(--stroke-width));
   }
 
   strong {
@@ -595,7 +576,7 @@ article.typeset {
     }
 
     ::selection {
-      background: var(--pre-selection) !important;
+      background: rgba(169, 187, 223, .3) !important;
     }
 
     &[data-line] code {
@@ -631,10 +612,6 @@ article.typeset {
   img {
     max-width: 100%;
     max-height: 60vh;
-
-    &.invertable {
-      filter: var(--invert-filter);
-    }
   }
 
   figure {
@@ -648,5 +625,16 @@ article.typeset {
     >figcaption {
       margin-top: 1.2rem;
     }
+  }
+}
+
+:root[data-theme=dark] article.typeset {
+  em,
+  strong {
+    background: linear-gradient(to top, var(--paint) var(--stroke-width), transparent var(--stroke-width));
+  }
+
+  img.invertable {
+    filter: invert(1) hue-rotate(180deg);
   }
 }
