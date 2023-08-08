@@ -4,7 +4,7 @@
 @mixin marginal($grid-row) {
   body>main>#marginal {
     @include aside-margins;
-    margin-bottom: var(--spacing-b);
+    margin-bottom: var(--sukima-b);
 
     @include breakpoint-y {
       grid-area: #{$grid-row} / 2;
@@ -14,7 +14,7 @@
       color: var(--ink-shading);
       font-size: var(--font-size-y);
 
-      padding-inline-start: var(--spacing-a);
+      padding-inline-start: var(--sukima-a);
       // padding-inline-end: 0;
       margin-block: calc(.5em - .5lh);
 

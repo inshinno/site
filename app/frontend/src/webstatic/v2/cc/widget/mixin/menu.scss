@@ -39,7 +39,7 @@
   }
 
   align-items: baseline;
-  padding-inline: calc(var(--spacing-a) - var(--button-padding));
+  padding-inline: calc(var(--sukima-a) - var(--button-padding));
   overflow-x: auto;
   overflow-y: unset;
 
@@ -56,8 +56,8 @@
     color: var(--ink);
     padding-inline: var(--button-padding);
 
-    padding-top: calc(var(--spacing-a) - (.5lh - .5em) + (var(--font-size) - 1em));
-    padding-bottom: calc(var(--spacing-a) - (.5lh - .5em));
+    padding-top: calc(var(--sukima-a) - (.5lh - .5em) + (var(--font-size) - 1em));
+    padding-bottom: calc(var(--sukima-a) - (.5lh - .5em));
 
     small {
       color: var(--link-shading);
@@ -76,7 +76,7 @@
   label {
     font-size: var(--font-size);
     color: var(--ink-shading);
-    padding-block: calc(var(--spacing-a) - (.5lh - .5em));
+    padding-block: calc(var(--sukima-a) - (.5lh - .5em));
   }
 }
 
@@ -84,7 +84,7 @@
   @include menu;
 
   padding-inline: 0;
-  padding-block: calc(var(--spacing-a) - var(--button-padding));
+  padding-block: calc(var(--sukima-a) - var(--button-padding));
   flex-direction: column;
   overflow-x: unset;
   overflow-y: auto;
@@ -92,13 +92,13 @@
   a,
   a.menu-header,
   label {
-    padding-inline: var(--spacing-a);
+    padding-inline: var(--sukima-a);
     padding-block: calc(var(--button-padding) - (.5lh - .5em));
     width: 100%;
     text-align: start;
   }
 
-  $group-gap: calc(var(--spacing-a) - (.5lh - .5em) - var(--button-padding));
+  $group-gap: calc(var(--sukima-a) - (.5lh - .5em) - var(--button-padding));
 
   a:not(.menu-header) {
 

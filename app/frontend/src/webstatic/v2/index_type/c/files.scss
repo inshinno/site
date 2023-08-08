@@ -18,7 +18,7 @@ body>main {
   }
 
   >#file-list {
-    margin-top: calc(var(--spacing-a) - .5lh);
+    margin-top: calc(var(--sukima-a) - .5lh);
     margin-bottom: -.5lh;
     margin-inline: 0;
     overflow-x: auto;
@@ -27,9 +27,9 @@ body>main {
 
     @include breakpoint-y {
       grid-area: 1 / 1 / 6 / 1;
-      margin-top: calc(var(--spacing-b) - .5lh);
+      margin-top: calc(var(--sukima-b) - .5lh);
       margin-bottom: 0;
-      padding-bottom: calc(var(--spacing-b) - .5lh); // spacing above horizontal scrollbar
+      padding-bottom: calc(var(--sukima-b) - .5lh); // spacing above horizontal scrollbar
     }
 
     table {
@@ -48,7 +48,7 @@ body>main {
       }
 
       @include breakpoint-y {
-        padding-inline-end: calc(var(--spacing-b) / 2);
+        padding-inline-end: calc(var(--sukima-b) / 2);
         width: calc(100% - (var(--page-alignment) - var(--icon-size) - 1lh));
       }
 

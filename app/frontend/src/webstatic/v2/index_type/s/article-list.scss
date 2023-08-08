@@ -11,23 +11,23 @@
 
 body>main {
   >#marginal {
-    margin-block: var(--spacing-b);
+    margin-block: var(--sukima-b);
   }
 
   >#articles {
-    margin-block: var(--spacing-b) 0;
+    margin-block: var(--sukima-b) 0;
     margin-inline: var(--page-margin);
 
     @include breakpoint-y {
       grid-area: 1 / 1 / 6 / 1;
-      margin-inline: var(--page-margin) calc(var(--spacing-c) / 2);
+      margin-inline: var(--page-margin) calc(var(--sukima-c) / 2);
     }
 
     >header,
     >output {
       color: var(--ink-shading);
 
-      margin-block: calc(.5em - .5lh) calc(var(--spacing-b) - (.5lh - .5em));
+      margin-block: calc(.5em - .5lh) calc(var(--sukima-b) - (.5lh - .5em));
       margin-inline: 0;
 
       @include breakpoint-x {
@@ -44,7 +44,7 @@ body>main {
     >footer {
       @include pagination.pagination;
 
-      margin-block: calc(var(--spacing-b) - (.5lh - .5em));
+      margin-block: calc(var(--sukima-b) - (.5lh - .5em));
       margin-inline: calc(0pt - var(--page-margin));
     }
 
@@ -54,7 +54,7 @@ body>main {
       padding: 0;
 
       display: grid;
-      gap: var(--spacing-b);
+      gap: var(--sukima-b);
 
       grid-template-columns: auto;
 
@@ -102,7 +102,7 @@ body>main {
         >aside:nth-child(2) {
           text-align: start;
           line-height: var(--line-height);
-          padding-inline: var(--spacing) var(--spacing-a);
+          padding-inline: var(--sukima) var(--sukima-a);
 
           --title-font-size: var(--font-size-a);
           --detail-font-size: var(--font-size-y);
@@ -113,8 +113,8 @@ body>main {
           $title-inline-margin: calc(var(--title-font-size) * $inline-margin);
           $detail-inline-margin: calc(var(--detail-font-size) * $inline-margin);
 
-          padding-top: calc(var(--spacing-a) - $title-inline-margin);
-          padding-bottom: calc(var(--spacing-a) - $detail-inline-margin);
+          padding-top: calc(var(--sukima-a) - $title-inline-margin);
+          padding-bottom: calc(var(--sukima-a) - $detail-inline-margin);
 
           color: var(--ink-shading);
           font-size: var(--detail-font-size);

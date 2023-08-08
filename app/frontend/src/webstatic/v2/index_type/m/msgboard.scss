@@ -19,15 +19,15 @@ body {
     >#form,
     >#messages {
       margin-inline: var(--page-margin);
-      margin-block: var(--spacing-a);
+      margin-block: var(--sukima-a);
 
       @include breakpoint-x {
-        margin-inline: calc(var(--page-inner-margin) - var(--avatar-size) - var(--spacing-a));
+        margin-inline: calc(var(--page-inner-margin) - var(--avatar-size) - var(--sukima-a));
       }
 
       @include breakpoint-y {
-        margin-inline-end: calc(var(--spacing-c) / 2);
-        margin-block: var(--spacing-b) 0;
+        margin-inline-end: calc(var(--sukima-c) / 2);
+        margin-block: var(--sukima-b) 0;
       }
     }
 
@@ -50,7 +50,7 @@ body {
       @include snippet.paper;
       @include snippet.rounded-corners;
 
-      padding: var(--spacing-a);
+      padding: var(--sukima-a);
 
       >header {
         align-items: center;
@@ -59,7 +59,7 @@ body {
           width: var(--avatar-size);
           height: var(--avatar-size);
           border-radius: 50%;
-          margin-inline-end: max(var(--spacing), $avatar-gap);
+          margin-inline-end: max(var(--sukima), $avatar-gap);
 
           &:not([src]) {
             content: url('avatar.svg');
@@ -159,7 +159,7 @@ body {
       }
 
       >div:nth-child(2) {
-        margin-top: calc(var(--spacing-a) - var(--stroke-width));
+        margin-top: calc(var(--sukima-a) - var(--stroke-width));
 
         @include snippet.rounded-corners;
 
@@ -179,7 +179,7 @@ body {
           margin-inline-start: calc(var(--avatar-size) + $avatar-gap - var(--button-padding));
 
           $above-row-space: calc((var(--avatar-size) - var(--font-size-z)) / 2 - var(--button-padding));
-          margin-top: calc(var(--spacing-a) - var(--stroke-width) - $above-row-space);
+          margin-top: calc(var(--sukima-a) - var(--stroke-width) - $above-row-space);
         }
 
         &:focus-within {
@@ -209,24 +209,24 @@ body {
           bottom: 0;
           display: flex;
           align-items: baseline;
-          margin: var(--button-padding) var(--spacing);
+          margin: var(--button-padding) var(--sukima);
 
           @include snippet.paper-shading;
           @include snippet.rounded-corners;
 
           output {
             color: var(--ink-shading);
-            padding-inline: var(--spacing) var(--button-padding);
+            padding-inline: var(--sukima) var(--button-padding);
             font-size: var(--font-size-y);
           }
 
           button {
             color: var(--link);
-            padding-inline: var(--button-padding) var(--spacing);
+            padding-inline: var(--button-padding) var(--sukima);
             font-size: var(--font-size-y);
 
             &:only-child {
-              padding-inline: var(--spacing);
+              padding-inline: var(--sukima);
             }
           }
         }
@@ -240,8 +240,8 @@ body {
       line-height: var(--line-height);
 
       >section {
-        padding-top: calc(var(--spacing-b) - (var(--avatar-size) - 1lh) / 2);
-        padding-bottom: var(--spacing-b);
+        padding-top: calc(var(--sukima-b) - (var(--avatar-size) - 1lh) / 2);
+        padding-bottom: var(--sukima-b);
 
         @include snippet.box-shadow;
 
@@ -250,7 +250,7 @@ body {
           word-wrap: break-word;
 
           @include breakpoint-x {
-            margin-bottom: calc(var(--spacing-a) - var(--spacing) - (var(--avatar-size) - 1lh) / 2);
+            margin-bottom: calc(var(--sukima-a) - var(--sukima) - (var(--avatar-size) - 1lh) / 2);
           }
 
           time {
@@ -260,7 +260,7 @@ body {
         }
 
         pre {
-          margin-block: calc(var(--spacing) - (.5lh - .5em)) calc(.5em - .5lh);
+          margin-block: calc(var(--sukima) - (.5lh - .5em)) calc(.5em - .5lh);
           white-space: pre-wrap;
 
           &,
@@ -290,15 +290,15 @@ body {
 
       >footer {
         color: var(--ink-shading);
-        margin-block: calc(var(--spacing-a) - (.5lh - .5em));
-        margin-inline: var(--spacing-a);
+        margin-block: calc(var(--sukima-a) - (.5lh - .5em));
+        margin-inline: var(--sukima-a);
 
         @include breakpoint-x {
-          margin-inline-start: calc(var(--spacing-a) + var(--avatar-size) + $avatar-gap);
+          margin-inline-start: calc(var(--sukima-a) + var(--avatar-size) + $avatar-gap);
         }
 
         @include breakpoint-y {
-          margin-block: calc(var(--spacing-b) - (.5lh - .5em));
+          margin-block: calc(var(--sukima-b) - (.5lh - .5em));
         }
       }
     }

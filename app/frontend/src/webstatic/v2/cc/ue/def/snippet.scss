@@ -45,5 +45,5 @@
 }
 
 @mixin height-limited {
-  max-height: max(80vh, 100vh - 2 * var(--spacing-b));
+  max-height: max(80vh, 100vh - 2 * var(--sukima-b));
 }

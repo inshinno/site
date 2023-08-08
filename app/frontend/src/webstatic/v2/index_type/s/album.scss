@@ -20,23 +20,23 @@ body {
     margin-inline: var(--page-margin);
 
     @include breakpoint-x {
-      margin-inline: calc(var(--page-alignment) - var(--spacing-a));
+      margin-inline: calc(var(--page-alignment) - var(--sukima-a));
     }
 
-    --margin-block: var(--spacing-a);
+    --margin-block: var(--sukima-a);
 
     @include breakpoint-y {
-      --margin-block: var(--spacing-b);
+      --margin-block: var(--sukima-b);
     }
 
     >footer {
       @include pagination.pagination;
 
-      margin-block: calc(var(--spacing-b) - (.5lh - .5em));
+      margin-block: calc(var(--sukima-b) - (.5lh - .5em));
       margin-inline: calc(0pt - var(--page-margin));
 
       @include breakpoint-x {
-        margin-inline: calc(0pt - (var(--page-alignment) - var(--spacing-a)));
+        margin-inline: calc(0pt - (var(--page-alignment) - var(--sukima-a)));
       }
     }
 
@@ -45,22 +45,22 @@ body {
       font-size: var(--font-size-z);
 
       margin-block: var(--margin-block);
-      padding-block: calc(var(--spacing) - (.5lh - .5em));
-      padding-inline: calc(var(--spacing-a) - (var(--spacing) / 2));
+      padding-block: calc(var(--sukima) - (.5lh - .5em));
+      padding-inline: calc(var(--sukima-a) - (var(--sukima) / 2));
 
       @include snippet.paper;
       @include snippet.rounded-corners;
 
       >* {
         display: inline-block;
-        margin-inline: calc(var(--spacing) / 2);
+        margin-inline: calc(var(--sukima) / 2);
         font-style: normal;
       }
     }
 
     >p {
       font-family: var(--text-font);
-      margin-inline: var(--spacing-a);
+      margin-inline: var(--sukima-a);
       margin-block: calc(var(--margin-block) - (.5lh - .5em));
     }
 

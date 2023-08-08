@@ -28,7 +28,7 @@
       }
 
       input {
-        margin: calc(var(--spacing-a) - var(--button-padding));
+        margin: calc(var(--sukima-a) - var(--button-padding));
         margin-bottom: 0;
 
         &::-webkit-calendar-picker-indicator {
@@ -38,9 +38,9 @@
 
       output {
         font-size: var(--font-size-y);
-        margin-top: calc(var(--spacing-a) - var(--button-padding) - (.5lh - .5em));
-        margin-bottom: calc(var(--spacing-a) - (.5lh - .5em));
-        margin-inline: var(--spacing-a);
+        margin-top: calc(var(--sukima-a) - var(--button-padding) - (.5lh - .5em));
+        margin-bottom: calc(var(--sukima-a) - (.5lh - .5em));
+        margin-inline: var(--sukima-a);
       }
     }
   }

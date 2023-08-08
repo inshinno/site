@@ -43,7 +43,7 @@
   //              linear
   //  1440px+     60rem
 
-  --page-margin: 1.6rem; // --spacing-a
+  --page-margin: 1.6rem; // --sukima-a
 
   @mixin margin-function($p, $q, $r_rem, $s, $t, $u_rem) {
     // px+qy=r; sx+ty=u
@@ -65,7 +65,7 @@
   @include margin-function($breakpoint, 16px, 54rem, $breakpoint-a, 18px, 60rem);
   @include margin-function($breakpoint-a, 18px, 60rem, $breakpoint-b, 20px, 60rem);
 
-  // weak margin: 3.25rem + --stroke-width + --spacing
+  // weak margin: 3.25rem + --stroke-width + --sukima
   --page-inner-margin-gap: calc(3.25rem + var(--stroke-width));
 
   // preferred margin: 
@@ -76,7 +76,7 @@
 
   @include breakpoint-x {
     --page-inner-margin: calc(var(--page-margin) + var(--page-inner-margin-gap));
-    --page-alignment: calc(var(--page-inner-margin) + var(--spacing)); 
+    --page-alignment: calc(var(--page-inner-margin) + var(--sukima)); 
   }
 }
 

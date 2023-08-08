@@ -29,8 +29,8 @@ body>main {
 
     >#layer-nav {
       grid-area: 1 / 2 / 3 / 2;
-      margin-inline: calc(var(--spacing-c) / 2) var(--page-margin);
-      margin-block: var(--spacing-b) 0;
+      margin-inline: calc(var(--sukima-c) / 2) var(--page-margin);
+      margin-block: var(--sukima-b) 0;
       background: none;
 
       @include snippet.height-limited;

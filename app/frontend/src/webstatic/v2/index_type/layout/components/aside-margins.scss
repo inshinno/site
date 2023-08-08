@@ -1,15 +1,15 @@
 @use '../../../cc/ue/def/breakpoint' as *;
 
 @mixin aside-margins {
-  margin-block: var(--spacing-a);
+  margin-block: var(--sukima-a);
   margin-inline: var(--page-margin);
 
   @include breakpoint-x {
-    margin-inline: calc(var(--page-alignment) - var(--spacing-a));
+    margin-inline: calc(var(--page-alignment) - var(--sukima-a));
   }
 
   @include breakpoint-y {
-    margin-inline: calc(var(--spacing-c) / 2) var(--page-margin);
-    margin-block: var(--spacing-b) 0;
+    margin-inline: calc(var(--sukima-c) / 2) var(--page-margin);
+    margin-block: var(--sukima-b) 0;
   }
 }

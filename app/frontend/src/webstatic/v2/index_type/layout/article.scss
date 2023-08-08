@@ -7,7 +7,7 @@ $text-indent: var(--text-indent, 2rem); // from calcture.scss
   body>main {
     >#search-form {
       @include breakpoint-y {
-        margin-bottom: var(--spacing-b);
+        margin-bottom: var(--sukima-b);
       }
     }
 
@@ -18,7 +18,7 @@ $text-indent: var(--text-indent, 2rem); // from calcture.scss
       @include breakpoint-y {
         grid-area: 1 / 1 / 5 / 1;
         margin-inline-start: var(--page-inner-margin);
-        margin-inline-end: calc(var(--spacing-c) / 2); // from aside-margins.scss
+        margin-inline-end: calc(var(--sukima-c) / 2); // from aside-margins.scss
       }
 
       @include breakpoint {
@@ -62,7 +62,7 @@ $text-indent: var(--text-indent, 2rem); // from calcture.scss
 
         font-size: var(--heading-fontsize);
         line-height: 1.2;
-        margin-top: calc(var(--spacing-b) + var(--spacing-a) - (.5lh - .5em));
+        margin-top: calc(var(--sukima-b) + var(--sukima-a) - (.5lh - .5em));
         margin-bottom: calc(1em - (.5lh - .5em));
         text-wrap: balance;
 
@@ -77,7 +77,7 @@ $text-indent: var(--text-indent, 2rem); // from calcture.scss
       >small {
         display: block;
         font-size: var(--font-size-y);
-        margin-top: calc(var(--spacing-b) - (.5lh - .5em));
+        margin-top: calc(var(--sukima-b) - (.5lh - .5em));
         margin-bottom: calc(1em - (.5lh - .5em));
 
         time,
@@ -94,7 +94,7 @@ $text-indent: var(--text-indent, 2rem); // from calcture.scss
     >article {
       // consistent with definitions above
 
-      margin-top: var(--spacing-a);
+      margin-top: var(--sukima-a);
       margin-bottom: 0;
       margin-inline: var(--page-margin);
 
@@ -104,9 +104,9 @@ $text-indent: var(--text-indent, 2rem); // from calcture.scss
 
       @include breakpoint-y {
         grid-area: 5 / 1 / 6 / 1;
-        margin-top: var(--spacing-b);
+        margin-top: var(--sukima-b);
         margin-inline-start: calc(var(--page-inner-margin) - $text-indent);
-        margin-inline-end: calc(var(--spacing-c) / 2);
+        margin-inline-end: calc(var(--sukima-c) / 2);
       }
 
       @include breakpoint {

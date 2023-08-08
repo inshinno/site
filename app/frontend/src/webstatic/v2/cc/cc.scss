@@ -9,13 +9,13 @@
 @use 'ue/def/snippet' as snippet;
 @use 'widget/mixin' as widget;
 
-// header-height: 2 * var(--spacing) + var(--spacing-b)
+// header-height: 2 * var(--sukima) + var(--sukima-b)
 
 // use #cc-header only for external apps
 #cc-header,
 body>header {
   padding-inline: var(--page-margin);
-  padding-block: var(--spacing);
+  padding-block: var(--sukima);
 
   @include snippet.paint-shading;
 
@@ -30,11 +30,11 @@ body>header {
     img {
       $avatar-aspect-ratio: calc(28 / 31); // from avatar.webp
 
-      $height: var(--spacing-b);
+      $height: var(--sukima-b);
       height: $height;
 
       width: var(--page-inner-margin-gap);
-      margin-inline-end: var(--spacing);
+      margin-inline-end: var(--sukima);
       padding-inline-end:
         calc(var(--page-inner-margin-gap) - var(--stroke-width) - ($height * $avatar-aspect-ratio));
       color: var(--paint);

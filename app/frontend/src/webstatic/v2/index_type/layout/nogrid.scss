@@ -8,7 +8,7 @@ body>main {
 
   >#layer-nav {
     margin: 0;
-    margin-top: calc(0pt - var(--spacing) - (var(--font-size) - 1em));
+    margin-top: calc(0pt - var(--sukima) - (var(--font-size) - 1em));
     position: relative;
     z-index: 800;
     overflow-y: auto;
