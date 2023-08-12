@@ -27,11 +27,11 @@ docker exec romantic_archimedes acme.sh --set-default-ca --server google
 
 for h in "www.strear.cc" "srv.strear.cc" "strear.cc"; do docker exec -e Ali_Key="..." -e Ali_Secret="..." romantic_archimedes acme.sh --issue --dns dns_ali -d "$h"; done
 
-for h in "www" "srv"; do docker exec -e DEPLOY_DOCKER_CONTAINER_LABEL=sh.acme.autoload.domain=srv -e DEPLOY_DOCKER_CONTAINER_KEY_FILE="/certs/${h}/key.pem" -e DEPLOY_DOCKER_CONTAINER_CERT_FILE="/certs/${h}/cert.pem" -e DEPLOY_DOCKER_CONTAINER_CA_FILE="/certs/${h}/ca.pem" -e DEPLOY_DOCKER_CONTAINER_FULLCHAIN_FILE="/certs/${h}/full.pem" romantic_archimedes acme.sh --deploy -d "${h}.strear.cc" --deploy-hook docker
+docker exec -e DEPLOY_DOCKER_CONTAINER_LABEL=sh.acme.autoload.domain=srv -e DEPLOY_DOCKER_CONTAINER_KEY_FILE="/certs/srv/key.pem" -e DEPLOY_DOCKER_CONTAINER_CERT_FILE="/certs/srv/cert.pem" -e DEPLOY_DOCKER_CONTAINER_CA_FILE="/certs/srv/ca.pem" -e DEPLOY_DOCKER_CONTAINER_FULLCHAIN_FILE="/certs/srv/full.pem" romantic_archimedes acme.sh --deploy -d "srv.strear.cc" --deploy-hook docker
 
 docker exec -it romantic_archimedes sed -i 's/dl-cdn.alpinelinux.org/mirrors.tuna.tsinghua.edu.cn/g' /etc/apk/repositories
 docker exec -it romantic_archimedes apk add libc6-compat
-docker exec romantic_archimedes acme.sh --install-cert -d "strear.cc" --reloadcmd "sh /dcdncert/upload.sh"
+docker exec romantic_archimedes acme.sh --install-cert -d "strear.cc" -d "www.strear.cc" --reloadcmd "sh /dcdncert/upload.sh"
 
 # -- more services
 
