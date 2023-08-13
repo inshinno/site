@@ -44,14 +44,14 @@ msgstr "没有符合条件的结果。"
 msgid "There are no pages here yet."
 msgstr "这里还没有页面。"
 
-msgid "Search again"
-msgstr "再次搜索"
+msgid "Search again…"
+msgstr "再次搜索…"
 
-msgid "Search by text or tags"
-msgstr "搜索文字或标签"
+msgid "Search by text or tags…"
+msgstr "搜索文字或标签…"
 
-msgid "Search on all pages"
-msgstr "在所有页面上搜索"
+msgid "Search on all pages…"
+msgstr "在所有页面上搜索…"
 
 msgid "One subpage in total"
 msgid_plural "{num} subpages in total"

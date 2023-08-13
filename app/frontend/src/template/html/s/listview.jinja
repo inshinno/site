@@ -128,10 +128,10 @@
   <form action=".">
     {%- if query.get('tag') or query.get('q') -%}
     <input type="search" name="qort" id="search-box" list="layer-tags"
-      placeholder="{{ dgettext('a', 'Search again') }}">
+      placeholder="{{ dgettext('a', 'Search again…') }}">
     {%- else -%}
     <input type="search" name="qort" id="search-box" list="layer-tags"
-      placeholder="{{ dgettext('a', 'Search by text or tags') }}">
+      placeholder="{{ dgettext('a', 'Search by text or tags…') }}">
     {%- endif -%}
 
     {%- if query.get('tag') -%}
