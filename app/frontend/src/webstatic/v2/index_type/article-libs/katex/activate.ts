@@ -9,6 +9,8 @@ const activateKatex = () => {
     // @ts-ignore
     import('katex').then((module) => {
       const Katex = module.default
+      window['katex'] = Katex
+
       for (const eq of Array.from(math)) {
         Katex.render(eq.textContent, eq, {
           throwOnError: false,
