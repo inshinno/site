@@ -165,7 +165,7 @@ body {
 
         border: var(--stroke-width) solid;
         color: var(--paint-shading);
-        transition: border-color var(--long-duration) var(--hover-transition);
+        transition: border-color var(--short-duration) var(--hover-transition);
 
         font-size: var(--font-size);
 
