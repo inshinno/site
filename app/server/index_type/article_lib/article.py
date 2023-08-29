@@ -46,7 +46,7 @@ def process_links(html: str, prefix: str):
     soup = BeautifulSoup(html, 'html.parser')
 
     for link in soup.find_all('a', href=True):
-        if link['href'].startswith('http'):
+        if link['href'].startswith('http') and not link.get('target') and not link.get('rel'):
             link['target'] = '_blank'
             link['rel'] = 'noopener'
 

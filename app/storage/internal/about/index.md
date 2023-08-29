@@ -12,13 +12,20 @@ id: strear_ovo <span lang="ja">「せりあ」</span>
 
 <!-- <div class="object-frame" id="programming-languages"></div> -->
 
-* email `fgerne@jro.qr`（回转 13 位）
-* <https://github.com/strear>
-* bilibili [@strear_ovo](https://space.bilibili.com/38105178)
-* discord `strear#7134`
-<!-- * 电台呼号 `(guess?)` -->
+<!-- 📬 -->
 
-PGP 公钥：[`519D1D05EAB2F192`](https://keys.openpgp.org/search?q=4E19A12BFF8AE6BB48B80D61519D1D05EAB2F192)<small>（2023）</small>。
+* email `fgerne@jro.qr`（回转 13 位）
+* PGP 公钥 [`519D1D05EAB2F192`](https://keys.openpgp.org/search?q=4E19A12BFF8AE6BB48B80D61519D1D05EAB2F192)<small>（2023）</small>
+
+<!-- 🧸 -->
+
+* 长毛象 [@strear@wxw.moe](https://www.wxw.moe/@strear)
+* bilibili [@strear_ovo](https://space.bilibili.com/38105178)
+* [github.com/strear](https://github.com/strear)
+
+<!-- 📻 -->
+
+<!-- * 电台呼号 `BNMHJK` -->
 
 > 祝福时间和世界……
 

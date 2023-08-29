@@ -19,7 +19,7 @@ articles:
 
 <section class="poem" lang="en-US"></section>
 
-来自黄渡的问候~  
+来自西兴的问候~  
 
 陇 ICP 备 2020004289 号  
 [版权和隐私说明](/about/terms)
@@ -123,3 +123,5 @@ articles:
   newPoem();
   // @license-end
 </script>
+
+<a rel="me" href="https://wxw.moe/@strear" style="display:none">Mastodon verification</a>
