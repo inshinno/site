@@ -48,7 +48,7 @@
   }
 
   a,
-  label {
+  span {
     display: inline-block;
     text-align: center;
     user-select: none;
@@ -66,17 +66,16 @@
     &.active {
       color: var(--ink-highlight);
     }
+
+    &.menu-header {
+      font-size: var(--font-size);
+      color: var(--ink-shading);
+      padding-block: calc(var(--sukima-a) - (.5lh - .5em));
+    }
   }
 
-  a:hover small {
+  a:not(:disabled):hover small {
     color: var(--link);
-  }
-
-  a.menu-header,
-  label {
-    font-size: var(--font-size);
-    color: var(--ink-shading);
-    padding-block: calc(var(--sukima-a) - (.5lh - .5em));
   }
 }
 
@@ -90,28 +89,32 @@
   overflow-y: auto;
 
   a,
-  a.menu-header,
-  label {
+  span {
     padding-inline: var(--sukima-a);
-    padding-block: calc(var(--button-padding) - (.5lh - .5em));
     width: 100%;
     text-align: start;
-  }
 
-  $group-gap: calc(var(--sukima-a) - (.5lh - .5em) - var(--button-padding));
-
-  a:not(.menu-header) {
-
-    &:has(+a.menu-header),
-    &:has(+label) {
-      padding-bottom: $group-gap;
+    &,
+    &.menu-header {
+      padding-block: calc(var(--button-padding) - (.5lh - .5em));
     }
-  }
 
-  a.menu-header,
-  label {
-    &+a:not(.menu-header) {
-      padding-top: $group-gap;
+    $group-gap: calc(var(--sukima-a) - (.5lh - .5em) - var(--button-padding));
+
+    &:not(.menu-header) {
+
+      &:has(+a.menu-header),
+      &:has(+span.menu-header) {
+        padding-bottom: $group-gap;
+      }
+    }
+
+    &.menu-header {
+
+      +a:not(.menu-header),
+      +span:not(.menu-header) {
+        padding-top: $group-gap;
+      }
     }
   }
 }

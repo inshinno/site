@@ -1,47 +1,44 @@
 section#toc {
 
-  a,
-  label {
-    // as in calcture.scss
+  // as in calcture.scss
+
+  &,
+  * {
+    font-family: var(--text-font);
+  }
+
+  * {
+    display: contents;
+  }
+
+  // ----------------------------------------------------------------
+
+  small {
+    font-size: .825em;
+  }
+
+  samp,
+  code,
+  kbd,
+  pre {
+    font-size: .825em;
 
     &,
     * {
-      font-family: var(--text-font);
+      font-family: var(--monospace-font);
+      hyphens: none;
     }
-
-    * {
-      display: contents;
-    }
-
-    // ----------------------------------------------------------------
-
-    small {
-      font-size: .825em;
-    }
-
-    samp,
-    code,
-    kbd,
-    pre {
-      font-size: .825em;
-
-      &,
-      * {
-        font-family: var(--monospace-font);
-        hyphens: none;
-      }
-    }
-
-    em,
-    strong {
-      font-weight: normal;
-
-      &,
-      * {
-        font-family: var(--text-emphasis-font);
-        font-style: italic;
-      }
-    }
-
   }
+
+  em,
+  strong {
+    font-weight: normal;
+
+    &,
+    * {
+      font-family: var(--text-emphasis-font);
+      font-style: italic;
+    }
+  }
+
 }

@@ -17,7 +17,7 @@
 
 <section id="toc" class="menu {% if not toc %}no-headings{% endif %}">
   <ul>
-    <li><label>{{ dgettext('a', 'On this page') }}</label></li>
+    <li><span class="menu-header">{{ dgettext('a', 'On this page') }}</span></li>
     <li><a href="#">{{ dgettext('a', '(top of page)') }}</a></li>
     {%- for entry in toc -%}
     {%- set id_attr = entry[0] -%}
