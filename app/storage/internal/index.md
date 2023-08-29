@@ -24,6 +24,8 @@ articles:
 陇 ICP 备 2020004289 号  
 [版权和隐私说明](/about/terms)
 
+<a rel="me" hidden href="https://wxw.moe/@strear">Mastodon verification</a>
+
 <style>
   .poem {
     font-size: .68rem;
@@ -123,5 +125,3 @@ articles:
   newPoem();
   // @license-end
 </script>
-
-<a rel="me" href="https://wxw.moe/@strear" style="display:none">Mastodon verification</a>

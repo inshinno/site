@@ -49,12 +49,6 @@ id: strear_ovo <span lang="ja">「せりあ」</span>
       margin-bottom: 1rem;
     }
   }
-
-  @media (max-width:768px) {
-    main>#toc {
-      display: none;
-    }
-  }
 </style>
 
 <!-- <script>
