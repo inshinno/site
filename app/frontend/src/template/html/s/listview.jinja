@@ -126,9 +126,12 @@
 
 <aside id="search-form">
   <form action=".">
-    {%- if query.get('tag') or query.get('q') -%}
+    {%- if query.get('q') -%}
     <input type="search" name="qort" id="search-box" list="layer-tags"
       placeholder="{{ dgettext('a', 'Search again…') }}">
+    {%- elif query.get('tag') -%}
+    <input type="search" name="qort" id="search-box"
+      placeholder="{{ dgettext('a', 'Search in results…') }}">
     {%- else -%}
     <input type="search" name="qort" id="search-box" list="layer-tags"
       placeholder="{{ dgettext('a', 'Search by text or tags…') }}">

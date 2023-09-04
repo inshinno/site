@@ -47,6 +47,9 @@ msgstr "这里还没有页面。"
 msgid "Search again…"
 msgstr "再次搜索…"
 
+msgid "Search in results…"
+msgstr "在结果中搜索…"
+
 msgid "Search by text or tags…"
 msgstr "搜索文字或标签…"
 
