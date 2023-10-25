@@ -38,7 +38,7 @@ id: strear_ovo <span lang="ja">「せりあ」</span>
 <style>
   #reimu-sticker {
     margin: auto;
-    max-width: 13.2rem;
+    max-width: 12.8rem;
   }
 
   article.typeset blockquote p {
