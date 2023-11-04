@@ -14,8 +14,8 @@ id: strear_ovo <span lang="ja">「せりあ」</span>
 
 <!-- 📬 -->
 
-* email `fgerne@jro.qr`（回转 13 位）
-* PGP 公钥 [`519D1D05EAB2F192`](https://keys.openpgp.org/search?q=4E19A12BFF8AE6BB48B80D61519D1D05EAB2F192)<small>（2023）</small>
+* email `fgerne@jro.qr`<small><nobr>（回转 13 位）</nobr></small>
+* PGP 公钥 [`519D1D05EAB2F192`](https://keys.openpgp.org/search?q=4E19A12BFF8AE6BB48B80D61519D1D05EAB2F192)<small><nobr>（2023）</nobr></small>
 
 <!-- 🧸 -->
 
@@ -38,7 +38,8 @@ id: strear_ovo <span lang="ja">「せりあ」</span>
 <style>
   #reimu-sticker {
     margin: auto;
-    max-width: 16rem;
+    width: 16rem;
+    max-width: 80%;
   }
 
   article.typeset blockquote p {
@@ -48,6 +49,7 @@ id: strear_ovo <span lang="ja">「せりあ」</span>
   @media(min-width:769px) {
     #reimu-sticker {
       float: right;
+      max-width: 50%;
       margin-inline-end: -1.6rem;
       margin-bottom: 1rem;
     }
