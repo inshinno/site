@@ -8,7 +8,6 @@ navigators:
   - sublayers
   - label: ["more"]
   - link: ["ascii player", "/ax/saam"]
-  - link: ["daily blog", "https://strear.gitlab.io"]
 articles:
   - as-texture-of-raindrops-or-stars
   - the-little-tree-gakuen
@@ -16,12 +15,11 @@ articles:
   - winter-boat
   - twenty-week-travels
 ---
-
 <section class="poem" lang="en-US"></section>
 
-来自西兴的问候~  
+来自西兴的问候~
 
-陇 ICP 备 2020004289 号  
+陇 ICP 备 2020004289 号
 [版权和隐私说明](/about/terms)
 
 <a rel="me" hidden href="https://wxw.moe/@strear">Mastodon verification</a>
