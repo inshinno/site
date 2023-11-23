@@ -6,7 +6,7 @@ title: strear 的主页
 navigators:
   - label: ["2021–2023", "."]
   - sublayers
-  - label: ["more"]
+  - label: ["app"]
   - link: ["ascii player", "/ax/saam"]
 articles:
   - as-texture-of-raindrops-or-stars
