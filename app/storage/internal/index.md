@@ -4,7 +4,7 @@ index_type: articles
 lang: zh-Hans
 title: strear 的主页
 navigators:
-  - label: ["2021–2023", "."]
+  - label: ["2021–2024", "."]
   - sublayers
   - label: ["app"]
   - link: ["ascii player", "/ax/saam"]
@@ -17,7 +17,7 @@ articles:
 ---
 <section class="poem" lang="en-US"></section>
 
-来自西兴的问候~
+来自白马湖的问候~
 
 陇 ICP 备 2020004289 号  
 [版权和隐私说明](/about/terms)
