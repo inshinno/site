@@ -13,10 +13,28 @@ body>main {
     z-index: 800;
     overflow-y: auto;
 
+    --top-padding-yield: var(--sukima);
+
+    @include breakpoint-x {
+      --top-padding-yield: 0pt;
+    }
+
+    @include breakpoint {
+      --top-padding-yield: 0pt;
+    }
+
+    padding-top: var(--top-padding-yield);
+
     @include snippet.paint-shading;
 
     nav {
       @include menu-widget.menu;
+
+      a,
+      span {
+        // from menu.scss
+        padding-top: calc(var(--sukima-a) - var(--top-padding-yield) - (.5lh - .5em) + (var(--font-size) - 1em));
+      }
 
       min-width: 100%;
       width: max-content;
