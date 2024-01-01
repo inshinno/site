@@ -6,9 +6,11 @@ title: hello
 date: 2021-1-27
 ---
 
-<img src="v1/112075918_p58.webp" id="reimu-sticker" alt="霊夢" title="pid=112075918"/>
+<img src="v1/112075918_p58.webp" id="reimu-sticker" alt="霊夢" title="pid=112075918" />
 
 id: strear_ovo <span lang="ja">「せりあ」</span>
+
+<!-- <p><img src="v1/ribbon_mark.svg" id="ribbon-mark" alt="彩带 logo" height="12px" /></p> -->
 
 <!-- <div class="object-frame" id="programming-languages"></div> -->
 
@@ -29,11 +31,11 @@ id: strear_ovo <span lang="ja">「せりあ」</span>
 
 > 祝福时间和世界……
 
-<p>
+<!-- <p> -->
 <!-- <img src="/about/assets/index/v1/tongji.svg" alt="同济大学" style="height:1.5em"> -->
 <!-- <img src="/about/assets/index/v1/bytedance.svg" alt="字节跳动" style="height:1.5em"> -->
 <!-- <img src="/about/assets/index/v1/huawei.svg" alt="华为" style="height:1.5em"> -->
-</p>
+<!-- </p> -->
 
 <style>
   #reimu-sticker {
