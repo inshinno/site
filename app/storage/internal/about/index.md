@@ -10,8 +10,6 @@ date: 2021-1-27
 
 id: strear_ovo <span lang="ja">「せりあ」</span>
 
-<!-- <p><img src="v1/ribbon_mark.svg" id="ribbon-mark" alt="彩带 logo" height="12px" /></p> -->
-
 <!-- <div class="object-frame" id="programming-languages"></div> -->
 
 <!-- 📬 -->
@@ -29,7 +27,7 @@ id: strear_ovo <span lang="ja">「せりあ」</span>
 
 * 电台呼号 `BH4GUC`
 
-> 祝福时间和世界……
+<p><img src="v1/ribbon_mark.svg" id="ribbon-mark" alt="彩带 logo" height="8px" /></p>
 
 <!-- <p> -->
 <!-- <img src="/about/assets/index/v1/tongji.svg" alt="同济大学" style="height:1.5em"> -->
@@ -42,6 +40,10 @@ id: strear_ovo <span lang="ja">「せりあ」</span>
     margin: auto;
     width: 16rem;
     max-width: 80%;
+  }
+  
+  #ribbon-mark {
+    height: calc(.5rem * (sin(3deg) * 6 + cos(3deg) * 1));
   }
 
   article.typeset blockquote p {
