@@ -27,8 +27,6 @@ id: strear_ovo <span lang="ja">「せりあ」</span>
 
 * 电台呼号 `BH4GUC`
 
-<p><img src="v1/ribbon_mark.svg" id="ribbon-mark" alt="彩带 logo" height="8px" /></p>
-
 <!-- <p> -->
 <!-- <img src="/about/assets/index/v1/tongji.svg" alt="同济大学" style="height:1.5em"> -->
 <!-- <img src="/about/assets/index/v1/bytedance.svg" alt="字节跳动" style="height:1.5em"> -->
