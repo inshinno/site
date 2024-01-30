@@ -1,11 +1,16 @@
 import { ccConsolePrompt } from './etc/consolePrompts'
-import { closeCcOutputs, initCcInputListeners, switchCcOutputs } from './widget/ccio'
-import { nightswitch } from './widget/nightswitch'
-import { initSearchKeyListener } from './widget/searchbox'
+import { closeCcOutputs, ccinitCcInputListeners, switchCcOutputs } from './widget/ccio'
+import { nightswitch, ccinitNightswitch } from './widget/nightswitch'
+import { ccinitGravityWidgetsWatcher } from './widget/gravity'
+import { ccinitSearchKeyListener } from './widget/searchbox'
+
+// set the light/dark theme as soon as possible, before the page renders
+ccinitNightswitch()
 
 window.addEventListener('DOMContentLoaded', () => {
-  initCcInputListeners()
-  initSearchKeyListener()
+  ccinitGravityWidgetsWatcher()
+  ccinitCcInputListeners()
+  ccinitSearchKeyListener()
 })
 
 // export functions to 'globalThis' for other usage

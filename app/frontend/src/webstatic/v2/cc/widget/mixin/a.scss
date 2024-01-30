@@ -23,7 +23,7 @@
 
     &:hover::after {
       color: var(--link);
-      transform: translate(calc(var(--inline-advance) * var(--outreach)), calc(0pt - var(--outreach)));
+      transform: translate(calc(var(--inline-advance) * var(--text-outreach)), calc(0pt - var(--text-outreach)));
     }
   }
 }

@@ -168,10 +168,10 @@ const escapeKeyListener = (e: KeyboardEvent) => {
 //   switchCcOutputs(ioName, inputName)
 // }
 
-const initCcInputListeners = () => {
+const ccinitCcInputListeners = () => {
   document.addEventListener('click', userSwitchOutputs)
   document.addEventListener('keyup', escapeKeyListener)
   // document.addEventListener('mouseover', mouseoverListener)
 }
 
-export { switchCcOutputs, closeCcOutputs, initCcInputListeners }
+export { switchCcOutputs, closeCcOutputs, ccinitCcInputListeners }

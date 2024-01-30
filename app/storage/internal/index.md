@@ -60,15 +60,15 @@ articles:
   ));
   console.groupEnd();
 
-  function newPoem(
-    target = Math.floor(Math.random() * 66) + 1
-  ) {
-    if (isNaN(target)) {
+  function newPoem(target = undefined) {
+    const t = target ?? (Math.floor(Math.random() * 66) + 1);
+  
+    if (isNaN(t)) {
       document.querySelector('.poem').innerHTML = '';
       return;
     }
 
-    fetch(`${base}/${target}.txt`)
+    fetch(`${base}/${t}.txt`)
       .then(r => {
         if (!r.ok) throw new Error('Failed to fetch poem');
         return r.body;
@@ -77,8 +77,9 @@ articles:
       .then(r => {
         const decoder = new TextDecoder("utf-8");
         const s = decoder.decode(r.value);
-        const header = s.substr(0, s.indexOf('\n\n')).trim().split('\n');
-        const content = s.substr(s.indexOf('\n\n')).trim().split('\n\n');
+        const br = String.fromCharCode(10);
+        const header = s.substr(0, s.indexOf(br + br)).trim().split(br);
+        const content = s.substr(s.indexOf(br + br)).trim().split(br + br);
 
         const metadata = new Map([
           ['author', 'Author:'],
@@ -117,7 +118,7 @@ articles:
         }
       });
 
-    return `new poem: ${target}`
+    return `new poem: ${t}`
   }
 
   newPoem();

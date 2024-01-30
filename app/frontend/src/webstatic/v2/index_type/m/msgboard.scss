@@ -279,7 +279,7 @@ body {
           &,
           * {
             font-family: var(--monospace-font);
-            font-size: (100% / 1.5);
+            font-size: calc(100% / 1.5);
 
             // Trick: When a "lh" is within the "line-height" itself,
             // it indicates the inherited line height.

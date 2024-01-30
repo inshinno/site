@@ -1,4 +1,4 @@
-const initSearchKeyListener = () => {
+const ccinitSearchKeyListener = () => {
   const searchBox = document.getElementById('search-box') as HTMLInputElement
 
   if (searchBox != null) {
@@ -34,4 +34,4 @@ const initSearchKeyListener = () => {
   }
 }
 
-export { initSearchKeyListener }
+export { ccinitSearchKeyListener }

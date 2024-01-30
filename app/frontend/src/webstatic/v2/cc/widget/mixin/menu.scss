@@ -27,7 +27,7 @@
     width: max-content;
 
     @include snippet.overlay-shadow;
-    @include snippet.gravity-transform;
+    @include snippet.gravity-translate;
   }
 
   @include snippet.paint-shading;

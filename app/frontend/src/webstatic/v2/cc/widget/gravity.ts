@@ -1,21 +1,22 @@
 const docRoot = document.documentElement
 
 const gravityUserWidgetClasses = [
-  ['menu', 'cco', 'show']
+  ['menu', 'cco', 'show'],
+  ['menu', 'cco', 'unmask']
 ]
 
 const motionListener = (e: DeviceMotionEvent) => {
   const { x: ax, y: ay, z: az } = e.accelerationIncludingGravity
-  const sumForce = Math.sqrt(x ** 2 + y ** 2 + z ** 2)
+  const sumForce = Math.sqrt(ax ** 2 + ay ** 2 + az ** 2) || Infinity;
 
-  [['x', ax], ['y', ay]]
-    .map(([name, value]) => [name, value / sumForce])
+  Object.entries({ x: ax, y: -ay })
+    .map(([name, value]) => [name, (value / sumForce).toString()])
     .forEach(([name, value]) => docRoot.style.setProperty(`--gravity-${name}`, value))
 }
 let gravityAssignerStarted: boolean = false
 
 const startOrStopGravityAssigner = (toStart: boolean) => {
-  if (start === gravityAssignerStarted) {
+  if (toStart === gravityAssignerStarted) {
     return
   }
   gravityAssignerStarted = toStart
@@ -40,27 +41,35 @@ const isUserWidget = (className?: string) => {
   const classList = className?.split(' ') ?? []
   return gravityUserWidgetClasses.some(item => item.every(c => classList.includes(c)))
 }
-const userWidgetSelector = gravityUserWidgetClasses.map(n => `.${n}`.join('')).join(',')
+const userWidgetSelector = (
+  gravityUserWidgetClasses.map(n => n.map(c => `.${c}`).join('')).join(',')
+)
 
-const docUserWidgetWatcher = new MutationObserver((mutations) => {
+const gravityWidgetsWatcher = new MutationObserver((mutations) => {
   const mightChanged = mutations.some(m => (
-    n.type === 'attributes' ? (
-      isUserWidget(m.oldValue) !== isUserWidget(m.target.className)
+    m.type === 'attributes' ? (
+      isUserWidget(m.oldValue) !== isUserWidget((m.target as HTMLElement).className)
     ) : (
-      Array.from(m.addedNodes).some(n => isUserWidget(n.className)) ||
-      Array.from(m.removedNodes).some(n => isUserWidget(n.className))
+      Array.from(m.addedNodes).some(n => isUserWidget((n as HTMLElement).className)) ||
+      Array.from(m.removedNodes).some(n => isUserWidget((n as HTMLElement).className))
     )
   ))
 
   if (mightChanged) {
     startOrStopGravityAssigner(document.querySelector(userWidgetSelector) != null)
   }
-}))
-
-docUserWidgetWatcher.observe(docRoot, {
-  attributes: true,
-  attributeFilter: ['class'],
-  childList: true,
-  subtree: true,
-  attributeOldValue: true
 })
+
+const ccinitGravityWidgetsWatcher = () => {
+  startOrStopGravityAssigner(document.querySelector(userWidgetSelector) != null)
+
+  gravityWidgetsWatcher.observe(docRoot, {
+    attributes: true,
+    attributeFilter: ['class'],
+    childList: true,
+    subtree: true,
+    attributeOldValue: true
+  })
+}
+
+export { ccinitGravityWidgetsWatcher }
