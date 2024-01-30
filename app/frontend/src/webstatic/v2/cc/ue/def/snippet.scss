@@ -47,3 +47,7 @@
 @mixin height-limited {
   max-height: max(80vh, 100vh - 2 * var(--sukima-b));
 }
+
+@mixin gravity-transform {
+  transform: calc(var(--gravity-x, 0) * var(--outreach)) calc(var(--gravity-y, 0) * var(--outreach));
+}
