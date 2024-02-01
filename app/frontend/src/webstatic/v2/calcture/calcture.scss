@@ -47,7 +47,8 @@ article.typeset {
   >table,
   >pre code,
   >.math.block {
-    overflow-x: auto;
+    overflow: auto unset;
+    scrollbar-width: thin;
     width: max-content;
     max-width: calc(100% + $margin-bleeder);
   }
