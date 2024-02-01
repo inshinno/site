@@ -17,4 +17,8 @@
       [type=submit])) {
     @include mixin.input;
   }
+
+  input:is([type=checkbox], [type=radio]) {
+    @include mixin.checkable;
+  }
 }

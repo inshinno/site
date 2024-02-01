@@ -38,3 +38,10 @@
     transition-duration: var(--long-duration);
   }
 }
+
+@mixin checkable {
+  font-size: inherit;
+  margin: 0 .25em;
+  width: 1em;
+  height: 1em;
+}
