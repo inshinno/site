@@ -46,6 +46,15 @@ articles:
 
 <script>
   // @license http://www.jclark.com/xml/copying.txt Expat
+
+  const ccMenu = document.querySelector('body>header>menu')
+  const celebrationBtn = (
+    '<li id="cc-celebration">' +
+    '<a href="/about#:~:text=🎇" title="节日快乐！" type="button">🎉</button>' +
+    '</li>'
+  )
+  ccMenu.insertAdjacentHTML('afterbegin', celebrationBtn)
+
   const base = location.origin + location.pathname + 'assets/index/poem';
   const ccConsolePrompt = window['ccConsolePrompt']
   

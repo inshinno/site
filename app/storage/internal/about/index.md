@@ -6,6 +6,13 @@ title: hello
 date: 2021-1-27
 ---
 
+::: callout
+时送故人归新里 🎁  
+雪落旧事随流灯 🏮
+
+新春快乐！🎇
+::: 
+
 <img src="v1/112075918_p58.webp" id="reimu-sticker" alt="霊夢" title="pid=112075918" />
 
 id: strear_ovo <span lang="ja">「せりあ」</span>
