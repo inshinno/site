@@ -4,13 +4,13 @@
   --inline-arrow: '↗';
 }
 
-[dir=ltr], .translated-ltr, :is(:dir(ltr)) {
+[dir=ltr], .translated-ltr {
   direction: ltr;
   --inline-advance: 1;
   --inline-arrow: '↗';
 }
 
-[dir=rtl], .translated-rtl, :is(:dir(rtl)) {
+[dir=rtl], .translated-rtl {
   direction: rtl;
   --inline-advance: -1;
   --inline-arrow: '↖';
