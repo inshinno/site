@@ -22,8 +22,8 @@ const putHeaderAnchors = () => {
 }
 
 const initScrollListener = () => {
-  let ticking = false
-  let oldIndex = -1
+  let tickTask = undefined
+  let index = -1
 
   const h = (
     Array
@@ -38,6 +38,19 @@ const initScrollListener = () => {
         return [[a, h]]
       })
   )
+
+  const tocFollowScroll = (li: HTMLElement) => {
+    const ol = li.offsetParent
+    const scrollTop = (
+      li.offsetTop < ol.scrollTop ? li.offsetTop :
+      li.offsetTop + li.offsetHeight > ol.scrollTop + ol.clientHeight ? li.offsetTop + li.offsetHeight - ol.clientHeight :
+      undefined
+    )
+
+    if (scrollTop != null) {
+      ol.scrollTo({ top: scrollTop, behavior: 'smooth' })
+    }
+  }
 
   const check = () => {
     const clientRectAbove = (i: number) => (
@@ -60,26 +73,33 @@ const initScrollListener = () => {
 
     const newIndex = binarySearch()
 
-    if (oldIndex !== newIndex) {
-      if (oldIndex !== -1) {
-        h[oldIndex][0].classList.remove('active')
+    if (index !== newIndex) {
+      if (index !== -1) {
+        const li = h[index][0]
+        li.classList.remove('active')
+
+        if (li.getAttribute('class') === '') {
+          li.removeAttribute('class')
+        }
       }
 
-      if (newIndex !== -1) {
-        h[newIndex][0].classList.add('active')
-      }
+      index = newIndex
 
-      oldIndex = newIndex
+      if (index !== -1) {
+        const li = h[index][0]
+        li.classList.add('active')
+
+        tocFollowScroll(li as HTMLElement)
+      }
     }
   }
 
   const scrollListener: EventListener = () => {
-    if (!ticking) {
-      window.requestAnimationFrame(() => {
+    if (tickTask == null) {
+      tickTask = window.requestAnimationFrame(() => {
         check()
-        ticking = false
+        tickTask = undefined
       })
-      ticking = true
     }
   }
 

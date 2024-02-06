@@ -4,6 +4,7 @@
 
 @use '../../cc/widget/mixin/arrow-after' as arrow-widget;
 @use '../../cc/widget/mixin/empty' as empty-widget;
+@use '../../cc/widget/mixin/scroll' as scroll;
 @use '../../cc/ue/def/breakpoint' as *;
 @use '../../cc/ue/def/snippet' as snippet;
 @use '../layout/components/marginal-mixin' as marginal;
@@ -196,8 +197,9 @@ body {
           background-color: transparent;
 
           color: var(--ink);
-          overflow: auto;
           font-size: .875rem;
+          
+          @include scroll.scroll-all;
 
           $padding: calc(var(--button-padding) - var(--stroke-width));
           padding: calc($padding - (.5lh - .5em)) $padding;

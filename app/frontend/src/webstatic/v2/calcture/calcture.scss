@@ -270,7 +270,7 @@ article.typeset {
 
   ol,
   ul {
-    padding-inline-start: max(0pt, var(--text-indent) - 1rem);
+    padding-inline-start: max(1rem, var(--text-indent) - 1rem);
   }
 
   ul {

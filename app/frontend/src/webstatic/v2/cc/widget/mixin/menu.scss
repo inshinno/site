@@ -1,4 +1,5 @@
 @use 'button' as *;
+@use 'scroll' as scroll;
 @use '../../ue/def/snippet' as snippet;
 
 @mixin menu {
@@ -41,8 +42,8 @@
 
   align-items: baseline;
   padding-inline: calc(var(--sukima-a) - var(--button-padding));
-  overflow-x: auto;
-  overflow-y: unset;
+
+  @include scroll.thin-scroll-x;
 
   a {
     @include button;
@@ -86,8 +87,8 @@
   padding-inline: 0;
   padding-block: calc(var(--sukima-a) - var(--button-padding));
   flex-direction: column;
-  overflow-x: unset;
-  overflow-y: auto;
+
+  @include scroll.thin-scroll-y;
 
   a,
   span {

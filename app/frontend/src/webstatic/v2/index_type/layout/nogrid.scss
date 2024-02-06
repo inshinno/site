@@ -1,6 +1,7 @@
 @use '../../cc/ue/def/breakpoint' as *;
 
 @use '../../cc/widget/mixin/menu' as menu-widget;
+@use '../../cc/widget/mixin/scroll' as scroll;
 @use '../../cc/ue/def/snippet' as snippet;
 
 body>main {
@@ -11,7 +12,8 @@ body>main {
     margin-top: calc(0pt - var(--sukima) - (var(--font-size) - 1em));
     position: relative;
     z-index: 800;
-    overflow-y: auto;
+
+    @include scroll.scroll-y;
 
     --top-padding-yield: var(--sukima);
 

@@ -2,6 +2,7 @@
 
 @use '../layout/components/search-form-mixin' as search-form;
 @use '../layout/components/marginal-mixin' as marginal;
+@use '../../cc/widget/mixin/scroll' as scroll;
 @use '../../cc/widget/mixin/empty' as empty-widget;
 @use '../../cc/ue/def/breakpoint' as *;
 @use '../../cc/ue/def/snippet' as snippet;
@@ -21,9 +22,9 @@ body>main {
     margin-top: calc(var(--sukima-a) - .5lh);
     margin-bottom: -.5lh;
     margin-inline: 0;
-    overflow-x: auto;
 
-    @include snippet.height-limited;
+    @include scroll.scroll-all;
+    max-height: 100vh;
 
     @include breakpoint-y {
       grid-area: 1 / 1 / 6 / 1;
