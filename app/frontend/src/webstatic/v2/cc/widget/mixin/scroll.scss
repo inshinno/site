@@ -1,0 +1,21 @@
+@mixin thin-scroll-x {
+  overflow: auto hidden;
+  scrollbar-width: thin;
+}
+
+@mixin thin-scroll-y {
+  overflow: hidden auto;
+  scrollbar-width: thin;
+}
+
+@mixin scroll-x {
+  overflow: auto hidden;
+}
+
+@mixin scroll-y {
+  overflow: hidden auto;
+}
+
+@mixin scroll-all {
+  overflow: auto;
+}

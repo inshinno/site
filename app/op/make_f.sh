@@ -7,7 +7,11 @@ DIRNAME=$(dirname $(realpath ${BASH_SOURCE[0]}))
     rm -rf ../../serve/html
     mkdir -p ../../serve/html
     pnpm build
-    node librejs.js
+)
+
+(
+    cd $DIRNAME/../frontend/src/assets/collect
+    node ./librejs.js
 )
 
 (

@@ -4,7 +4,7 @@
 const path = require('path')
 const fs = require('fs')
 
-const dist = path.resolve(__dirname, '../../assets/dist')
+const dist = path.resolve(__dirname, '../../../assets/dist')
 
 const findFiles = (dir, ext, fileList = []) => {
   const files = fs.readdirSync(dir);
