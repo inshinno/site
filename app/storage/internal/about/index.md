@@ -66,8 +66,24 @@ id: strear_ovo <span lang="ja">「せりあ」</span>
 </style>
 
 <!-- <script>
-  let langView = document.getElementById('programming-languages');
-  let langList = [
+  const nest = document.createElement('span')
+
+  nest.id = 'webneko-nest'
+  nest.style.display = 'inline-block'
+  nest.style.width = '32px'
+  nest.style.height = '32px'
+
+  document.querySelector('body>main>header>h1').appendChild(nest)
+
+  window.startNekoX = 'nest.offsetLeft'
+  window.startNekoY = 'nest.offsetTop'
+  window.NekoType = 'blue'
+</script>
+<script src="https://webneko.net/n20171213.js"></script> -->
+
+<!-- <script>
+  const langView = document.getElementById('programming-languages')
+  const langList = [
     ['Assembly', '054ada', 'ibm', 'white'],
     ['C', '3a4b5e', 'c', 'a8b9cc'],
     ['C++', '00599c', 'c++', 'white'],
@@ -83,7 +99,7 @@ id: strear_ovo <span lang="ja">「せりあ」</span>
     ['Scala', 'dc322f', 'scala', 'white'],
     ['Shell Script', '4eaa25', 'gnu-bash', 'white'],
     ['Verilog', 'e01f27', 'xilinx', 'white']
-  ];
+  ]
 
   for (const l of langList) {
   	langView.insertAdjacentHTML('beforeend', 
@@ -92,6 +108,6 @@ id: strear_ovo <span lang="ja">「せりあ」</span>
   	  + '-%23' + l[1] + '.svg?&amp;style=flat&amp;logo='
   	  + encodeURIComponent(l[2]) + '&amp;logoColor=' + l[3]
   	  + '" alt="' + l[0] + '"> '
-  	);
+  	)
   }
 </script> -->
