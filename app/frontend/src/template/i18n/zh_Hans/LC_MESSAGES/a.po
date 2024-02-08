@@ -11,16 +11,16 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-msgid "previous page"
+msgid "Previous"
 msgstr "上一页"
 
-msgid "next page"
+msgid "Next"
 msgstr "下一页"
 
-msgid "homepage"
+msgid "Home"
 msgstr "主页"
 
-msgid "list pages"
+msgid "All pages"
 msgstr "页面列表"
 
 msgid "Search results for {query} with the {tag} tag"
@@ -56,12 +56,12 @@ msgstr "搜索文字或标签…"
 msgid "Search on all pages…"
 msgstr "在所有页面上搜索…"
 
-msgid "One subpage in total"
-msgid_plural "{num} subpages in total"
+msgid "One page in total"
+msgid_plural "{num} pages in total"
 msgstr[0] "共 {num} 个页面"
 
 msgid "On this page"
 msgstr "目录"
 
-msgid "(top of page)"
+msgid "(Top)"
 msgstr "(标题)"

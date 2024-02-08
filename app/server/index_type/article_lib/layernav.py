@@ -29,7 +29,7 @@ def general_layer_nav(
     if len(layer_path.parts) > 2:
         nav.append((
             '/',
-            dgettext(lang, 'a', 'homepage'),
+            dgettext(lang, 'a', 'Home'),
             '_'
         ))
 

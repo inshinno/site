@@ -90,7 +90,7 @@
     {%- else -%}
     {%- set dummy_query = query or {} -%}
     {%- set _dummy = dummy_query.update({ 'p': p + 1 }) -%}
-    <a href="?{{ dummy_query | urlencode | replace('/', '%2F') }}">{{- dgettext('a', 'next page') -}}</a>
+    <a href="?{{ dummy_query | urlencode | replace('/', '%2F') }}">{{- dgettext('a', 'Next') -}}</a>
 
     {%- endif -%}
   </footer>
@@ -100,7 +100,7 @@
 <section id="templates">
   <data id="p" value="{{ p + 1 }}"></data>
   <data id="last-title" value="{{ title }}"></data>
-  <template id="footer-next">{{ dgettext('a', 'next page') }}</template>
+  <template id="footer-next">{{ dgettext('a', 'Next') }}</template>
   <template id="footer-loading">{{ dgettext('m', 'Loading') }}</template>
   <template id="footer-end">{{ dgettext('m', 'The end') }}</template>
 </section>

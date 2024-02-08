@@ -35,9 +35,9 @@ def layer_nav_files(
         link_label = None
 
         if len(p.parts) == 0:
-            link_label = dgettext(lang, 'c', 'first-level folder')
+            link_label = dgettext(lang, 'c', 'First level')
         elif i == 0:
-            link_label = dgettext(lang, 'c', 'upper folder')
+            link_label = dgettext(lang, 'c', 'Upper level')
         elif i == 1:
             link_label = '../..'
         
@@ -64,7 +64,7 @@ def layer_nav_files(
     if len(layer_path.parts) > 2:
         nav.append((
             '/',
-            dgettext(lang, 'a', 'homepage'),
+            dgettext(lang, 'a', 'Home'),
             '_'
         ))
 

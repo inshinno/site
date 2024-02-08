@@ -70,7 +70,7 @@ def layer_nav_article(
     
     nav.append((
         './',
-        dgettext(lang, 'a', 'list pages'),
+        dgettext(lang, 'a', 'All pages'),
         '_'
     ))
 
@@ -78,21 +78,21 @@ def layer_nav_article(
         nav.append((
             './%s' % prev_name,
             _metadata(real_layer_dir, '%s.md' % prev_name).get('title'),
-            dgettext(lang, 'a', 'previous page')
+            dgettext(lang, 'a', 'Previous')
         ))
 
     if next_name:
         nav.append((
             './%s' % next_name,
             _metadata(real_layer_dir, '%s.md' % next_name).get('title'),
-            dgettext(lang, 'a', 'next page')
+            dgettext(lang, 'a', 'Next')
         ))
 
     # if this layer is not the root layer
     if len(layer_path.parts) > 1:
         nav.append((
             '/',
-            dgettext(lang, 'a', 'homepage'),
+            dgettext(lang, 'a', 'Home'),
             '_'
         ))
 
