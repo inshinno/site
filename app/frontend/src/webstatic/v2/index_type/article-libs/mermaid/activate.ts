@@ -6,10 +6,12 @@ const activateMermaid = () => {
     // @ts-ignore
     import('mermaid').then((module) => {
       const mermaid = module.default
-      window['mermaid'] = mermaid
       mermaid.initialize({
         startOnLoad: false
       })
+
+      // mermaid adds itself to the window object automatically
+
       mermaid.run({
         nodes: chart as NodeListOf<HTMLElement>
       })
