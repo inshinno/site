@@ -124,7 +124,7 @@ const config = (_env, argv) => {
           filename: (
             devMode ? '[name].css' : 'v2/[contenthash]/[name].css'
           ),
-          ignoreOrder: false,
+          ignoreOrder: false
         }),
         new RemoveEmptyScriptsPlugin()
       ])

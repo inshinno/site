@@ -31,18 +31,22 @@ const sources = (
 
         let sources
         try {
-          sources = JSON.parse(fs.readFileSync(`${dist}/${d}.map`)).sources
-          sources = sources.filter(s => !/.*?:\/\/.*?\/webpack\//.test(s))
-          sources = sources.map(s => decodeURI(s.replace(/^webpack:\/\/.*?\//, '')))
-          sources = sources.join('<br>')
+          sources = (
+            JSON.parse(fs.readFileSync(`${dist}/${d}.map`))
+              .sources
+              .map(s => s.replace(/webpack:\/\/.*?\/webpack/, '[webpack] '))
+              .map(s => s.replace(/webpack:\/\/.*?\/\.\/node_modules\/\.pnpm\/(.*?)(?=\/)/, '[$1] '))
+              .map(s => s.replace(/webpack:\/\/(.*?)\/\./, '[$1] '))
+              .join('<br>')
+          )
         } catch {
           sources = ''
         }
 
         return [
           sources,
-          `/dist/${d}`,
-          d.replace(/([a-f0-9]{20})/gi, '<code>(hash)</code>'),
+          encodeURI(`/dist/${d}`),
+          d.replace(/([a-f0-9]{4})([a-f0-9]{16})/gi, '<code>$1...</code>'),
           'MIT'
         ]
       }
@@ -69,11 +73,11 @@ fs.writeFileSync(`${dist}/boot.htm`, [
   '<table id=jslicense-labels1>',
   ...
   sources.map(
-    ([src, url, name, license]) => (
+    ([sources, location, name, license]) => (
       '<tr>' +
-      `<td><a href=${encodeURI(url)}>${name}</a></td>` +
+      `<td><a href="${location}">${name}</a></td>` +
       `<td>${licenses[license]}</td>` +
-      `<td>${src}</td>` +
+      `<td>${sources}</td>` +
       '</tr>'
     )
   ),
