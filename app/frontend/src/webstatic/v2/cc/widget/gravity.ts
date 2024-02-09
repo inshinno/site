@@ -37,10 +37,13 @@ const startOrStopGravityAssigner = (toStart: boolean) => {
 
 // activate gravityAssigner only if the document contains gravityUserWidgets
 
-const isUserWidget = (className?: string) => {
+const isUserWidgetClass = (className?: string) => {
   const classList = className?.split(' ') ?? []
   return gravityUserWidgetClasses.some(item => item.every(c => classList.includes(c)))
 }
+const isUserWidget = (e?: Node) => (
+  e instanceof HTMLElement && isUserWidgetClass(e.className)
+)
 const userWidgetSelector = (
   gravityUserWidgetClasses.map(n => n.map(c => `.${c}`).join('')).join(',')
 )
@@ -48,10 +51,10 @@ const userWidgetSelector = (
 const gravityWidgetsWatcher = new MutationObserver((mutations) => {
   const mightChanged = mutations.some(m => (
     m.type === 'attributes' ? (
-      isUserWidget(m.oldValue) !== isUserWidget((m.target as HTMLElement).className)
+      isUserWidgetClass(m.oldValue) !== isUserWidget(m.target)
     ) : (
-      Array.from(m.addedNodes).some(n => isUserWidget((n as HTMLElement).className)) ||
-      Array.from(m.removedNodes).some(n => isUserWidget((n as HTMLElement).className))
+      Array.from(m.addedNodes).some(n => isUserWidget(n)) ||
+      Array.from(m.removedNodes).some(n => isUserWidget(n))
     )
   ))
 

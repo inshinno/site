@@ -456,7 +456,7 @@ article.typeset {
   samp,
   code,
   kbd,
-  pre {
+  pre:not(.mermaid) {
 
     &,
     * {

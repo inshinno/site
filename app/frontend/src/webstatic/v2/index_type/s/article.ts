@@ -18,21 +18,23 @@ const initScrollListener = () => {
   let tickTask = undefined
   let index = -1
 
-  const h = (
+  const h: Array<[HTMLAnchorElement, HTMLHeadingElement]> = (
     Array
       .from(document.querySelectorAll('main>#toc a:not([href="#"])'))
-      .flatMap(a => {
-        const id = /#(.*)$/.exec((a as HTMLAnchorElement).href)?.[1]
+      .flatMap(ae => {
+        const a = ae as HTMLAnchorElement
+
+        const id = /#(.*)$/.exec(a.href)?.[1]
         if (id == null) return []
 
-        const h = document.getElementById(id)
+        const h = document.getElementById(id) as HTMLHeadingElement
         if (h == null) return []
 
         return [[a, h]]
       })
   )
 
-  const tocFollowScroll = (li: HTMLElement) => {
+  const tocFollowScroll = (li: HTMLAnchorElement) => {
     const ol = li.offsetParent
     const scrollTop = (
       li.offsetTop < ol.scrollTop ? li.offsetTop :
@@ -82,7 +84,7 @@ const initScrollListener = () => {
         const li = h[index][0]
         li.classList.add('active')
 
-        tocFollowScroll(li as HTMLElement)
+        tocFollowScroll(li)
       }
     }
   }

@@ -1,5 +1,9 @@
 // change the showing output on click
 
+const filterHTMLElements = (i: ArrayLike<Element>) => (
+  Array.from(i).flatMap(n => n instanceof HTMLElement ? [n] : [])
+)
+
 const showWithUnmask = (e: HTMLElement) => {
   if (!e.classList.contains('show')) {
     e.classList.add('show')
@@ -49,9 +53,7 @@ const hideWithMask = (e: HTMLElement) => {
 const switchCcOutputs = (ioName: string, inputName: string[]) => {
   // update inputs
   const cci = document.getElementsByClassName('cci')
-  for (const el of Array.from(cci)) {
-    const e = el as HTMLElement
-
+  for (const e of filterHTMLElements(cci)) {
     if (e.dataset.ccio === ioName) {
       const eInputName = e.dataset.cci?.split(' ')
 
@@ -69,9 +71,7 @@ const switchCcOutputs = (ioName: string, inputName: string[]) => {
 
   // update outputs
   const cco = document.getElementsByClassName('cco')
-  for (const el of Array.from(cco)) {
-    const e = el as HTMLElement
-
+  for (const e of filterHTMLElements(cco)) {
     if (e.dataset.ccio === ioName) {
       const eInputName = e.dataset.cci?.split(' ')
 
@@ -88,8 +88,7 @@ const closeCcOutputs = (ignoredInputs?: string[]) => {
   const processed = ignoredInputs?.slice() ?? []
 
   const cci = document.getElementsByClassName('cci show close')
-  for (const cel of Array.from(cci)) {
-    const ce = cel as HTMLElement
+  for (const ce of filterHTMLElements(cci)) {
     const ioName = ce.dataset.ccio
     const inputName = ce.dataset.cci?.split(' ')
 
@@ -103,8 +102,10 @@ const closeCcOutputs = (ignoredInputs?: string[]) => {
 }
 
 const userSwitchOutputs = (e: MouseEvent) => {
-  if (e.target == null) return
-  const t = e.target as HTMLElement
+  if (!(e.target instanceof HTMLElement)) {
+    return
+  }
+  const t = e.target
 
   let processedIOName: string | undefined
 
@@ -149,8 +150,10 @@ const escapeKeyListener = (e: KeyboardEvent) => {
 }
 
 // const mouseoverListener = (e: MouseEvent) => {
-//   if (e.target == null) return
-//   const t = e.target as HTMLElement
+//   if (!(e.target instanceof HTMLElement)) {
+//     return
+//   }
+//   const t = e.target
 
 //   const isInput = t.classList.contains('cci')
 //   if (!isInput) return
