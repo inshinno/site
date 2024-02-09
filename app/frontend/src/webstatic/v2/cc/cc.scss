@@ -50,6 +50,7 @@ body>header {
   display: flex;
   justify-content: space-between;
   flex-wrap: wrap;
+  row-gap: var(--sukima-a);
 
   >a:first-child {
     display: flex;
@@ -57,12 +58,12 @@ body>header {
   }
 
   >menu {
-    margin: 0;
+    margin-inline: auto 0;
+    margin-block: calc(0pt - var(--button-padding));
     padding: 0;
-    margin-inline-start: auto;
     display: flex;
     flex-wrap: wrap;
-    justify-content: flex-start;
+    justify-content: flex-end;
     align-items: center;
     list-style: none;
 
@@ -77,6 +78,14 @@ body>header {
 
     [type=button] {
       font-size: var(--font-size);
+
+      small {
+        font-size: var(--font-size-z);
+      }
+
+      &:hover small {
+        color: var(--link-highlight);
+      }
     }
 
     .menu {

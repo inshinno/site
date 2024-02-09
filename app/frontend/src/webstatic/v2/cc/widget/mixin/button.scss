@@ -5,8 +5,12 @@
   display: inline-block;
   margin: 0;
 
+  &, &:hover, &:active {
+    // override <a>'s style
+    color: inherit;
+  }
+
   font-size: inherit;
-  color: inherit;
   line-height: var(--line-height);
   padding-block: calc(var(--button-padding) - (.5lh - .5em));
   padding-inline: var(--button-padding);

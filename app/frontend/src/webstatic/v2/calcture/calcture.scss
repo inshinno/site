@@ -368,8 +368,8 @@ article.typeset {
   .callout,
   .io {
     padding-block: .0625rem;
-    padding-inline-start: calc(var(--text-indent) - var(--stroke-width));
-    padding-inline-end: var(--text-indent);
+    padding-inline-start: calc(max(2rem, var(--text-indent)) - var(--stroke-width));
+    padding-inline-end: max(2rem, var(--text-indent));
 
     blockquote,
     .object-frame,

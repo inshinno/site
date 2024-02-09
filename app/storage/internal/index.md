@@ -50,7 +50,7 @@ articles:
   const ccMenu = document.querySelector('body>header>menu')
   const celebrationBtn = (
     '<li id="cc-celebration">' +
-    '<a href="/about#:~:text=🎇" title="节日快乐！" type="button">🎉</button>' +
+    '<a href="/about#:~:text=🎇" type="button"><small>新春快乐！</small>🎉</button>' +
     '</li>'
   )
   ccMenu.insertAdjacentHTML('afterbegin', celebrationBtn)
