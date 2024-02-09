@@ -3,22 +3,9 @@ import { lang_aliases, lang_dependencies } from './languageData'
 const activatePrismjs = async () => {
   const code = document.querySelectorAll('article.typeset code[class*="language-"]')
 
+  const languages = [] as Array<string[]>
+
   if (code.length > 0) {
-    window['Prism'] = { ...window['Prism'], manual: true }
-
-    // @ts-expect-error No type declaration
-    import('./theme.scss')
-
-    const loadedLibrary = (
-      import('prismjs/components/prism-core').then(
-        () => Promise.all([
-          import('prismjs/plugins/keep-markup/prism-keep-markup')
-        ])
-      )
-    )
-
-    const languages = [] as Array<string[]>
-
     const addLanguage = (language: string, depLayerNum: number) => {
       if (language.startsWith('diff-')) {
         language = language.substring('diff-'.length)
@@ -41,12 +28,29 @@ const activatePrismjs = async () => {
     }
 
     for (const c of Array.from(code)) {
-      const [,language] = c.className.match(/\blang(?:uage)?-(.*?)(?=\s|$)/) ?? []
-      if (language != null) addLanguage(language, 0)
+      const [, language] = c.className.match(/\blang(?:uage)?-(.*?)(?=\s|$)/) ?? []
+      if (language != null) {
+        addLanguage(language, 0)
+      }
     }
+  }
 
+  if (languages.length > 0) {
     // to let the most depended come first
     languages.reverse()
+
+    window['Prism'] = { ...window['Prism'], manual: true }
+
+    // @ts-expect-error No type declaration
+    import('./theme.scss')
+
+    const loadedLibrary = (
+      import('prismjs/components/prism-core').then(
+        () => Promise.all([
+          import('prismjs/plugins/keep-markup/prism-keep-markup')
+        ])
+      )
+    )
 
     const languages_unique = new Set()
 

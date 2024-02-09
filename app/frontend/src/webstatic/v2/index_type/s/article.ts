@@ -1,13 +1,6 @@
+import { activateMermaid } from '../article-libs/mermaid/activate'
 import { activatePrismjs } from '../article-libs/prism/activate'
 import { activateKatex } from '../article-libs/katex/activate'
-
-const prepHighlights = () => {
-  activatePrismjs()
-}
-
-const prepMath = () => {
-  activateKatex()
-}
 
 const putHeaderAnchors = () => {
   const headersSelector = 'article.typeset>:is(h1,h2,h3,h4)[id]'
@@ -272,8 +265,9 @@ window.addEventListener('DOMContentLoaded', () => {
     // chineseCompressPunctuations()
     putHeaderAnchors()
     prepIOs()
-    prepHighlights()
-    prepMath()
+    activateMermaid()
+    activatePrismjs()
+    activateKatex()
   }
 
   initScrollListener()

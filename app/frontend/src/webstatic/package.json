@@ -23,6 +23,7 @@
     "autoprefixer": "^10.4.17",
     "katex": "^0.16.9",
     "md5": "^2.3.0",
+    "mermaid": "^10.8.0",
     "prism-themes": "^1.9.0",
     "prismjs": "^1.29.0",
     "yakuhanjp": "^3.4.1"
