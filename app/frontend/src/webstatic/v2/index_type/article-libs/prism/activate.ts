@@ -5,34 +5,41 @@ const activatePrismjs = async () => {
 
   const languages = [] as Array<string[]>
 
-  if (code.length > 0) {
-    const addLanguage = (language: string, depLayerNum: number) => {
-      if (language.startsWith('diff-')) {
-        language = language.substring('diff-'.length)
-        addLanguage('diff', 0)
-      }
+  let loadLineHighlight = false
 
-      const realLanguage = lang_aliases[language] ?? language
-
-      const dep = lang_dependencies[realLanguage]
-      if (dep != null) {
-        if (typeof dep === 'string') addLanguage(dep, depLayerNum + 1)
-        else for (const d of dep) addLanguage(d, depLayerNum + 1)
-      }
-
-      if (languages[depLayerNum] == null) {
-        languages[depLayerNum] = [realLanguage]
-      } else {
-        languages[depLayerNum].push(realLanguage)
-      }
+  const addLanguage = (language: string, depLayerNum: number) => {
+    if (language.startsWith('diff-')) {
+      language = language.substring('diff-'.length)
+      addLanguage('diff', 0)
     }
 
-    for (const c of Array.from(code)) {
-      const [, language] = c.className.match(/\blang(?:uage)?-(.*?)(?=\s|$)/) ?? []
-      if (language != null) {
-        addLanguage(language, 0)
-      }
+    const realLanguage = lang_aliases[language] ?? language
+
+    const dep = lang_dependencies[realLanguage]
+    if (dep != null) {
+      if (typeof dep === 'string') addLanguage(dep, depLayerNum + 1)
+      else for (const d of dep) addLanguage(d, depLayerNum + 1)
     }
+
+    if (languages[depLayerNum] == null) {
+      languages[depLayerNum] = [realLanguage]
+    } else {
+      languages[depLayerNum].push(realLanguage)
+    }
+  }
+
+  for (const c of Array.from(code)) {
+    const [, language] = c.className.match(/\blang(?:uage)?-(.*?)(?=\s|$)/) ?? []
+    if (language == null) {
+      continue
+    }
+
+    addLanguage(language, 0)
+
+    loadLineHighlight = loadLineHighlight || (
+      c.parentElement.tagName.toLowerCase() === 'pre' &&
+      c.parentElement.dataset.line != null
+    )
   }
 
   if (languages.length > 0) {
@@ -47,7 +54,12 @@ const activatePrismjs = async () => {
     const loadedLibrary = (
       import('prismjs/components/prism-core').then(
         () => Promise.all([
-          import('prismjs/plugins/keep-markup/prism-keep-markup')
+          import('prismjs/plugins/keep-markup/prism-keep-markup'),
+          ...(loadLineHighlight ? [
+            import('prismjs/plugins/line-highlight/prism-line-highlight'),
+            // @ts-expect-error No type declaration
+            import('prismjs/plugins/line-highlight/prism-line-highlight.css')
+          ] : [])
         ])
       )
     )

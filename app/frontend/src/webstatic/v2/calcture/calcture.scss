@@ -44,24 +44,24 @@ article.typeset {
     max-width: 100%;
   }
 
-  >table,
-  >pre code,
-  >.math.block {
-    overflow: auto unset;
+  table,
+  pre code,
+  .math.block {
+    overflow: auto hidden;
     scrollbar-width: thin;
     width: max-content;
     max-width: calc(100% + $margin-bleeder);
   }
 
-  >pre,
-  >.math.block {
+  pre,
+  .math.block {
     min-width: 100%;
   }
 
   @media print {
 
-    >table,
-    >pre {
+    table,
+    pre {
       overflow: hidden;
 
       &,
