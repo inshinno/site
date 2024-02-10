@@ -574,6 +574,10 @@ article.typeset {
         transform: scale(.75);
         transform-origin: top right;
       }
+
+      &[data-filename]::before {
+        content: attr(data-filename);
+      }
     }
 
     ::selection {
