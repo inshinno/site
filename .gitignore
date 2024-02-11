@@ -3,8 +3,6 @@ app/frontend/serve/html/*
 app/frontend/serve/i18n/*
 app/frontend/src/assets/brew/out/*
 app/frontend/src/webstatic/node_modules
-app/frontend/src/webstatic/yarn.lock
-app/frontend/src/webstatic/pnpm-lock.yaml
 app/storage/roaming/*
 **/__pycache__
 **/.pnpm-store
