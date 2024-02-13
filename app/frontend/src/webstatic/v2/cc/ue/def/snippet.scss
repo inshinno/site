@@ -25,7 +25,8 @@
 }
 
 @mixin paint-shading {
-  background: fixed radial-gradient(circle at center 30%, var(--paint-shading), var(--paper));
+  $radial-center: calc(61.8% / 2);
+  background: fixed radial-gradient(circle at center $radial-center, var(--paint-shading), var(--paper));
 }
 
 @mixin paper-shading {
