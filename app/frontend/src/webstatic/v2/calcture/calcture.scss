@@ -246,7 +246,8 @@ article.typeset {
     margin-inline: auto;
   }
 
-  p {
+  p,
+  dl>dd {
     text-indent: var(--text-indent);
   }
 
@@ -266,6 +267,10 @@ article.typeset {
   p>img,
   p>svg {
     max-width: calc(100% - 2 * var(--text-indent));
+  }
+
+  dd {
+    margin-inline-start: unset;
   }
 
   ol,
@@ -534,8 +539,15 @@ article.typeset {
     padding: 0;
     background: none;
     direction: ltr;
-    overflow: hidden;
 
+    &:not(.mermaid) {
+      overflow: hidden;
+    }
+
+    &.mermaid {
+      text-align: center;
+    }
+  
     &,
     samp,
     kbd,
@@ -634,6 +646,7 @@ article.typeset {
 }
 
 :root[data-theme=dark] article.typeset {
+
   em,
   strong {
     background: linear-gradient(to top, var(--paint) var(--stroke-width), transparent var(--stroke-width));
