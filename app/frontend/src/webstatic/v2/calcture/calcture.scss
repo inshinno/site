@@ -540,14 +540,6 @@ article.typeset {
     background: none;
     direction: ltr;
 
-    &:not(.mermaid) {
-      overflow: hidden;
-    }
-
-    &.mermaid {
-      text-align: center;
-    }
-  
     &,
     samp,
     kbd,
@@ -594,10 +586,6 @@ article.typeset {
 
     ::selection {
       background: rgba(169, 187, 223, .3) !important;
-    }
-
-    &[data-line] code {
-      padding-inline: 2rem;
     }
   }
 

@@ -1,0 +1,21 @@
+article.typeset {
+  .math.block>.katex-display>.katex>.katex-html>.tag {
+    overflow: clip;
+  }
+
+  pre {
+    &:not(.mermaid) {
+      overflow: hidden;
+    }
+
+    &.mermaid {
+      text-align: center;
+    }
+
+    &[data-line] code {
+      padding-inline: 2rem;
+    }
+  }
+
+
+}
