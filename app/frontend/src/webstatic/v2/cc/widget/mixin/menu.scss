@@ -8,16 +8,26 @@
       display: none;
     }
 
+    transform-origin: calc(50% + var(--inline-advance) * 50%) 0;
+
+    $transition: transform var(--short-duration) var(--hover-transition),
+    opacity var(--short-duration) var(--hover-transition);
+    transition: $transition;
+
     &.show:not(.unmask),
     &.unmask:not(.show) {
       opacity: 0;
-      transform: scale(0);
     }
 
-    transform-origin: calc(50% + var(--inline-advance) * 50%) 0;
+    &.show:not(.unmask) {
+      $entering_shift: -5.6%;
+      $entering_zoomed: calc(100% + $entering_shift);
+      transform: scale($entering_zoomed) translateY($entering_shift);
+    }
 
-    transition: transform var(--long-duration) var(--hover-transition),
-    opacity var(--short-duration) var(--hover-transition);
+    &.gravity-transition {
+      transition: $transition, translate var(--short-duration) var(--motion-transition);
+    }
 
     position: absolute;
     z-index: 1000;

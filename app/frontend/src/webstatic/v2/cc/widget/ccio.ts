@@ -4,47 +4,58 @@ const filterHTMLElements = (i: ArrayLike<Element>) => (
   Array.from(i).flatMap(n => n instanceof HTMLElement ? [n] : [])
 )
 
+const afterTransition = (e: HTMLElement, callback: () => void) => {
+  let transitionExists = false
+
+  const [
+    transitionStart,
+    transitionEnd,
+  ] = [
+    () => {
+      transitionExists = true
+      e.removeEventListener('transitionstart', transitionStart)
+    },
+    () => {
+      callback()
+      e.removeEventListener('transitionend', transitionEnd)
+      e.removeEventListener('transitioncancel', transitionEnd)
+    }
+  ]
+
+  e.addEventListener('transitionstart', transitionStart)
+  e.addEventListener('transitionend', transitionEnd)
+  e.addEventListener('transitioncancel', transitionEnd)
+
+  setTimeout(() => {
+    if (!transitionExists) {
+      e.removeEventListener('transitionstart', transitionStart)
+      transitionEnd()
+    }
+  }, 200)
+}
+
 const showWithUnmask = (e: HTMLElement) => {
   if (!e.classList.contains('show')) {
-    e.classList.add('show')
-
     requestAnimationFrame(() => {
       requestAnimationFrame(() => {
         e.classList.add('unmask')
       })
     })
+
+    afterTransition(e, () => {
+      e.classList.remove('gravity-transition')
+    })
+
+    e.classList.add('gravity-transition')
+    e.classList.add('show')
   }
 }
 
 const hideWithMask = (e: HTMLElement) => {
   if (e.classList.contains('show')) {
-    let transitionExists = false
-
-    const [
-      transitionStart,
-      transitionEnd,
-    ] = [
-        () => {
-          transitionExists = true
-          e.removeEventListener('transitionstart', transitionStart)
-        },
-        () => {
-          e.classList.remove('unmask')
-          e.removeEventListener('transitionend', transitionEnd)
-          e.removeEventListener('transitioncancel', transitionEnd)
-        }
-      ]
-
-    e.addEventListener('transitionstart', transitionStart)
-    e.addEventListener('transitionend', transitionEnd)
-    e.addEventListener('transitioncancel', transitionEnd)
-
-    setTimeout(() => {
-      if (!transitionExists) {
-        e.removeEventListener('transitionstart', transitionStart)
-        transitionEnd()
-      }
-    }, 300)
+    afterTransition(e, () => {
+      e.classList.remove('unmask')
+    })
 
     e.classList.remove('show')
   }
