@@ -10,9 +10,8 @@
 
     transform-origin: calc(50% + var(--inline-advance) * 50%) 0;
 
-    $transition: transform var(--short-duration) var(--hover-transition),
-    opacity var(--short-duration) var(--hover-transition);
-    transition: $transition;
+    transition: transform var(--short-duration) var(--motion-transition),
+      opacity var(--short-duration) var(--hover-transition);
 
     &.show:not(.unmask),
     &.unmask:not(.show) {
@@ -26,7 +25,9 @@
     }
 
     &.gravity-transition {
-      transition: $transition, translate var(--short-duration) var(--motion-transition);
+      transition: transform var(--short-duration) var(--motion-transition),
+        opacity var(--short-duration) var(--motion-transition),
+        translate var(--short-duration) var(--motion-transition);
     }
 
     position: absolute;
