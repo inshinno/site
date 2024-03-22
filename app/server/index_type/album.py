@@ -1,5 +1,6 @@
 from datetime import datetime, timezone
 from pathlib import Path, PurePath
+import math
 import re
 
 import babel.dates
@@ -40,6 +41,9 @@ def coord_from_exif(exif: Image.Exif):
     lat = (1 if north else -1) * float(lat[0] + lat[1] / 60 + lat[2] / 3600)
     lng = (1 if east else -1) * float(lng[0] + lng[1] / 60 + lng[2] / 3600)
     coord = (round(lat, 6), round(lng, 6))
+
+    if math.isnan(lat) or math.isnan(lng):
+        return None
 
     return coord
 
