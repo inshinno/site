@@ -373,8 +373,7 @@ article.typeset {
   .callout,
   .io {
     padding-block: .0625rem;
-    padding-inline-start: calc(max(2rem, var(--text-indent)) - var(--stroke-width));
-    padding-inline-end: max(2rem, var(--text-indent));
+    padding-inline: calc(max(2rem, var(--text-indent)) - var(--stroke-width));
 
     blockquote,
     .object-frame,
@@ -382,6 +381,12 @@ article.typeset {
     .io {
       padding-inline-end: 0;
     }
+  }
+
+  blockquote,
+  .callout,
+  .io {
+    padding-inline-end: max(2rem, var(--text-indent));
   }
 
   .object-frame,
