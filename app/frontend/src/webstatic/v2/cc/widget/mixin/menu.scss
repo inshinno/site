@@ -72,9 +72,8 @@
     padding-top: calc(var(--sukima-a) - (.5lh - .5em) + (var(--font-size) - 1em));
     padding-bottom: calc(var(--sukima-a) - (.5lh - .5em));
 
-    small {
-      color: var(--link-shading);
-    }
+    // links-comment also applys to <span>, but not activated
+    @include snippet.links-comment;
 
     &.active {
       color: var(--ink-highlight);
@@ -85,10 +84,6 @@
       color: var(--ink-shading);
       padding-block: calc(var(--sukima-a) - (.5lh - .5em));
     }
-  }
-
-  a:not(:disabled):hover small {
-    color: var(--link);
   }
 }
 

@@ -24,4 +24,10 @@
   @include snippet.rounded-corners;
 
   @include snippet.hover-highlight;
+
+  @include snippet.links-comment;
+
+  &:not(:disabled):hover {
+    @include snippet.links-comment-active;
+  }
 }

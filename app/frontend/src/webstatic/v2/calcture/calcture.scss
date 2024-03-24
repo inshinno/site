@@ -495,17 +495,18 @@ article.typeset {
 
       &:is(a)::after {
         // anchor arrow
-
         position: absolute;
         inset-inline-end: 0;
         inset-block-start: calc(var(--link-padding-block) - .5lh - .5em);
       }
 
       small {
+        // consistent with snippet.links-comment
         color: var(--link-shading);
       }
 
-      &:hover small {
+      &:is(a):not(:disabled):hover small {
+        // consistent with snippet.links-comment-activated
         color: var(--link);
       }
     }

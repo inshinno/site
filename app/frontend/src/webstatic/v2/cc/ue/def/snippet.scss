@@ -24,6 +24,18 @@
   }
 }
 
+@mixin links-comment {
+  small {
+    color: var(--link-shading);
+  }
+}
+
+@mixin links-comment-active {
+  &:hover small {
+    color: var(--link);
+  }
+}
+
 @mixin paint-shading {
   $radial-center: calc(61.8% / 2);
   background: fixed radial-gradient(circle at center $radial-center, var(--paint-shading), var(--paper));
