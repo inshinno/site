@@ -19,9 +19,17 @@ id: strear_ovo <span lang="ja">「せりあ」</span>
 
 <!-- 🧸 -->
 
-* 长毛象 [@strear@wxw.moe](https://www.wxw.moe/@strear)
-* bilibili [@strear_ovo](https://space.bilibili.com/38105178)
-* [github.com/strear](https://github.com/strear)
+<div class="id-links">
+  <a href="https://www.instagram.com/strear_ovo" type="button">
+    <span>Instagram&ensp;<small>strear_ovo</small></span>
+  </a>
+  <a href="https://space.bilibili.com/38105178" type="button">
+    <span>bilibili&ensp;<small>uid: 38105178</small></span>
+  </a>
+  <a href="https://github.com/strear" type="button">
+    <span>GitHub&ensp;<small>strear</small></span>
+  </a>
+</div>
 
 <!-- 📻 -->
 

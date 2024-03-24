@@ -35,7 +35,7 @@ article.typeset {
   // ----------------------------------------------------------------
 
   $h1234: 'h1, h2, h3, h4';
-  $blocks: 'blockquote, .object-frame, .callout, .io, pre, table, figure, .math.block, dl, ol, ul';
+  $blocks: 'blockquote, .object-frame, .callout, .io, .id-links, pre, table, figure, .math.block, dl, ol, ul';
 
   line-height: 1.8;
 
@@ -449,6 +449,60 @@ article.typeset {
     &,
     p {
       text-align: center;
+    }
+  }
+
+  .id-links {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    --link-padding-inline: 1.6rem;
+    --link-padding-block: 1rem;
+
+    gap: 1rem;
+    margin-inline-start: calc(var(--text-indent) - var(--link-padding-inline));
+
+    :where(&)>[type='button'] {
+      background: var(--paper-shading);
+    }
+
+    >[type='button'] {
+      display: grid;
+      position: relative;
+
+      text-align: start;
+      text-indent: 0;
+
+      padding-inline: var(--link-padding-inline);
+      padding-block: var(--link-padding-block);
+      gap: 1rem;
+
+      >span {
+        grid-column: 1;
+        margin-block: calc(.5em - .5lh);
+
+        &:not(:first-child) {
+          font-size: var(--font-size-y);
+          color: var(--ink-shading);
+        }
+      }
+
+      &:is(a)::after {
+        // anchor arrow
+
+        position: absolute;
+        inset-inline-end: 0;
+        inset-block-start: calc(var(--link-padding-block) - .5lh - .5em);
+      }
+
+      small {
+        color: var(--link-shading);
+      }
+
+      &:hover small {
+        color: var(--link);
+      }
     }
   }
 
