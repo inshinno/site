@@ -57,13 +57,13 @@ articles:
   const ccConsolePrompt = window['ccConsolePrompt']
   
   console.group(...ccConsolePrompt(
-    '直接执行 `newPoem()` 函数，可以切换侧边栏中的诗。',
+    '执行 `newPoem()` 函数，可以切换侧边栏中的诗。'
   ));
-  console.log(...ccConsolePrompt(
-    '选自米沃什 (Czeslaw Milosz) 整理的诗集《明亮事物之书》(*A Book of Luminous Things*) 中的一部分。',
+  console.info(...ccConsolePrompt(
+    '选自米沃什 (Czeslaw Milosz) 整理的诗集《明亮事物之书》(*A Book of Luminous Things*) 中的一部分。'
   ));
-  console.log(...ccConsolePrompt(
-    `所有诗的列表位于 \`${base}/list.txt\`，列表中的序号也可以作为以上函数的参数。`,
+  console.info(...ccConsolePrompt(
+    `所有诗的列表位于 \`${base}/list.txt\`，列表中的序号也可以作为以上函数的参数。`
   ));
   console.groupEnd();
 

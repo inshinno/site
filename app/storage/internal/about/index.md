@@ -69,20 +69,58 @@ id: strear_ovo <span lang="ja">「せりあ」</span>
 </style>
 
 <!-- <script>
-  const nest = document.createElement('span')
+  const ccConsolePrompt = window['ccConsolePrompt']
 
-  nest.id = 'webneko-nest'
-  nest.style.display = 'inline-block'
-  nest.style.width = '32px'
-  nest.style.height = '32px'
+  console.group(...ccConsolePrompt(
+    '执行 `helloNeko()` 函数，可以显示一只小猫。🐱',
+  ));
+  console.info(...ccConsolePrompt(
+    '由 https://webneko.net/ 提供。',
+  ));
+  console.info(...ccConsolePrompt(
+    '注意：WebNeko 插件来自 2004 年，使用了较旧的代码风格，可能导致高 GPU 占用。',
+  ));
+  console.groupEnd();
 
-  document.querySelector('body>main>header>h1').appendChild(nest)
+  function helloNeko() {
+    if (window.Neko != null) {
+      throw new Error('Neko 已存在，不能重复创建。')
+    }
 
-  window.startNekoX = 'nest.offsetLeft'
-  window.startNekoY = 'nest.offsetTop'
-  window.NekoType = 'blue'
-</script>
-<script src="https://webneko.net/n20171213.js"></script> -->
+    const nest = document.createElement('span')
+
+    nest.id = 'webneko-nest'
+    nest.style.display = 'inline-block'
+    nest.style.width = '32px'
+    nest.style.height = '32px'
+
+    document.querySelector('body>main>header>h1').appendChild(nest)
+
+    window.nest = nest
+    window.startNekoX = 'nest.offsetLeft'
+    window.startNekoY = 'nest.offsetTop'
+    window.NekoType = 'blue'
+
+    const loadScript = (src) => new Promise((resolve, reject) => {
+      const s = document.createElement('script')
+      s.src = src
+      s.onload = resolve
+      s.onerror = reject
+      document.head.appendChild(s)
+    })
+
+    const preservedWriteFunc = document.write
+    document.write = (markup) => {
+      // Work around the usage in the original script
+      document.body.insertAdjacentHTML('beforeend', markup)
+    }
+
+    loadScript('https://webneko.net/n20171213.js').then(() => {
+      document.write = preservedWriteFunc
+      window.startANeko()
+    })
+  }
+</script> -->
 
 <!-- <script>
   const langView = document.getElementById('programming-languages')
@@ -104,13 +142,13 @@ id: strear_ovo <span lang="ja">「せりあ」</span>
     ['Verilog', 'e01f27', 'xilinx', 'white']
   ]
 
-  for (const l of langList) {
+  for (const [lang, color, logo, logoColor] of langList) {
   	langView.insertAdjacentHTML('beforeend', 
   	  '<img src="https://img.shields.io/badge/'
-  	  + encodeURIComponent(l[0])
-  	  + '-%23' + l[1] + '.svg?&amp;style=flat&amp;logo='
-  	  + encodeURIComponent(l[2]) + '&amp;logoColor=' + l[3]
-  	  + '" alt="' + l[0] + '"> '
+  	  + window.encodeURIComponent(lang)
+  	  + '-%23' + color + '.svg?&amp;style=flat&amp;logo='
+  	  + window.encodeURIComponent(logo) + '&amp;logoColor=' + logoColor
+  	  + '" alt="' + lang + '"> '
   	)
   }
 </script> -->
