@@ -17,6 +17,10 @@ id: strear_ovo <span lang="ja">「せりあ」</span>
 * email `fgerne@jro.qr`<small><nobr>（回转 13 位）</nobr></small>
 * PGP 公钥 [`A70797ABF6FCDF60`](https://keys.openpgp.org/search?q=9A89B6E09226DC1C430A54A5A70797ABF6FCDF60)<small><nobr>（2024–2026）</nobr></small>
 
+<!-- 📻 -->
+
+* 电台呼号 `BH4GUC`
+
 <!-- 🧸 -->
 
 <div class="id-links">
@@ -30,10 +34,6 @@ id: strear_ovo <span lang="ja">「せりあ」</span>
     <span>GitHub&ensp;<small>strear</small></span>
   </a>
 </div>
-
-<!-- 📻 -->
-
-* 电台呼号 `BH4GUC`
 
 <!-- --- -->
 
