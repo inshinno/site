@@ -635,6 +635,8 @@ article.typeset {
         top: 0;
         inset-inline-end: 1rem;
         color: var(--ink-shading);
+
+        // programming codes are necessarily ltr
         transform: scale(.75);
         transform-origin: top right;
       }

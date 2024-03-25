@@ -60,7 +60,7 @@ id: strear_ovo <span lang="ja">「せりあ」</span>
 
   @media(min-width:769px) {
     #reimu-sticker {
-      float: right;
+      float: inline-end;
       max-width: 50%;
       margin-inline-end: -1.6rem;
       margin-bottom: 1rem;
