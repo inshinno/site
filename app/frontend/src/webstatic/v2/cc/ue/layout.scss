@@ -32,7 +32,9 @@
   }
 
   // content width:
-  //  256-540px   100vw - 3.2rem
+  //  256-375px   100vw - 1.6rem
+  //  375-500px   linear
+  //  500-540px   100vw - 5.12rem
   //  540-769px   linear
   //  769px       40rem
   //  769-968px   linear
@@ -43,7 +45,8 @@
   //              linear
   //  1440px+     60rem
 
-  --page-margin: 1.6rem; // --sukima-a
+  // --sukima-a to --sukima-b
+  --page-margin: clamp(1.6rem, 38400vw / 3125 - 32rem / 25, 2.56rem);
 
   @mixin margin-function($p, $q, $r_rem, $s, $t, $u_rem) {
     // px+qy=r; sx+ty=u

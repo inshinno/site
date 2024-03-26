@@ -10,12 +10,15 @@
 
 @mixin scroll-x {
   overflow: auto hidden;
+  scrollbar-width: auto;
 }
 
 @mixin scroll-y {
   overflow: hidden auto;
+  scrollbar-width: auto;
 }
 
 @mixin scroll-all {
   overflow: auto;
+  scrollbar-width: auto;
 }

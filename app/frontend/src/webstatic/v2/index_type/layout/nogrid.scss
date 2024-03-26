@@ -13,7 +13,7 @@ body>main {
     position: relative;
     z-index: 800;
 
-    @include scroll.scroll-y;
+    @include scroll.thin-scroll-x;
 
     --top-padding-yield: var(--sukima);
 
@@ -42,9 +42,8 @@ body>main {
       width: max-content;
       background: none;
 
-      @include breakpoint-x {
-        padding-inline-start: calc(var(--page-alignment) - var(--button-padding));
-      }
+      padding-inline-start: calc(var(--page-alignment) - var(--button-padding));
+      padding-inline-end: calc(var(--page-margin) - var(--button-padding));
     }
   }
 }

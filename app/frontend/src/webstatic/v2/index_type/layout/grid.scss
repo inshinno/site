@@ -1,6 +1,7 @@
 @use './nogrid';
 
 @use '../../cc/widget/mixin/menu' as menu-widget;
+@use '../../cc/widget/mixin/scroll' as scroll;
 @use '../../cc/ue/def/breakpoint' as *;
 @use '../../cc/ue/def/snippet' as snippet;
 
@@ -34,6 +35,7 @@ body>main {
       background: none;
 
       @include snippet.height-limited;
+      @include scroll.scroll-y;
 
       nav {
         @include menu-widget.vertical-menu;
