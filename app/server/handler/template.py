@@ -109,8 +109,8 @@ def keep_inline_librejs(html: str, minified: str):
 
             if match_begin and match_end:
                 minhtml_seg[i] = (
-                    '/*@license %s %s*/' % (match_begin.group(1), match_begin.group(2)) +
-                    minhtml_seg[i] + '//@license-end'
+                    '//@license %s %s\n' % (match_begin.group(1), match_begin.group(2)) +
+                    minhtml_seg[i] + '/*@license-end*/'
                 )
 
     return ''.join(minhtml_seg)
