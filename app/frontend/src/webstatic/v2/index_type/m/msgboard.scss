@@ -198,7 +198,9 @@ body {
 
           color: var(--ink);
           font-size: .875rem;
-          
+
+          unicode-bidi: plaintext;
+
           @include scroll.scroll-all;
 
           $padding: calc(var(--button-padding) - var(--stroke-width));
@@ -269,6 +271,8 @@ body {
           * {
             font-family: var(--ui-font);
             font-size: inherit;
+
+            unicode-bidi: plaintext;
           }
 
           @include breakpoint-x {
@@ -282,6 +286,8 @@ body {
           * {
             font-family: var(--monospace-font);
             font-size: calc(100% / 1.5);
+
+            direction: ltr;
 
             // Trick: When a "lh" is within the "line-height" itself,
             // it indicates the inherited line height.
