@@ -2,7 +2,7 @@ from inspect import iscoroutinefunction
 from catalog.dispatch import DispatchRecord, dispatch
 from index_type import about, album, articles, errpage, files, messages
 
-from . import documents, fixpath, response, staticroot
+from . import fixpath, response, staticroot, telex
 
 
 def _handle_assets(d: DispatchRecord):
@@ -20,7 +20,7 @@ _handle_map = {
     'album': album.handle_album,
     'messages': messages.handle_messages,
     'files': files.handle_files,
-    'documents': documents.handle_documents,
+    'telex': telex.handle_documents,
 }
 
 

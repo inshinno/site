@@ -83,7 +83,7 @@ def _dispatch(
                 return None
         
         # Accept all sublayers
-        elif index_type not in ['files', 'documents', 'assets']:
+        elif index_type not in ['files', 'telex', 'assets']:
             return None
 
     layer_path = PurePath().joinpath(*path.parts[:i])
