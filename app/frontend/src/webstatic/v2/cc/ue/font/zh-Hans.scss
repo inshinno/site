@@ -22,13 +22,17 @@
 }
 
 @include normal('SongTi',
-  (local('FZShuSong-Z01'), local('Songti SC'), local('GB_SS_GB18030'),
+  (local('FZShuSong-Z01'), local('FZShuSong-Z01S'),
+   local('Songti SC'), local('GB_SS_GB18030'),
    local('SimSun'), local('STSong'),
-   local('Noto Serif SC'), local('Noto Serif CJK SC'), local('Source Han Sans SC')));
+   local('Noto Serif SC'), local('Noto Serif CJK SC'), local('Source Han Sans SC'),
+   local('AR PL UMing CN')));
 
 @include normal('KaiTi',
-  (local('FZKai-Z03'), local('Kaiti SC'), local('GB_KT_GB18030'),
-   local('KaiTi'), local('STKaiti')));
+  (local('FZKai-Z03'), local('FZKai-Z03S'),
+   local('Kaiti SC'), local('GB_KT_GB18030'),
+   local('KaiTi'), local('STKaiti'),
+   local('AR PL UKai CN')));
 
 $noto-sans-sc: 'Noto Sans SC', 'Noto Sans CJK SC', 'Source Han Sans SC';
 
