@@ -36,3 +36,7 @@ docker exec romantic_archimedes acme.sh --install-cert -d "strear.cc" -d "www.st
 # -- more services
 
 # docker run --name sleepy_grothendieck -v /opt/234/app:/app/:rw -v /opt/234/board:/board/:rw --shm-size 2g -d botenv /app/bot/mcl
+
+docker run --name festive_mayer -p 8384:8384 -p 22000:22000 --restart always -v /opt/services/syncthing:/var/syncthing/config -v /mnt/d/syncthing:/var/syncthing -v /etc/localtime:/etc/localtime:ro -d syncthing/syncthing:latest
+
+# set up frpc.ini
