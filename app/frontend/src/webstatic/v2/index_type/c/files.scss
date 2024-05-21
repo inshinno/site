@@ -26,6 +26,8 @@ body>main {
     @include scroll.scroll-all;
     max-height: 100vh;
 
+    font-size: var(--font-size-z);
+
     @include breakpoint-y {
       grid-area: 1 / 1 / 6 / 1;
       margin-top: calc(var(--sukima-b) - .5lh);
@@ -51,11 +53,6 @@ body>main {
       @include breakpoint-y {
         padding-inline-end: calc(var(--sukima-b) / 2);
         width: calc(100% - (var(--page-alignment) - var(--icon-size) - 1lh));
-      }
-
-      &,
-      a {
-        font-size: var(--font-size-z);
       }
 
       // actual cell padding = .5lh
