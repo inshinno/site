@@ -1,6 +1,7 @@
 from datetime import datetime, timezone
 from pathlib import Path, PurePath
 import math
+import os
 import re
 
 import babel.dates
@@ -51,20 +52,23 @@ def coord_from_exif(exif: Image.Exif):
 class GeoDescriptionCache(Cache[tuple[tuple[float, float], str], str]):
     def update(self, key):
         coord, lang = key
+        lat, lng = coord
         try:
-            api_sk = 'AlMP4aBMkPv2SwCqAFld7ZzLgzs39tX098TANlZEnyHJdQMWAooCOwMUCMdgpdaM'
+            api_sk = os.environ['AZURE_MAP_KEY']
 
             api_url = (
-                'https://dev.virtualearth.net/REST/v1/Locations/%s?c=%s&top=1&key=%s'
-                % ('%f,%f' % coord, lang, api_sk)
+                'https://atlas.microsoft.com/reverseGeocode?api-version=2023-06-01&coordinates=%f,%f&subscription-key=%s'
+                % (lng, lat, api_sk)
             )
-            map_data = requests.get(api_url, timeout=1).json()
+            api_headers = {
+                'Accept-Language': lang
+            }
+            map_data = requests.get(api_url, headers=api_headers, timeout=1).json()
 
-            try:
-                return map_data['resourceSets'][0]['resources'][0]['name']
-            except:
-                return '%+06.4f%+07.4f/' % coord
-        except:
+            return map_data['features'][0]['properties']['address']['formattedAddress']
+        except Exception as e:
+        	# Access to the API can be denied for any issues, including
+        	# missing secret keys, invalid parameters, or network disruptions.
             return None
 
 

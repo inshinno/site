@@ -5,7 +5,7 @@ docker network create worldend
 
 cd /opt/site/app; docker build -t strear/site:v2 .
 
-docker run --name adoring_lamport --network worldend --network-alias inside --restart always -v /opt/site/app/storage/internal/:/app/storage/internal/:ro -v /opt/site-objects/roaming:/app/storage/roaming/:rw -v /etc/localtime:/etc/localtime:ro -d strear/site:v2
+docker run --name adoring_lamport --network worldend --network-alias inside --restart always -v /opt/site/app/storage/internal/:/app/storage/internal/:ro -v /opt/site-objects/roaming:/app/storage/roaming/:rw -v /etc/localtime:/etc/localtime:ro -e AZURE_MAP_KEY="..." -e HTTPS_PROXY="http://customs:7890" -d strear/site:v2
 
 # -- /ax/... providers: ...services/dev.sh
 
