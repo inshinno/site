@@ -1,6 +1,6 @@
 #!/bin/sh
 
 find . -type f -name '*.po' | \
-parallel -j 8 'mkdir -p $(dirname ../../../serve/i18n/{.}.mo) && msgfmt -o ../../../serve/i18n/{.}.mo {}'
+parallel -j 8 "msgfmt -o \"$1/{.}.mo\" \"{}\""
 
 wait

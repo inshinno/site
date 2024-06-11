@@ -18,5 +18,5 @@ DIRNAME=$(dirname $(realpath ${BASH_SOURCE[0]}))
     cd $DIRNAME/../frontend/src/template/i18n
     rm -rf ../../../serve/i18n
     mkdir -p ../../../serve/i18n
-    ./build.sh
+    ./build.sh ../../../serve/i18n
 )
