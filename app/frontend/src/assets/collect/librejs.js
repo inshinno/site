@@ -35,7 +35,7 @@ const sources = (
             JSON.parse(fs.readFileSync(`${dist}/${d}.map`))
               .sources
               .map(s => s.replace(/webpack:\/\/.*?\/webpack/, '[webpack] '))
-              .map(s => s.replace(/webpack:\/\/.*?\/\.\/node_modules\/(?:\.pnpm\/)?(.*?)\/.*/, '&lt;$1&gt;'))
+              .map(s => s.replace(/webpack:\/\/.*?\/\.\/node_modules\/(?:\.pnpm\/)?(@.*?\/.*?|.*?)\/.*/, '&lt;$1&gt;'))
               .map(s => s.replace(/webpack:\/\/(.*?)\/\./, '[$1] '))
           )
           sources = [...new Set(sources)].sort().join('<br>')
