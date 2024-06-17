@@ -75,7 +75,7 @@ fs.writeFileSync(`${dist}/boot.htm`, [
   sources.map(
     ([sources, location, name, license]) => (
       '<tr>' +
-      `<td><a href="${location}">${name}</a></td>` +
+      `<td><a href="${encodeURI(location)}">${name}</a></td>` +
       `<td>${licenses[license]}</td>` +
       `<td>${sources}</td>` +
       '</tr>'
