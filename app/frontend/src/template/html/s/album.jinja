@@ -26,7 +26,7 @@
 
   {%- if entry.get('picture') -%}
   {%- set img = entry['picture'] -%}
-  <img src="{{ img['path'] }}" alt="{{ img['alt'] }}" width="{{ img['size'][0] }}" height="{{ img['size'][1] }}">
+  <img src="{{ img['path'] | urlencode }}" alt="{{ img['alt'] }}" width="{{ img['size'][0] }}" height="{{ img['size'][1] }}">
   {%- endif -%}
 
   {%- endfor -%}
