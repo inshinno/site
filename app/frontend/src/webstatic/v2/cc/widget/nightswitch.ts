@@ -1,9 +1,9 @@
 const docRoot = document.documentElement
 
-const isdarkthemed = () => window.sessionStorage['theme'] === 'dark'
+const isDarkThemed = () => window.sessionStorage['theme'] === 'dark'
 
 const nightswitch = (dark?: boolean) => (
-  docRoot.dataset.theme = ((dark ?? !isdarkthemed()) ? 'dark' : 'light')
+  docRoot.dataset.theme = ((dark ?? !isDarkThemed()) ? 'dark' : 'light')
 )
 
 // save theme status to sessionStorage
@@ -23,7 +23,7 @@ const ccinitNightswitch = () => {
   themePref.addEventListener('change', e => nightswitch(e.matches))
   
   nightswitch(
-    sessionStorage.getItem('theme') ? isdarkthemed() : themePref.matches
+    sessionStorage.getItem('theme') ? isDarkThemed() : themePref.matches
   )
 }
 

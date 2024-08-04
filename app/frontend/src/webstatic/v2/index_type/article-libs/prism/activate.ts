@@ -1,7 +1,8 @@
 import { lang_aliases, lang_dependencies } from './languageData'
 
 const activatePrismjs = async () => {
-  const code = document.querySelectorAll('article.typeset code[class*="language-"]')
+  const codeQuery = document.querySelectorAll('article.typeset code[class*="language-"]')
+  const code = Array.from(codeQuery).filter((e: Element): e is HTMLElement => e instanceof HTMLElement)
 
   const languages = [] as Array<string[]>
 
@@ -28,7 +29,7 @@ const activatePrismjs = async () => {
     }
   }
 
-  for (const c of Array.from(code)) {
+  for (const c of code) {
     const [, language] = c.className.match(/\blang(?:uage)?-(.*?)(?=\s|$)/) ?? []
     if (language == null) {
       continue

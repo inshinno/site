@@ -1,5 +1,6 @@
 const activateKatex = () => {
-  const math = document.querySelectorAll('article.typeset .math')
+  const mathQuery = document.querySelectorAll('article.typeset .math')
+  const math = Array.from(mathQuery).filter((e: Element): e is HTMLElement => e instanceof HTMLElement)
 
   if (math.length > 0) {
     // @ts-expect-error No type declaration
