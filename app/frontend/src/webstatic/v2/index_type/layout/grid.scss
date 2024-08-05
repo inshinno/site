@@ -32,7 +32,10 @@ body>main {
       grid-area: 1 / 2 / 3 / 2;
       margin-inline: calc(var(--sukima-c) / 2) var(--page-margin);
       margin-block: var(--sukima-b) 0;
+
+      // reset styles from nogrid.scss
       background: none;
+      border-bottom: unset;
 
       @include snippet.height-limited;
       @include scroll.scroll-y;

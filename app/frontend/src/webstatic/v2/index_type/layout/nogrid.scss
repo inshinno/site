@@ -8,10 +8,16 @@ body>main {
   display: block;
 
   >#layer-nav {
-    margin: 0;
-    margin-top: calc(0pt - var(--sukima) - (var(--font-size) - 1em));
     position: relative;
     z-index: 800;
+
+    margin: 0;
+
+    // 0pt - (padding-bottom of cc-header)
+    margin-top: calc(0pt - var(--sukima) - var(--page-heading-derviation) - (var(--font-size) - 1em));
+
+    @include snippet.paint-shading;
+    @include snippet.page-heading-void-border;
 
     @include scroll.thin-scroll-x;
 
@@ -26,8 +32,6 @@ body>main {
     }
 
     padding-top: var(--top-padding-yield);
-
-    @include snippet.paint-shading;
 
     nav {
       @include menu-widget.menu;

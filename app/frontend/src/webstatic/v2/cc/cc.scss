@@ -9,18 +9,17 @@
 @use 'ue/def/snippet' as snippet;
 @use 'widget/mixin' as widget;
 
-// header-height: var(--sukima) + var(--sukima-a) + var(--sukima-b)
+// header-height: 2 * (var(--sukima) + var(--page-heading-derviation)) + var(--sukima-b)
 
 // use #cc-header only for external apps
 #cc-header,
 body>header {
-  $vertical-head-deviation: var(--text-outreach);
-
   padding-inline: var(--page-margin);
-  padding-top: calc(var(--sukima-a) - $vertical-head-deviation);
-  padding-bottom: calc(var(--sukima) + $vertical-head-deviation);
+  padding-top: calc(var(--sukima) + var(--page-heading-derviation));
+  padding-bottom: var(--sukima);
 
   @include snippet.paint-shading;
+  @include snippet.page-heading-void-border;
 
   position: relative;
   z-index: 900;

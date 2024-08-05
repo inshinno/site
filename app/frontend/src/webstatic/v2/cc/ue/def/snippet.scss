@@ -64,3 +64,8 @@
 @mixin gravity-translate {
   translate: calc(var(--gravity-x, 0) * var(--block-outreach)) calc(var(--gravity-y, 0) * var(--block-outreach));
 }
+
+@mixin page-heading-void-border {
+  border-bottom: var(--page-heading-derviation) solid transparent;
+  background-clip: padding-box;
+}
