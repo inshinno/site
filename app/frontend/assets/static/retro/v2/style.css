@@ -1,5 +1,4 @@
 body {
-  background-color: #efefef;
   font-family: Times, serif;
   line-height: 1.5;
   max-width: 550px;
@@ -29,10 +28,6 @@ table table td {
 @media (prefers-color-scheme: dark) {
   :root {
     color-scheme: dark;
-  }
-
-  body {
-    background-color: #1f1f1f;
   }
 
   img[alt="-"] {
