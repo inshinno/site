@@ -34,12 +34,14 @@ $text-indent: var(--text-indent, 2rem); // from calcture.scss
         --uncover-percentage: .375;
 
         $height: calc(var(--uncover-height) / (1 - var(--uncover-percentage)));
+        $top-coverage: min($height * var(--uncover-percentage), 100% * var(--uncover-percentage));
+        $top-uplift: calc(0pt - var(--page-heading-derviation));
 
         max-width: 100%;
         max-height: $height;
         width: auto;
         height: auto;
-        margin-top: max($height * (0 - var(--uncover-percentage)), -100% * var(--uncover-percentage));
+        margin-top: calc($top-uplift - $top-coverage);
         opacity: .25;
         transition: all var(--long-duration) var(--motion-transition);
 
@@ -48,7 +50,7 @@ $text-indent: var(--text-indent, 2rem); // from calcture.scss
         &:hover {
           border-radius: 0;
           opacity: 1;
-          margin-top: 0;
+          margin-top: $top-uplift;
         }
       }
 
