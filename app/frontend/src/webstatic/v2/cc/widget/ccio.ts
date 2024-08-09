@@ -34,6 +34,11 @@ const afterTransition = (e: HTMLElement, callback: () => void) => {
   }, 200)
 }
 
+// fixme:
+// The current implementation utilizes class and style to control visibility;
+// future versions may require ccoutputs to be only elements that have a
+// native visibility api, such as details, popover, or menu.
+
 const showWithUnmask = (e: HTMLElement) => {
   if (!e.classList.contains('show')) {
     requestAnimationFrame(() => {
