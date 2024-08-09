@@ -93,6 +93,12 @@
 
   --short-duration: .2s;
   --long-duration: .3s;
+
+  @media (prefers-reduced-motion) {
+    // set the animation durations to invalid values
+    --short-duration: initial;
+    --long-duration: initial;
+  }
 }
 
 body {
