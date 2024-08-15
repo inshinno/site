@@ -41,7 +41,7 @@ $text-indent: var(--text-indent, 2rem); // from calcture.scss
         max-height: $height;
         width: auto;
         height: auto;
-        margin-top: calc($top-uplift - $top-coverage);
+        margin-top: calc(0pt - $top-coverage);
         opacity: .25;
         transition: all var(--long-duration) var(--motion-transition);
 
