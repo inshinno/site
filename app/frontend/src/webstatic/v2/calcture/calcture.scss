@@ -116,7 +116,7 @@ article.typeset {
   .step {
     border-inline-start: 1.6rem solid;
     border-block: .9375rem solid;
-    margin-block: (-.9375rem - 1.4rem);
+    margin-block: calc(-.9375rem - 1.4rem);
     margin-inline-start: -1.6rem;
 
     border-image: var(--step-frame-image);
@@ -658,7 +658,7 @@ article.typeset {
 
     th,
     td {
-      padding: (.625rem - .4rem) 1rem;
+      padding: calc(.625rem - .4rem) 1rem;
     }
 
     th {

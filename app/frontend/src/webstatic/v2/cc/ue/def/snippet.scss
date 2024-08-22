@@ -58,7 +58,13 @@
 }
 
 @mixin height-limited {
-  max-height: max(80vh, 100vh - 2 * var(--sukima-b));
+  $full-height: 100vh;
+  max-height: max(.8 * $full-height, $full-height - 2 * var(--sukima-b));
+}
+
+@mixin height-limited-aside {
+  $full-height: 60vh;
+  max-height: max(.8 * $full-height, $full-height - 2 * var(--sukima-b));
 }
 
 @mixin gravity-translate {

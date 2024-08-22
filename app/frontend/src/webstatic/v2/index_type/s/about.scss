@@ -3,6 +3,16 @@
 @use '../layout/components/toc-mixin' as toc;
 @use '../layout/article' as article;
 
-@include toc.toc(5);
+@include toc.toc(3);
 
-@include article.article;
+@include article.article(2);
+
+body>main {
+  @include breakpoint-y {
+    >#layer-nav {
+      grid-area: 1 / 2 / 3 / 2;
+      margin-inline: calc(var(--sukima-c) / 2) var(--page-margin);
+      margin-block: var(--sukima-b) 0;
+    }
+  }
+}

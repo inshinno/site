@@ -17,7 +17,7 @@
 
   $px-to-pt: calc(12pt / 16px);
 
-  font-size: ($font-size-breakpoint * $px-to-pt);
+  font-size: calc($font-size-breakpoint * $px-to-pt);
 
   // A higher-performance declaration
   $stairs: 16;
@@ -27,7 +27,7 @@
 
     @media (min-width: $viewport_width) {
       $d: calc(($font-size-breakpoint-b - $font-size-breakpoint) * $i / $stairs);
-      font-size: (($font-size-breakpoint + $d) * $px-to-pt);
+      font-size: calc(($font-size-breakpoint + $d) * $px-to-pt);
     }
   }
 

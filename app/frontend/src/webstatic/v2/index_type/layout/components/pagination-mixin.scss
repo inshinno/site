@@ -18,7 +18,7 @@
     margin-inline-end: calc(var(--sukima-a) - var(--sukima));
 
     @include breakpoint-x {
-      margin-inline-end: (var(--sukima) - var(--sukima));
+      margin-inline-end: calc(var(--sukima) - var(--sukima));
     }
   }
 }

@@ -37,7 +37,7 @@ body>main {
       background: none;
       border-bottom: unset;
 
-      @include snippet.height-limited;
+      @include snippet.height-limited-aside;
       @include scroll.scroll-y;
 
       nav {
