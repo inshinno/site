@@ -1,4 +1,4 @@
-@use 'sass:meta';
+// @use 'sass:meta';
 // @use 'sass:string';
 
 // @function repeat-string($str, $n) {
@@ -25,11 +25,22 @@
 // }
 
 :where(article.typeset) {
-  @include meta.load-css('../../../../node_modules/prism-themes/themes/prism-one-light.css');
+  .shiki,
+  .shiki span {
+    color: var(--shiki-light);
+    /* Background color is ignored */
+    font-style: var(--shiki-light-font-style);
+    font-weight: var(--shiki-light-font-weight);
+    text-decoration: var(--shiki-light-text-decoration);
+  }
 }
 
 :where(:root[data-theme=dark] article.typeset) {
-  // Expect the minimizer to merge inclusions and remove duplicates
-  @include meta.load-css('../../../../node_modules/prism-themes/themes/prism-one-dark.css');
-  @include meta.load-css('../../../../node_modules/prism-themes/themes/prism-nord.css');
+  .shiki,
+  .shiki span {
+    color: var(--shiki-dark);
+    font-style: var(--shiki-dark-font-style);
+    font-weight: var(--shiki-dark-font-weight);
+    text-decoration: var(--shiki-dark-text-decoration);
+  }
 }

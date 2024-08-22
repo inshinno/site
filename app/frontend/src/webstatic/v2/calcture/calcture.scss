@@ -623,11 +623,11 @@ article.typeset {
       white-space: pre-wrap;
     }
 
-    &[class*="language-"] {
+    &[data-language] {
       position: relative;
 
       &::before {
-        content: attr(class);
+        content: attr(data-language);
         font-size: .75rem;
         font-style: italic;
         display: block;

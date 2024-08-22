@@ -1,5 +1,5 @@
 import { activateMermaid } from '../article-libs/mermaid/activate'
-import { activatePrismjs } from '../article-libs/prism/activate'
+import { activateShiki } from '../article-libs/shiki/activate'
 import { activateKatex } from '../article-libs/katex/activate'
 
 const putHeaderAnchors = () => {
@@ -268,7 +268,7 @@ window.addEventListener('DOMContentLoaded', () => {
     putHeaderAnchors()
     prepIOs()
     activateMermaid()
-    activatePrismjs()
+    activateShiki()
     activateKatex()
   }
 

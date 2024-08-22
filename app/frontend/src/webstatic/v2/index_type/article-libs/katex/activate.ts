@@ -12,7 +12,7 @@ const activateKatex = () => {
       const Katex = module.default
       window['katex'] = Katex
 
-      for (const eq of Array.from(math)) {
+      for (const eq of math) {
         Katex.render(eq.textContent, eq, {
           throwOnError: false,
           displayMode: eq.classList.contains('block')

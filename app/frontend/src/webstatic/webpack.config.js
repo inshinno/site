@@ -148,7 +148,16 @@ const config = (_env, argv) => {
                 },
               },
             },
-            'sass-loader',
+            {
+              loader: 'sass-loader',
+              options: {
+                sassOptions: {
+                  silenceDeprecations: [
+                    'mixed-decls'
+                  ],
+                },
+              },
+            },
           ],
         },
         {

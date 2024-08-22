@@ -87,7 +87,7 @@ const formatAnsi = async () => {
     )
     for (const pre of Array.from(preBlocks)) {
         if (!ansiUp) {
-            const AnsiUp = (await import('ansi_up')).default
+            const AnsiUp = (await import('ansi_up')).AnsiUp
             ansiUp = new AnsiUp()
         }
 

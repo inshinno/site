@@ -16,7 +16,7 @@ $text-indent: var(--text-indent, 2rem); // from calcture.scss
       margin-inline: var(--page-inner-margin);
 
       @include breakpoint-y {
-        grid-area: 1 / 1 / $article-row / 1;
+        grid-area: 1 / 1 / #{$article-row} / 1;
         margin-inline-start: var(--page-inner-margin);
         margin-inline-end: calc(var(--sukima-c) / 2); // from aside-margins.scss
       }
@@ -105,7 +105,7 @@ $text-indent: var(--text-indent, 2rem); // from calcture.scss
       }
 
       @include breakpoint-y {
-        grid-area: $article-row / 1 / 6 / 1;
+        grid-area: #{$article-row} / 1 / 6 / 1;
         margin-top: var(--sukima-b);
         margin-inline-start: calc(var(--page-inner-margin) - $text-indent);
         margin-inline-end: calc(var(--sukima-c) / 2);

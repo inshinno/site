@@ -1,10 +1,19 @@
-@use 'yakuhanjp/dist/scss/yakuhanjp' with ($yakuhanjp-eot-use: false,
-  $yakuhanjp-font-dir: 'yakuhanjp/dist/fonts',
-  $yakuhanjp-weight: (400:'Regular', 700:'Bold'));
+@each $font-face in ('YakuHanJP', 'YakuHanMP') {
+  @each $weight, $path in (400: 'Regular', 700: 'Bold') {
+    @font-face {
+      font-family: $font-face;
+      font-weight: $weight;
+      font-style: normal;
+      font-display: swap;
 
-@use 'yakuhanjp/dist/scss/yakuhanmp' with ($yakuhanmp-eot-use: false,
-  $yakuhanmp-font-dir: 'yakuhanjp/dist/fonts',
-  $yakuhanmp-weight: (400:'Regular', 700:'Bold'));
+      unicode-range: U+3001, U+3002, U+3008, U+3009, U+300a, U+300b, U+300c, U+300d,
+        U+300e, U+300f, U+3010, U+3011, U+3014, U+3015, U+30fb, U+ff01, U+ff08,
+        U+ff09, U+ff1a, U+ff1b, U+ff1f, U+ff3b, U+ff3d, U+ff5b, U+ff5d;
+
+      src: url('yakuhanjp/dist/fonts/#{$font-face}/#{$font-face}-#{$path}.woff2') format('woff2');
+    }
+  }
+}
 
 $noto-sans-jp: 'Noto Sans JP', 'Noto Sans CJK JP', 'Source Han Sans JP';
 $noto-serif-jp: 'Noto Serif JP', 'Noto Serif CJK JP', 'Source Han Serif JP';
