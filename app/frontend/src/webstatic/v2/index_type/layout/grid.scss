@@ -40,6 +40,8 @@ body>main {
       @include snippet.height-limited-aside;
       @include scroll.scroll-y;
 
+      --top-padding-yield: 0pt;
+
       nav {
         @include menu-widget.vertical-menu;
         @include snippet.paint-shading;

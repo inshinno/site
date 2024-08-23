@@ -22,15 +22,6 @@ body>main {
     @include scroll.thin-scroll-x;
 
     --top-padding-yield: var(--sukima);
-
-    @include breakpoint-x {
-      --top-padding-yield: 0pt;
-    }
-
-    @include breakpoint {
-      --top-padding-yield: 0pt;
-    }
-
     padding-top: var(--top-padding-yield);
 
     nav {
