@@ -9,14 +9,14 @@ docker run --name adoring_lamport --network worldend --network-alias inside --re
 
 # -- /ax/... providers: ...services/dev.sh
 
-docker run --name reverent_lamarr --network worldend --network-alias outside -p 80:80 -p 443:443 --restart always -v /opt/site/nginx-conf/:/etc/nginx/:rw -v /etc/localtime:/etc/localtime:ro --label sh.acme.autoload.domain=srv -d nginx:alpine /etc/nginx/start.sh
+docker run --name reverent_lamarr --network worldend --network-alias outside -p [::1]:80:80 -p [::1]:443:443 --restart always -v /opt/site/nginx-conf/:/etc/nginx/:rw -v /etc/localtime:/etc/localtime:ro --label sh.acme.autoload.domain=srv -d nginx:alpine /etc/nginx/start.sh
 
 # private service: ...
 
 # -- acme.sh
 # Ali keys to be manually filled with real values
 
-docker run --name recursing_cartwright --network worldend --network-alias customs -p 7890:7890 -p 7891:7891 --restart always -v /opt/services/customs/config.yml:/root/.config/clash/config.yaml:ro -v /etc/localtime:/etc/localtime:ro -d dreamacro/clash
+docker run --name recursing_cartwright --network worldend --network-alias customs -p 7890:7890 -p [::1]:9090:9090 --restart always -v /opt/services/customs/config.yml:/root/.config/mihomo/config.yaml:ro -v /etc/localtime:/etc/localtime:ro -d metacubex/mihomo
 
 docker run --name romantic_archimedes --network worldend --restart always -v /etc/localtime:/etc/localtime:ro -v /opt/site-objects/certs/dcdncert:/dcdncert -v /var/run/docker.sock:/var/run/docker.sock -itd neilpang/acme.sh daemon
 
@@ -27,7 +27,8 @@ docker exec romantic_archimedes acme.sh --set-default-ca --server google
 
 for h in "www.strear.cc" "srv.strear.cc" "strear.cc"; do docker exec -e Ali_Key="..." -e Ali_Secret="..." romantic_archimedes acme.sh --issue --dns dns_ali -d "$h"; done
 
-docker exec -e DEPLOY_DOCKER_CONTAINER_LABEL=sh.acme.autoload.domain=srv -e DEPLOY_DOCKER_CONTAINER_KEY_FILE="/certs/srv/key.pem" -e DEPLOY_DOCKER_CONTAINER_CERT_FILE="/certs/srv/cert.pem" -e DEPLOY_DOCKER_CONTAINER_CA_FILE="/certs/srv/ca.pem" -e DEPLOY_DOCKER_CONTAINER_FULLCHAIN_FILE="/certs/srv/full.pem" romantic_archimedes acme.sh --deploy -d "srv.strear.cc" --deploy-hook docker
+docker exec -e DEPLOY_DOCKER_CONTAINER_LABEL=sh.acme.autoload.domain=srv -e DEPLOY_DOCKER_CONTAINER_KEY_FILE="/certs/srv/key.pem" -e DEPLOY_DOCKER_CONTAINER_CERT_FILE="/certs/srv/cert.pem" -e DEPLOY_DOCKER_CONTAINER_CA_FILE="/certs/srv/ca.pem" -e DEPLOY_DOCKER_CONTAINER_FULLCHAIN_FILE="/certs/srv/full.pem" romantic_archimedes acme.sh --deploy -d "srv.strear.cc" -d "www.strear.cc" --deploy-hook docker
+# also deploy /certs/www to srv
 
 docker exec -it romantic_archimedes sed -i 's/dl-cdn.alpinelinux.org/mirrors.tuna.tsinghua.edu.cn/g' /etc/apk/repositories
 docker exec -it romantic_archimedes apk add libc6-compat
@@ -37,6 +38,6 @@ docker exec romantic_archimedes acme.sh --install-cert -d "strear.cc" -d "www.st
 
 # docker run --name sleepy_grothendieck -v /opt/234/app:/app/:rw -v /opt/234/board:/board/:rw --shm-size 2g -d botenv /app/bot/mcl
 
-docker run --name festive_mayer -p 8384:8384 -p 22000:22000 --restart always -v /opt/services/syncthing:/var/syncthing/config -v /mnt/d/syncthing:/var/syncthing -v /etc/localtime:/etc/localtime:ro -d syncthing/syncthing:latest
+docker run --name festive_mayer -p [::1]:8384:8384 -p 22000:22000 --restart always -v /opt/services/syncthing:/var/syncthing/config -v /mnt/d/syncthing:/var/syncthing -v /etc/localtime:/etc/localtime:ro -d syncthing/syncthing:latest
 
 # set up frpc.ini
